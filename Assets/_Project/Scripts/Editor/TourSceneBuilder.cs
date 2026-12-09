@@ -50,12 +50,18 @@ namespace CentroInnovacion.Editor
             var rig = rigGo.AddComponent<TourCameraRig>();
             rig.cam = cam;
 
+            var freeGo = new GameObject("FreeExplore");
+            var free = freeGo.AddComponent<FreeExploreController>();
+
+            var inputGo = new GameObject("TouchInputRouter");
+            var router = inputGo.AddComponent<TouchInputRouter>();
+
             var uiGo = new GameObject("TourUI");
             var ui = uiGo.AddComponent<TourUI>();
 
             var tourGo = new GameObject("TourController");
             var tour = tourGo.AddComponent<TourController>();
-            tour.layoutJson = layoutAsset; tour.roomInfoJson = infoAsset; tour.rig = rig; tour.ui = ui;
+            tour.layoutJson = layoutAsset; tour.roomInfoJson = infoAsset; tour.rig = rig; tour.ui = ui; tour.free = free; tour.input = router;
 
             var kioskGo = new GameObject("KioskManager");
             kioskGo.AddComponent<KioskManager>().tour = tour;
@@ -72,7 +78,7 @@ namespace CentroInnovacion.Editor
             list.Insert(0, new EditorBuildSettingsScene(TourScene, true));
             EditorBuildSettings.scenes = list.ToArray();
 
-            Debug.Log("[Centro Innovación] Escena del recorrido generada en " + TourScene + ". Pulsa Play: arranca en modo atracción.");
+            Debug.Log("[Centro Innovación] Escena del recorrido generada en " + TourScene + ". Pulsa Play: arranca en modo atracción; \"Explorar libremente\" activa el NavMesh y el minimapa.");
         }
 
         [MenuItem("Tools/Centro Innovación/5 Validar recorrido y fichas")]

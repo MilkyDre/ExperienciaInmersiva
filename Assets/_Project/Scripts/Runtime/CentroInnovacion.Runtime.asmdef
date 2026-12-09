@@ -6,7 +6,8 @@
     "Unity.Cinemachine",
     "Unity.Splines",
     "Unity.Mathematics",
-    "Unity.InputSystem"
+    "Unity.InputSystem",
+    "Unity.AI.Navigation"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

@@ -1,0 +1,145 @@
+using CentroInnovacion.Core;
+using Unity.AI.Navigation;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace CentroInnovacion
+{
+    /// <summary>
+    /// Exploración libre: tocar el piso para caminar (NavMesh), arrastrar para mirar y pellizcar para acercar.
+    /// El NavMesh se hornea al iniciar con los colliders del greybox. El agente es más angosto que el
+    /// humanoide por defecto (radio 0,25 m) para pasar por puertas de 0,9 m.
+    /// </summary>
+    public class FreeExploreController : MonoBehaviour
+    {
+        public float eyeHeight = 1.55f;
+        public float walkSpeed = 1.8f;
+        public float lookSensitivity = 0.045f;   // grados por píxel
+        public float defaultFov = 65f, minFov = 30f, maxFov = 75f;
+
+        Camera cam;
+        TourPath path;
+        NavMeshAgent agent;
+        NavMeshQueryFilter filter;
+        Transform marker;
+        float yaw, pitch, fov;
+        bool active;
+
+        public bool Active { get { return active; } }
+        public float YawDegrees { get { return yaw; } }
+        public Vector2 PlanPosition { get { return LayoutSpace.ToPlan(agent.transform.position); } }
+
+        public void Setup(Camera camera, TourPath tourPath)
+        {
+            cam = camera; path = tourPath; fov = defaultFov;
+
+            var settings = NavMesh.CreateSettings();
+            settings.agentRadius = 0.25f;
+            settings.agentHeight = 1.7f;
+            settings.agentClimb = 0.3f;
+            settings.agentSlope = 30f;
+            filter = new NavMeshQueryFilter { agentTypeID = settings.agentTypeID, areaMask = NavMesh.AllAreas };
+
+            var surface = gameObject.AddComponent<NavMeshSurface>();
+            surface.agentTypeID = settings.agentTypeID;
+            surface.collectObjects = CollectObjects.All;
+            surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
+            surface.layerMask = ~0;
+            surface.BuildNavMesh();
+
+            var player = new GameObject("Jugador");
+            player.transform.SetParent(transform, false);
+            agent = player.AddComponent<NavMeshAgent>();
+            agent.enabled = false;   // se activa al colocarlo sobre el NavMesh
+            agent.agentTypeID = settings.agentTypeID;
+            agent.radius = 0.25f; agent.height = 1.7f;
+            agent.speed = walkSpeed; agent.acceleration = 8f;
+            agent.angularSpeed = 0f; agent.updateRotation = false;
+            agent.stoppingDistance = 0.05f;
+
+            var m = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            m.name = "MarcadorDestino";
+            Destroy(m.GetComponent<Collider>());   // no debe interceptar los toques
+            var mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            var c = new Color(1f, 0.78f, 0.2f);
+            mat.SetColor("_BaseColor", c); mat.EnableKeyword("_EMISSION"); mat.SetColor("_EmissionColor", c * 2f);
+            m.GetComponent<Renderer>().sharedMaterial = mat;
+            m.transform.SetParent(transform, false);
+            marker = m.transform;
+            marker.gameObject.SetActive(false);
+        }
+
+        public void SetActive(bool value)
+        {
+            active = value;
+            if (!value) { if (agent.enabled) agent.ResetPath(); agent.enabled = false; marker.gameObject.SetActive(false); }
+        }
+
+        /// <summary>Coloca al visitante en la parada de una sala, mirando en el sentido del recorrido.</summary>
+        public void PlaceAtStop(int stopIndex)
+        {
+            var stop = path.stops[stopIndex];
+            Vector3 want = LayoutSpace.ToWorld(stop.x, stop.z);
+            NavMeshHit hit;
+            Vector3 pos = NavMesh.SamplePosition(want, out hit, 2f, filter) ? hit.position : want;
+
+            agent.enabled = false;
+            agent.transform.position = pos;
+            agent.enabled = true;
+            agent.Warp(pos);
+            marker.gameObject.SetActive(false);
+
+            float ax, az, bx, bz;
+            path.Sample(stop.distance, out ax, out az);
+            path.Sample(Mathf.Min(path.Length, stop.distance + 1.5f), out bx, out bz);
+            Vector3 dir = LayoutSpace.ToWorld(bx - ax, bz - az);
+            yaw = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
+            pitch = 0f; fov = defaultFov;
+            active = true;
+            ApplyCamera(true);
+        }
+
+        public void Tick(TouchInputRouter input)
+        {
+            if (!active || !agent.enabled) return;
+
+            yaw -= input.Drag.x * lookSensitivity;                         // arrastrar = tomar el mundo
+            pitch = Mathf.Clamp(pitch + input.Drag.y * lookSensitivity, -50f, 60f);
+            fov = Mathf.Clamp(fov / input.Pinch, minFov, maxFov);
+
+            if (input.Tap) WalkTo(input.TapPosition);
+
+            if (marker.gameObject.activeSelf)
+            {
+                float s = 0.5f + 0.08f * Mathf.Sin(Time.time * 6f);
+                marker.localScale = new Vector3(s, 0.005f, s);
+                if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.1f) marker.gameObject.SetActive(false);
+            }
+        }
+
+        void LateUpdate()
+        {
+            if (active && agent.enabled) ApplyCamera(false);
+        }
+
+        void WalkTo(Vector2 screenPos)
+        {
+            RaycastHit rh;
+            if (!Physics.Raycast(cam.ScreenPointToRay(screenPos), out rh, 80f)) return;
+            NavMeshHit nh;
+            // Si se toca un muro, camina hasta el piso más cercano frente a él.
+            if (!NavMesh.SamplePosition(rh.point, out nh, 1.5f, filter)) return;
+            if (agent.SetDestination(nh.position))
+            {
+                marker.position = nh.position + Vector3.up * 0.01f;
+                marker.gameObject.SetActive(true);
+            }
+        }
+
+        void ApplyCamera(bool snap)
+        {
+            cam.transform.SetPositionAndRotation(agent.transform.position + Vector3.up * eyeHeight, Quaternion.Euler(pitch, yaw, 0f));
+            cam.fieldOfView = snap ? fov : Mathf.Lerp(cam.fieldOfView, fov, 1f - Mathf.Exp(-10f * Time.deltaTime));
+        }
+    }
+}

@@ -11,17 +11,19 @@ namespace CentroInnovacion
     /// </summary>
     public class TourUI : MonoBehaviour
     {
-        public event Action StartGuidedClicked, NextClicked, PreviousClicked, ExitClicked;
+        public event Action StartGuidedClicked, ExploreClicked, NextClicked, PreviousClicked, ExitClicked;
         public event Action<bool> ReduceMotionChanged;
+        public event Action<int> MiniMapStopTapped;
 
         UIDocument doc;
-        VisualElement attract, banner, fade;
-        Label bannerText;
+        VisualElement attract, banner, fade, free;
+        Label bannerText, freeRoom;
+        MiniMap miniMap;
         RoomInfoPanel panel;
         Button motionButton;
         bool reduceMotion;
 
-        public void Build()
+        public void Build(LayoutDto layout, TourPath path)
         {
             var ps = ScriptableObject.CreateInstance<PanelSettings>();
             ps.scaleMode = PanelScaleMode.ScaleWithScreenSize;
@@ -55,10 +57,14 @@ namespace CentroInnovacion
             var sub = new Label("Recorre el centro antes de que exista"); sub.AddToClassList("attract-sub");
             top.Add(title); top.Add(sub); attract.Add(top);
             var bottom = new VisualElement(); bottom.AddToClassList("attract-bottom"); bottom.pickingMode = PickingMode.Ignore;
-            var hint = new Label("Toca el botón para empezar"); hint.AddToClassList("attract-hint"); hint.pickingMode = PickingMode.Ignore;
+            var hint = new Label("Elige cómo quieres recorrer el centro"); hint.AddToClassList("attract-hint"); hint.pickingMode = PickingMode.Ignore;
+            var buttons = new VisualElement(); buttons.AddToClassList("attract-buttons"); buttons.pickingMode = PickingMode.Ignore;
             var start = new Button(() => StartGuidedClicked?.Invoke()) { text = "Comenzar recorrido" };
             start.AddToClassList("btn"); start.AddToClassList("btn-big");
-            bottom.Add(hint); bottom.Add(start); attract.Add(bottom);
+            var explore = new Button(() => ExploreClicked?.Invoke()) { text = "Explorar libremente" };
+            explore.AddToClassList("btn"); explore.AddToClassList("btn-big"); explore.AddToClassList("btn-big-alt");
+            buttons.Add(start); buttons.Add(explore);
+            bottom.Add(hint); bottom.Add(buttons); attract.Add(bottom);
             root.Add(attract);
 
             // Ficha de sala (recorrido guiado).
@@ -68,6 +74,22 @@ namespace CentroInnovacion
             panel.Exit.clicked += () => ExitClicked?.Invoke();
             panel.style.display = DisplayStyle.None;
             root.Add(panel);
+
+            // Exploración libre: ayuda, salida y minimapa.
+            free = new VisualElement(); free.AddToClassList("free"); free.pickingMode = PickingMode.Ignore;
+            var freeHint = new Label("Toca el piso para caminar · Arrastra para mirar · Pellizca para acercar");
+            freeHint.AddToClassList("free-hint"); freeHint.pickingMode = PickingMode.Ignore;
+            var freeExit = new Button(() => ExitClicked?.Invoke()) { text = "Volver al inicio" };
+            freeExit.AddToClassList("btn"); freeExit.AddToClassList("btn-secondary"); freeExit.AddToClassList("free-exit");
+            var freeBottom = new VisualElement(); freeBottom.AddToClassList("free-bottom"); freeBottom.pickingMode = PickingMode.Ignore;
+            var card = new VisualElement(); card.AddToClassList("minimap-card");
+            freeRoom = new Label("Toca una sala del plano para ir hasta ahí"); freeRoom.AddToClassList("minimap-room");
+            miniMap = new MiniMap(layout, path, 1900f, 530f);
+            miniMap.StopTapped += i => MiniMapStopTapped?.Invoke(i);
+            card.Add(freeRoom); card.Add(miniMap); freeBottom.Add(card);
+            free.Add(freeHint); free.Add(freeExit); free.Add(freeBottom);
+            free.style.display = DisplayStyle.None;
+            root.Add(free);
 
             // Accesibilidad.
             var access = new VisualElement(); access.AddToClassList("access"); access.pickingMode = PickingMode.Ignore;
@@ -86,6 +108,27 @@ namespace CentroInnovacion
         public void ShowAttract(bool visible)
         {
             attract.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        public void ShowFree(bool visible)
+        {
+            free.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        public void SetFreeState(float planX, float planZ, float yawDegrees, int roomId, string roomName)
+        {
+            miniMap.SetPlayer(planX, planZ, yawDegrees, roomId);
+            freeRoom.text = string.IsNullOrEmpty(roomName) ? "Toca una sala del plano para ir hasta ahí" : "Estás en: " + roomName;
+        }
+
+        /// <summary>true si la posición de pantalla (origen abajo a la izquierda) está sobre un botón o el minimapa.</summary>
+        public bool IsOverUI(Vector2 screenPos)
+        {
+            var panel = doc.rootVisualElement.panel;
+            if (panel == null) return false;
+            var p = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(screenPos.x, Screen.height - screenPos.y));
+            var e = panel.Pick(p);
+            return e != null && e != panel.visualTree && e != doc.rootVisualElement && e.pickingMode == PickingMode.Position;
         }
 
         public void ShowBanner(string text)

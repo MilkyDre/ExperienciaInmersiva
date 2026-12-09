@@ -5,7 +5,7 @@ using UnityEngine;
 namespace CentroInnovacion
 {
     /// <summary>
-    /// Une la máquina de estados (TourFlow), la cámara (TourCameraRig) y la interfaz (TourUI).
+    /// Une la máquina de estados (TourFlow), las cámaras (guiada y libre) y la interfaz (TourUI).
     /// Lee los datos desde layout.json y room_info.json (TextAsset enlazados por TourSceneBuilder).
     /// </summary>
     public class TourController : MonoBehaviour
@@ -14,6 +14,8 @@ namespace CentroInnovacion
         public TextAsset roomInfoJson;
         public TourSettings settings = new TourSettings();
         public TourCameraRig rig;
+        public FreeExploreController free;
+        public TouchInputRouter input;
         public TourUI ui;
 
         TourFlow flow;
@@ -38,38 +40,84 @@ namespace CentroInnovacion
 
             flow = new TourFlow(path, settings);
             rig.Setup(path);
-            ui.Build();
+            free.Setup(rig.cam, path);
+            ui.Build(layout, path);
+            input.IsOverUi = ui.IsOverUI;
+
+            flow.Blackout += OnBlackout;
             ui.StartGuidedClicked += () => { flow.UserActivity(); flow.StartGuided(); };
+            ui.ExploreClicked += () => { flow.UserActivity(); flow.StartFree(); };
             ui.NextClicked += () => { flow.UserActivity(); flow.Next(); };
             ui.PreviousClicked += () => { flow.UserActivity(); flow.Previous(); };
             ui.ExitClicked += () => { flow.UserActivity(); flow.ExitToAttract(); };
+            ui.MiniMapStopTapped += stop => { flow.UserActivity(); flow.TeleportFree(stop); };
             ui.ReduceMotionChanged += on => { flow.UserActivity(); flow.ReduceMotion = on; };
+        }
+
+        // Con la pantalla en negro: cambiar de cámara y colocar al visitante sin que se note.
+        void OnBlackout(TourMode mode, int stop)
+        {
+            bool isFree = mode == TourMode.Free;
+            rig.SetActive(!isFree);
+            free.SetActive(isFree);
+            if (isFree && stop >= 0) free.PlaceAtStop(stop);
+            ui.HideInfo();
+            shownStop = -1;
         }
 
         void Update()
         {
             if (flow == null) return;
             flow.Tick(Time.deltaTime);
-            rig.Apply(flow);
             ui.SetFade(flow.FadeAlpha);
 
-            bool attract = flow.Mode == TourMode.Attract;
-            ui.ShowAttract(attract);
-            ui.ShowBanner(attract && flow.AtStop ? RoomName(flow.CurrentRoomId) : null);
+            switch (flow.Mode)
+            {
+                case TourMode.Free: UpdateFree(); break;
+                case TourMode.Attract: UpdateAttract(); break;
+                default: UpdateGuided(); break;
+            }
+        }
 
-            if (attract) { if (shownStop != -1) { ui.HideInfo(); shownStop = -1; } return; }
+        void UpdateAttract()
+        {
+            rig.Apply(flow);
+            ui.ShowAttract(true);
+            ui.ShowFree(false);
+            ui.ShowBanner(flow.AtStop ? RoomName(flow.CurrentRoomId) : null);
+            if (shownStop != -1) { ui.HideInfo(); shownStop = -1; }
+        }
 
-            // Guiado: el contenido de la ficha cambia al llegar a cada sala.
+        void UpdateGuided()
+        {
+            rig.Apply(flow);
+            ui.ShowAttract(false);
+            ui.ShowFree(false);
+            ui.ShowBanner(null);
+
+            // El contenido de la ficha cambia al llegar a cada sala.
             if (flow.InfoVisible && flow.StopIndex != shownStop)
             {
-                var stop = path.stops[flow.StopIndex];
-                var f = info.Find(stop.roomId);
+                var f = info.Find(path.stops[flow.StopIndex].roomId);
                 if (f != null)
                 {
                     ui.ShowInfo(f, flow.StopIndex, flow.StopCount, flow.IsLastStop, flow.StopIndex > 0);
                     shownStop = flow.StopIndex;
                 }
             }
+        }
+
+        void UpdateFree()
+        {
+            ui.ShowAttract(false);
+            ui.ShowBanner(null);
+            ui.ShowFree(true);
+            if (!free.Active) return;
+
+            free.Tick(input);
+            Vector2 p = free.PlanPosition;
+            var room = RoomLocator.RoomAt(layout, p.x, p.y);
+            ui.SetFreeState(p.x, p.y, free.YawDegrees, room != null ? room.id : -1, room != null ? room.name : null);
         }
 
         /// <summary>Cualquier toque, clic o tecla reinicia el contador de inactividad (lo llama KioskManager).</summary>

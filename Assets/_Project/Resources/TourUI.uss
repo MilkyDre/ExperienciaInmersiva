@@ -48,3 +48,15 @@
 /* Accesibilidad */
 .access { position: absolute; left: 60px; bottom: 60px; flex-direction: row; }
 .btn-small { min-width: 0; height: 120px; font-size: 38px; padding-left: 36px; padding-right: 36px; background-color: rgba(40, 62, 74, 0.92); }
+
+/* Hito 3: exploración libre */
+.attract-buttons { flex-direction: row; justify-content: center; }
+.btn-big-alt { background-color: rgb(40, 62, 74); }
+.free { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.free-hint { position: absolute; left: 60px; top: 60px; max-width: 1700px; font-size: 40px; color: rgb(255, 255, 255); white-space: normal; background-color: rgba(8, 20, 28, 0.7); padding: 18px 36px; border-radius: 28px; }
+.free-exit { position: absolute; right: 60px; top: 60px; }
+.free-bottom { position: absolute; left: 0; right: 0; bottom: 60px; align-items: center; }
+.minimap-card { padding: 20px; background-color: rgba(10, 26, 36, 0.9); border-radius: 36px; align-items: center; }
+.minimap-room { font-size: 40px; -unity-font-style: bold; color: rgb(255, 255, 255); margin-bottom: 10px; }
+.minimap-label { position: absolute; width: 90px; height: 48px; font-size: 34px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(10, 24, 32); }
+.minimap-label-dark { color: rgb(255, 255, 255); }

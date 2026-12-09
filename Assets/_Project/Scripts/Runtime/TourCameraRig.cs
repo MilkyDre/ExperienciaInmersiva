@@ -22,6 +22,7 @@ namespace CentroInnovacion
         Transform lookTarget;
         CinemachineCamera vcam;
         CinemachineSplineDolly dolly;
+        CinemachineBrain brain;
         float shown, vel;
 
         public SplineContainer Container { get; private set; }
@@ -57,8 +58,17 @@ namespace CentroInnovacion
                 var composer = vgo.AddComponent<CinemachineRotationComposer>();
                 composer.Damping = new Vector2(0.6f, 0.6f);
                 vcam.Target = new CameraTarget { LookAtTarget = lookTarget };
-                if (cam.GetComponent<CinemachineBrain>() == null) cam.gameObject.AddComponent<CinemachineBrain>();
+                brain = cam.GetComponent<CinemachineBrain>();
+                if (brain == null) brain = cam.gameObject.AddComponent<CinemachineBrain>();
             }
+        }
+
+        /// <summary>Entrega o recupera el control de la cámara principal (la exploración libre la maneja a mano).</summary>
+        public void SetActive(bool active)
+        {
+            if (brain != null) brain.enabled = active;
+            if (vcam != null) vcam.enabled = active;
+            if (active) shown = float.MaxValue;   // fuerza un corte limpio en el próximo Apply
         }
 
         public void Apply(TourFlow flow)
