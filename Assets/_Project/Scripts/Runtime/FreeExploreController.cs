@@ -93,6 +93,7 @@ namespace CentroInnovacion
             path.Sample(stop.distance, out ax, out az);
             path.Sample(Mathf.Min(path.Length, stop.distance + 1.5f), out bx, out bz);
             Vector3 dir = LayoutSpace.ToWorld(bx - ax, bz - az);
+            if (stop.hasLook) dir = LayoutSpace.ToWorld(stop.lookX - stop.x, stop.lookZ - stop.z);   // mira hacia el punto de la sala
             yaw = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
             pitch = 0f; fov = defaultFov;
             active = true;

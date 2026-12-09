@@ -24,6 +24,7 @@ namespace CentroInnovacion
         CinemachineSplineDolly dolly;
         CinemachineBrain brain;
         float shown, vel;
+        float lookBlend;   // 0 = mira por la trayectoria, 1 = mira hacia el punto de la sala (p. ej. la pantalla del barco)
 
         public SplineContainer Container { get; private set; }
 
@@ -81,7 +82,18 @@ namespace CentroInnovacion
             float lookD = Mathf.Clamp(shown + flow.Direction * lookAhead, 0f, path.Length);
             float lx, lz;
             path.Sample(lookD, out lx, out lz);
-            lookTarget.position = LayoutSpace.ToWorld(lx, lz, eyeHeight - 0.05f);
+            Vector3 pathLook = LayoutSpace.ToWorld(lx, lz, eyeHeight - 0.05f);
+
+            // En salas con punto de mira (hasLook) la cámara gira hacia él al detenerse y vuelve a la trayectoria al partir.
+            var stop = flow.AtStop && flow.StopIndex >= 0 ? path.stops[flow.StopIndex] : null;
+            float want = stop != null && stop.hasLook && !flow.Fading ? 1f : 0f;
+            lookBlend = flow.ReduceMotion || cut ? want : Mathf.MoveTowards(lookBlend, want, Time.deltaTime / 1.4f);
+            if (stop != null && stop.hasLook && lookBlend > 0f)
+            {
+                float k = lookBlend * lookBlend * (3f - 2f * lookBlend);
+                lookTarget.position = Vector3.Lerp(pathLook, LayoutSpace.ToWorld(stop.lookX, stop.lookZ, eyeHeight - 0.05f), k);
+            }
+            else lookTarget.position = pathLook;
 
             if (useCinemachine)
             {

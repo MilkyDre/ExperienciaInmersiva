@@ -60,3 +60,9 @@
 .minimap-room { font-size: 40px; -unity-font-style: bold; color: rgb(255, 255, 255); margin-bottom: 10px; }
 .minimap-label { position: absolute; width: 90px; height: 48px; font-size: 34px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(10, 24, 32); }
 .minimap-label-dark { color: rgb(255, 255, 255); }
+
+/* Hito 4: timón de la sala del barco */
+.helm { position: absolute; bottom: 40px; width: 700px; align-items: center; padding: 20px; background-color: rgba(10, 26, 36, 0.55); border-radius: 44px; }
+.helm-left { left: 960px; }
+.helm-right { right: 60px; }
+.helm-caption { font-size: 44px; -unity-font-style: bold; color: rgb(255, 255, 255); margin-bottom: 10px; }

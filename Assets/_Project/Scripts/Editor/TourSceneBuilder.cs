@@ -37,6 +37,10 @@ namespace CentroInnovacion.Editor
             ProjectPaths.EnsureFolder(ProjectPaths.Scenes);
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             GreyboxBuilder.Populate(dto, false);
+            // Ambiente plano y oscuro: las salas oscuras no deben recibir luz del cielo. (Hito 7: luz horneada con APV.)
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+            RenderSettings.ambientLight = new Color(0.16f, 0.17f, 0.20f);
+            var barco = BarcoBuilder.Build(dto);
 
             var camGo = new GameObject("Main Camera");
             camGo.tag = "MainCamera";
@@ -61,7 +65,7 @@ namespace CentroInnovacion.Editor
 
             var tourGo = new GameObject("TourController");
             var tour = tourGo.AddComponent<TourController>();
-            tour.layoutJson = layoutAsset; tour.roomInfoJson = infoAsset; tour.rig = rig; tour.ui = ui; tour.free = free; tour.input = router;
+            tour.layoutJson = layoutAsset; tour.roomInfoJson = infoAsset; tour.rig = rig; tour.ui = ui; tour.free = free; tour.input = router; tour.barco = barco;
 
             var kioskGo = new GameObject("KioskManager");
             kioskGo.AddComponent<KioskManager>().tour = tour;
@@ -90,6 +94,8 @@ namespace CentroInnovacion.Editor
             var path = TourPlanner.Build(dto);
             Debug.Log("[Centro Innovación] Trayectoria: " + path.xs.Length + " puntos, " + path.Length.ToString("0.0") + " m, " + path.stops.Count + " paradas.");
             RouteValidator.Report(TourValidator.Validate(dto, path, JsonUtility.FromJson<RoomInfoFile>(infoAsset.text)));
+            foreach (var i in BarcoValidator.Validate(dto, BarcoPlanner.Plan(dto)))
+                if (i.Severity == Severity.Error) Debug.LogError("[Barco " + i.Code + "] " + i.Message); else Debug.Log("[Barco " + i.Code + "] " + i.Message);
         }
     }
 }

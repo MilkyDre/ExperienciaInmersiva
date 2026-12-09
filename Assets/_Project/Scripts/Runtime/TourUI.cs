@@ -14,6 +14,8 @@ namespace CentroInnovacion
         public event Action StartGuidedClicked, ExploreClicked, NextClicked, PreviousClicked, ExitClicked;
         public event Action<bool> ReduceMotionChanged;
         public event Action<int> MiniMapStopTapped;
+        public event Action HelmGrabbed, HelmReleased;
+        public event Action<float> HelmDragged;
 
         UIDocument doc;
         VisualElement attract, banner, fade, free;
@@ -22,6 +24,8 @@ namespace CentroInnovacion
         RoomInfoPanel panel;
         Button motionButton;
         bool reduceMotion;
+        VisualElement helm;
+        HelmWheel helmWheel;
 
         public void Build(LayoutDto layout, TourPath path)
         {
@@ -91,6 +95,17 @@ namespace CentroInnovacion
             free.style.display = DisplayStyle.None;
             root.Add(free);
 
+            // Timón táctil (sala del barco): rueda grande para arrastrar con un dedo.
+            helm = new VisualElement(); helm.AddToClassList("helm"); helm.pickingMode = PickingMode.Position;
+            var helmCaption = new Label("Toma el timón y gira"); helmCaption.AddToClassList("helm-caption"); helmCaption.pickingMode = PickingMode.Ignore;
+            helmWheel = new HelmWheel(620f);
+            helmWheel.Grabbed += () => HelmGrabbed?.Invoke();
+            helmWheel.Released += () => HelmReleased?.Invoke();
+            helmWheel.Dragged += d => HelmDragged?.Invoke(d);
+            helm.Add(helmCaption); helm.Add(helmWheel);
+            helm.style.display = DisplayStyle.None;
+            root.Add(helm);
+
             // Accesibilidad.
             var access = new VisualElement(); access.AddToClassList("access"); access.pickingMode = PickingMode.Ignore;
             motionButton = new Button(ToggleMotion);
@@ -108,6 +123,16 @@ namespace CentroInnovacion
         public void ShowAttract(bool visible)
         {
             attract.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        /// <summary>Rueda del timón: a la izquierda de la ficha (recorrido guiado) o abajo a la derecha (exploración libre).</summary>
+        public void ShowHelm(bool visible, bool rightSide, float wheelAngle)
+        {
+            helm.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!visible) return;
+            helm.EnableInClassList("helm-right", rightSide);
+            helm.EnableInClassList("helm-left", !rightSide);
+            helmWheel.SetAngle(wheelAngle);
         }
 
         public void ShowFree(bool visible)

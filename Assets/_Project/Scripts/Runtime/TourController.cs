@@ -17,6 +17,7 @@ namespace CentroInnovacion
         public FreeExploreController free;
         public TouchInputRouter input;
         public TourUI ui;
+        public BarcoExperience barco;   // sala 4; opcional (si falta, el recorrido funciona igual)
 
         TourFlow flow;
         TourPath path;
@@ -24,6 +25,7 @@ namespace CentroInnovacion
         RoomInfoFile info;
         readonly Dictionary<int, string> names = new Dictionary<int, string>();
         int shownStop = -1;
+        int freeRoomId = -1;
 
         public TourFlow Flow { get { return flow; } }
         public TourPath Path { get { return path; } }
@@ -52,6 +54,14 @@ namespace CentroInnovacion
             ui.ExitClicked += () => { flow.UserActivity(); flow.ExitToAttract(); };
             ui.MiniMapStopTapped += stop => { flow.UserActivity(); flow.TeleportFree(stop); };
             ui.ReduceMotionChanged += on => { flow.UserActivity(); flow.ReduceMotion = on; };
+
+            if (barco != null)
+            {
+                barco.Setup();
+                ui.HelmGrabbed += () => { flow.UserActivity(); barco.Grab(); };
+                ui.HelmReleased += () => barco.Release();
+                ui.HelmDragged += d => { flow.UserActivity(); barco.Drag(d); };
+            }
         }
 
         // Con la pantalla en negro: cambiar de cámara y colocar al visitante sin que se note.
@@ -77,6 +87,22 @@ namespace CentroInnovacion
                 case TourMode.Attract: UpdateAttract(); break;
                 default: UpdateGuided(); break;
             }
+            UpdateBarco();
+        }
+
+        // Sala 4: la pantalla del barco siempre se anima; el timón táctil aparece solo cuando el visitante está en la sala
+        // (guiado o libre) y no durante un fundido. En modo atracción el barco navega solo.
+        void UpdateBarco()
+        {
+            if (barco == null) return;
+            bool inBarco = flow.Mode == TourMode.Free
+                ? free.Active && freeRoomId == BarcoPlanner.BarcoRoomId
+                : flow.AtStop && flow.CurrentRoomId == BarcoPlanner.BarcoRoomId;
+            bool interactive = inBarco && flow.Mode != TourMode.Attract && !flow.Fading;
+            if (!interactive && barco.Held) barco.Release();
+
+            barco.Tick(Time.deltaTime, flow.ReduceMotion, flow.Mode == TourMode.Attract);
+            ui.ShowHelm(interactive, flow.Mode == TourMode.Free, barco.Wheel);
         }
 
         void UpdateAttract()
@@ -117,6 +143,7 @@ namespace CentroInnovacion
             free.Tick(input);
             Vector2 p = free.PlanPosition;
             var room = RoomLocator.RoomAt(layout, p.x, p.y);
+            freeRoomId = room != null ? room.id : -1;
             ui.SetFreeState(p.x, p.y, free.YawDegrees, room != null ? room.id : -1, room != null ? room.name : null);
         }
 
