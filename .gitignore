@@ -41,3 +41,6 @@ tools/**/bin/
 tools/**/obj/
 __pycache__/
 .DS_Store
+
+# El runner .NET de tools/ sí se versiona
+!tools/**/*.csproj
