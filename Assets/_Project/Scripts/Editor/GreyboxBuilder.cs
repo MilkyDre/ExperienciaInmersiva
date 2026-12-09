@@ -1,0 +1,184 @@
+using System.Collections.Generic;
+using System.Linq;
+using CentroInnovacion.Core;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace CentroInnovacion.Editor
+{
+    /// <summary>
+    /// Genera la escena Greybox desde los datos (nunca a mano). Se puede regenerar cuantas veces haga falta.
+    /// Coordenadas: ver LayoutSpace (Z_mundo = -Z_planta).
+    /// </summary>
+    public static class GreyboxBuilder
+    {
+        static readonly Dictionary<string, Color> FloorColors = new Dictionary<string, Color>
+        {
+            { Lighting.Lit,      new Color32(0xD9, 0xDE, 0xE0, 255) },
+            { Lighting.Semidark, new Color32(0x8E, 0x99, 0xA0, 255) },
+            { Lighting.Dark,     new Color32(0x2B, 0x36, 0x40, 255) },
+            { Lighting.Natural,  new Color32(0xE8, 0xE1, 0xC8, 255) },
+            { Lighting.Passage,  new Color32(0xB8, 0xC9, 0x9A, 255) },
+        };
+
+        [MenuItem("Tools/Centro Innovación/2 Generar greybox")]
+        public static void Build()
+        {
+            var route = AssetDatabase.LoadAssetAtPath<RouteData>(ProjectPaths.RouteAsset);
+            if (route == null) { LayoutImporter.Import(); route = AssetDatabase.LoadAssetAtPath<RouteData>(ProjectPaths.RouteAsset); }
+            if (route == null) return;
+
+            var dto = route.ToLayoutDto();
+            if (!RouteValidator.Report(LayoutValidator.Validate(dto)))
+            {
+                EditorUtility.DisplayDialog("Greybox", "La ruta tiene errores; corrígelos en layout.json (ver Consola) antes de generar.", "OK");
+                return;
+            }
+
+            ProjectPaths.EnsureFolder(ProjectPaths.Scenes);
+            ProjectPaths.EnsureFolder(ProjectPaths.Materials);
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            var root = new GameObject("Greybox").transform;
+            var pisos = Group(root, "Pisos"); var muros = Group(root, "Muros"); var pilares = Group(root, "Pilares");
+            var puertas = Group(root, "Puertas"); var salas = Group(root, "Salas");
+
+            float h = dto.shell.clearHeight, L = dto.shell.lengthX, W = dto.shell.widthZ, t = dto.shell.wallThickness;
+            var matWall = Mat("Muro", new Color32(0xF1, 0xF3, 0xF4, 255));
+            var matPillar = Mat("Pilar", new Color32(0x8C, 0x94, 0x98, 255));
+            var matSlab = Mat("Losa", new Color32(0x6F, 0x78, 0x7C, 255));
+            var matEmerg = Mat("Emergencia", new Color32(0x1F, 0xC0, 0x6A, 255), true);
+
+            // Losa del piso 2.
+            Cube("Losa", root, 0, L, 0, W, -dto.shell.slabThickness - 0.05f, -0.05f, matSlab);
+
+            // Salas: pisos por rectángulo + marcador + etiqueta.
+            foreach (var r in dto.rooms)
+            {
+                var go = new GameObject("Sala_" + r.id.ToString("000") + "_" + r.name);
+                go.transform.SetParent(salas, false);
+                var marker = go.AddComponent<RoomMarker>();
+                marker.roomId = r.id; marker.displayName = r.name; marker.kind = r.kind; marker.lighting = r.lighting;
+
+                string lit = r.kind == RoomKind.Service || r.kind == RoomKind.Existing ? "servicio"
+                           : (r.kind == RoomKind.Entry || r.kind == RoomKind.Exit) ? "nucleo" : r.lighting;
+                Color c = lit == "servicio" ? (Color)new Color32(0xBF, 0xA9, 0x8A, 255)
+                        : lit == "nucleo" ? (Color)new Color32(0xD9, 0xC9, 0xA6, 255)
+                        : FloorColors[r.lighting];
+                var floorMat = Mat("Piso_" + lit, c);
+
+                // La sala que comparte espacio con otra (hall) se sube 3 mm para evitar z-fighting.
+                bool raise = dto.rooms.Any(o => o.hallOverlaps.Contains(r.id));
+                float y1 = raise ? 0.003f : 0f;
+
+                var bounds = new List<Bounds>();
+                foreach (var q in r.rects)
+                {
+                    float x0 = Mathf.Max(q.x0, t), x1 = Mathf.Min(q.x1, L - t), z0 = Mathf.Max(q.z0, t), z1 = Mathf.Min(q.z1, W - t);
+                    var f = Cube("Piso", go.transform, x0, x1, z0, z1, y1 - 0.05f, y1, floorMat);
+                    f.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    bounds.Add(new Bounds(LayoutSpace.ToWorld((x0 + x1) / 2, (z0 + z1) / 2, h / 2), new Vector3(x1 - x0, h, z1 - z0)));
+                }
+                marker.bounds = bounds.ToArray();
+
+                var q0 = r.rects[0];
+                Label(go.transform, r.id < 100 ? r.id + "  " + r.name : r.name, LayoutSpace.ToWorld(Mathf.Clamp(q0.CenterX, t, L - t), Mathf.Clamp(q0.CenterZ, t, W - t), 0.02f));
+            }
+
+            // Muros y dinteles (calculados en Core/WallPlanner).
+            foreach (var b in WallPlanner.Plan(dto))
+                Cube(b.kind == "lintel" ? "Dintel" : "Muro", muros, b.x0, b.x1, b.z0, b.z1, b.y0, b.y1, matWall);
+
+            // Pilares existentes.
+            float ps = dto.pillarSize;
+            foreach (var p in dto.pillars)
+                Cube("Pilar", pilares, p.x - ps / 2, p.x + ps / 2, p.z - ps / 2, p.z + ps / 2, 0, h, matPillar);
+
+            // Marcadores de puertas (+ cartel verde en las de emergencia).
+            foreach (var d in dto.doors)
+            {
+                var go = new GameObject("Puerta_" + d.id + (d.emergency ? "_emergencia" : ""));
+                go.transform.SetParent(puertas, false);
+                float px = d.axis == "X" ? d.at : d.center, pz = d.axis == "X" ? d.center : d.at;
+                go.transform.position = LayoutSpace.ToWorld(px, pz, 0f);
+                var m = go.AddComponent<DoorMarker>();
+                m.doorId = d.id; m.roomA = d.a; m.roomB = d.b; m.width = d.width; m.emergency = d.emergency;
+                if (d.emergency)
+                {
+                    var sign = Cube("Cartel", go.transform, px - 0.3f, px + 0.3f, pz - 0.3f, pz + 0.3f, dto.shell.doorHeight + 0.05f, dto.shell.doorHeight + 0.2f, matEmerg);
+                    sign.transform.localScale = new Vector3(d.axis == "Z" ? 0.6f : 0.08f, 0.15f, d.axis == "Z" ? 0.08f : 0.6f);
+                    sign.transform.position = LayoutSpace.ToWorld(px, pz, dto.shell.doorHeight + 0.12f);
+                }
+            }
+
+            // Luz y cámara de planta (norte arriba, Aldunate a la izquierda).
+            var sun = new GameObject("Luz direccional").AddComponent<Light>();
+            sun.type = LightType.Directional; sun.intensity = 1.1f; sun.shadows = LightShadows.Soft;
+            sun.transform.rotation = Quaternion.Euler(55f, -30f, 0f);
+            var camGo = new GameObject("Cámara planta"); camGo.tag = "MainCamera";
+            var cam = camGo.AddComponent<Camera>();
+            cam.orthographic = true; cam.orthographicSize = 15f;
+            cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color32(0x1A, 0x22, 0x28, 255);
+            camGo.transform.position = LayoutSpace.ToWorld(L / 2, W / 2, 40f);
+            camGo.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+
+            EditorSceneManager.SaveScene(scene, ProjectPaths.GreyboxScene);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Centro Innovación] Greybox generado en " + ProjectPaths.GreyboxScene + ": " + dto.rooms.Count + " salas, " + dto.doors.Count + " puertas, " + dto.pillars.Count + " pilares.");
+        }
+
+        // ---- utilidades ----------------------------------------------------------------
+
+        static Transform Group(Transform parent, string name)
+        {
+            var g = new GameObject(name).transform; g.SetParent(parent, false); return g;
+        }
+
+        /// <summary>Caja alineada a los ejes, definida en coordenadas de planta (X, Z) y alturas (Y).</summary>
+        static GameObject Cube(string name, Transform parent, float x0, float x1, float z0, float z1, float y0, float y1, Material mat)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            go.transform.SetParent(parent, false);
+            go.transform.position = LayoutSpace.ToWorld((x0 + x1) / 2, (z0 + z1) / 2, (y0 + y1) / 2);
+            go.transform.localScale = new Vector3(x1 - x0, y1 - y0, z1 - z0);
+            go.GetComponent<Renderer>().sharedMaterial = mat;
+            GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic | StaticEditorFlags.ContributeGI | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic);
+            return go;
+        }
+
+        static void Label(Transform parent, string text, Vector3 worldPos)
+        {
+            var go = new GameObject("Etiqueta");
+            go.transform.SetParent(parent, false);
+            go.transform.position = worldPos;
+            go.transform.rotation = Quaternion.Euler(90f, 0f, 0f); // legible desde arriba
+            var tm = go.AddComponent<TextMesh>();
+            tm.text = text; tm.characterSize = 0.12f; tm.fontSize = 48;
+            tm.anchor = TextAnchor.MiddleCenter; tm.alignment = TextAlignment.Center;
+            tm.color = new Color32(0x10, 0x20, 0x28, 255);
+            // Un TextMesh creado por script necesita fuente y su material (si no, no se dibuja).
+            tm.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            go.GetComponent<MeshRenderer>().sharedMaterial = tm.font.material;
+        }
+
+        static Material Mat(string name, Color color, bool emissive = false)
+        {
+            string path = ProjectPaths.Materials + "/" + name + ".mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null)
+            {
+                var sh = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+                m = new Material(sh);
+                AssetDatabase.CreateAsset(m, path);
+            }
+            m.SetColor("_BaseColor", color);
+            m.SetColor("_Color", color);
+            if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.1f);
+            if (emissive) { m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", color * 1.5f); }
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+    }
+}
