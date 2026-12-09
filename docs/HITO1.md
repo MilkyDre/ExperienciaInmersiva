@@ -66,4 +66,4 @@ Para cambiar una medida: editar `layout.json` y repetir 1, 3 y 2. No se edita na
 - Hay **2 pilares dentro de la sala del barco** (X=35,4; Z=4,5 y 8,9): afectan la pantalla envolvente del hito 4.
 - El carril 8→9→10 cruza el hall: necesita mampara o cordón guía para no mezclarse con el flujo 0→1.
 - Las salidas de emergencia desembocan en salas 1, 2, 3 y 12; falta confirmar el recorrido de evacuación real y la normativa.
-- La oficina existente del plano (X≈1,5–7,0; Z≈9,6–12,0) se superpone con enfermería y colación: se asume demolida.
+- La oficina existente del plano (X≈1,5–7,0; Z≈9,6–12,0) coincide con la enfermería (según tu HTML "ocupa la oficina existente"); la colación recortada (X 5,0–7,0) solapa su parte este. Confirmar qué se conserva.

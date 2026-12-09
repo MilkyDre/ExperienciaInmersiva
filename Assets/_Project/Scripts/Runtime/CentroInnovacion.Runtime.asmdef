@@ -1,7 +1,13 @@
 {
   "name": "CentroInnovacion.Runtime",
   "rootNamespace": "CentroInnovacion",
-  "references": [ "CentroInnovacion.Core" ],
+  "references": [
+    "CentroInnovacion.Core",
+    "Unity.Cinemachine",
+    "Unity.Splines",
+    "Unity.Mathematics",
+    "Unity.InputSystem"
+  ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

@@ -4,7 +4,9 @@
   "references": [
     "CentroInnovacion.Core",
     "CentroInnovacion.Runtime",
-    "Unity.RenderPipelines.Universal.Runtime"
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.InputSystem",
+    "UnityEngine.UI"
   ],
   "includePlatforms": [ "Editor" ],
   "excludePlatforms": [],

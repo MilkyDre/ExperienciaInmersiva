@@ -73,6 +73,9 @@ namespace CentroInnovacion.Core
         // Ids de salas con las que este recinto puede compartir espacio (el hall).
         public List<int> hallOverlaps = new List<int>();
         public string note;
+        // Punto de parada de la cámara en el recorrido (si no se indica, el centro del primer rectángulo).
+        public bool hasAnchor;
+        public float anchorX, anchorZ;
 
         public bool IsDark { get { return lighting == Lighting.Dark; } }
         public bool InRoute

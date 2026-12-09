@@ -25,20 +25,37 @@ namespace CentroInnovacion.Editor
         [MenuItem("Tools/Centro Innovación/2 Generar greybox")]
         public static void Build()
         {
+            var dto = LoadValidated();
+            if (dto == null) return;
+
+            ProjectPaths.EnsureFolder(ProjectPaths.Scenes);
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            Populate(dto, true);
+            EditorSceneManager.SaveScene(scene, ProjectPaths.GreyboxScene);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Centro Innovación] Greybox generado en " + ProjectPaths.GreyboxScene + ": " + dto.rooms.Count + " salas, " + dto.doors.Count + " puertas, " + dto.pillars.Count + " pilares.");
+        }
+
+        /// <summary>Lee Route.asset (importándolo si falta) y valida la ruta. Devuelve null si hay errores.</summary>
+        public static LayoutDto LoadValidated()
+        {
             var route = AssetDatabase.LoadAssetAtPath<RouteData>(ProjectPaths.RouteAsset);
             if (route == null) { LayoutImporter.Import(); route = AssetDatabase.LoadAssetAtPath<RouteData>(ProjectPaths.RouteAsset); }
-            if (route == null) return;
+            if (route == null) return null;
 
             var dto = route.ToLayoutDto();
             if (!RouteValidator.Report(LayoutValidator.Validate(dto)))
             {
                 EditorUtility.DisplayDialog("Greybox", "La ruta tiene errores; corrígelos en layout.json (ver Consola) antes de generar.", "OK");
-                return;
+                return null;
             }
+            return dto;
+        }
 
-            ProjectPaths.EnsureFolder(ProjectPaths.Scenes);
+        /// <summary>Construye el edificio en la escena abierta. plantaCamera: agrega luz y cámara cenital.</summary>
+        public static void Populate(LayoutDto dto, bool plantaCamera)
+        {
             ProjectPaths.EnsureFolder(ProjectPaths.Materials);
-            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             var root = new GameObject("Greybox").transform;
             var pisos = Group(root, "Pisos"); var muros = Group(root, "Muros"); var pilares = Group(root, "Pilares");
@@ -116,16 +133,15 @@ namespace CentroInnovacion.Editor
             var sun = new GameObject("Luz direccional").AddComponent<Light>();
             sun.type = LightType.Directional; sun.intensity = 1.1f; sun.shadows = LightShadows.Soft;
             sun.transform.rotation = Quaternion.Euler(55f, -30f, 0f);
-            var camGo = new GameObject("Cámara planta"); camGo.tag = "MainCamera";
-            var cam = camGo.AddComponent<Camera>();
-            cam.orthographic = true; cam.orthographicSize = 15f;
-            cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color32(0x1A, 0x22, 0x28, 255);
-            camGo.transform.position = LayoutSpace.ToWorld(L / 2, W / 2, 40f);
-            camGo.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
-
-            EditorSceneManager.SaveScene(scene, ProjectPaths.GreyboxScene);
-            AssetDatabase.SaveAssets();
-            Debug.Log("[Centro Innovación] Greybox generado en " + ProjectPaths.GreyboxScene + ": " + dto.rooms.Count + " salas, " + dto.doors.Count + " puertas, " + dto.pillars.Count + " pilares.");
+            if (plantaCamera)
+            {
+                var camGo = new GameObject("Cámara planta"); camGo.tag = "MainCamera";
+                var cam = camGo.AddComponent<Camera>();
+                cam.orthographic = true; cam.orthographicSize = 15f;
+                cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color32(0x1A, 0x22, 0x28, 255);
+                camGo.transform.position = LayoutSpace.ToWorld(L / 2, W / 2, 40f);
+                camGo.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+            }
         }
 
         // ---- utilidades ----------------------------------------------------------------

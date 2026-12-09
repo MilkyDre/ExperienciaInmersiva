@@ -8,7 +8,7 @@ using CentroInnovacion.Core;
 // Uso: dotnet run --project tools/LayoutCheck [ruta/layout.json]
 // Valida el layout y además corre pruebas negativas: rompe el layout a propósito
 // y comprueba que el validador detecta cada falla.
-static class Program
+static partial class Program
 {
     static readonly JsonSerializerOptions Opt = new JsonSerializerOptions { IncludeFields = true, PropertyNameCaseInsensitive = true };
 
@@ -51,7 +51,8 @@ static class Program
         if (failed > 0) Console.WriteLine(failed + " pruebas negativas fallaron.");
 
         int wallFailures = CheckWalls(layout);
-        return ok && failed == 0 && wallFailures == 0 ? 0 : 1;
+        int tourFailures = TourChecks.Run(layout, path);
+        return ok && failed == 0 && wallFailures == 0 && tourFailures == 0 ? 0 : 1;
     }
 
     // Comprueba que el planificador de muros deja libres las puertas y cierra todo borde que no es puerta.

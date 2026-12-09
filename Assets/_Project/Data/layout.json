@@ -89,6 +89,9 @@
       "kind": "route",
       "lighting": "pasillo",
       "rects": [{"x0": 7.0, "x1": 9.2, "z0": 2.2, "z1": 11.5}],
+      "hasAnchor": true,
+      "anchorX": 8.1,
+      "anchorZ": 10.2,
       "note": "Carril de 2,2 m: llega desde la sala 8 (Z 2,4-4,4), cruza el hall y sigue por un pasillo que recorta la colación (Z 9,2-11,5) hasta la sala 10. Requiere cordón guía o mampara para no mezclarse con el flujo 0->1."
     },
     {
