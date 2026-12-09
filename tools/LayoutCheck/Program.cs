@@ -53,7 +53,8 @@ static partial class Program
         int wallFailures = CheckWalls(layout);
         int tourFailures = TourChecks.Run(layout, path);
         int freeFailures = FreeChecks.Run(layout);
-        return ok && failed == 0 && wallFailures == 0 && tourFailures == 0 && freeFailures == 0 ? 0 : 1;
+        int barcoFailures = BarcoChecks.Run(layout);
+        return ok && failed == 0 && wallFailures == 0 && tourFailures == 0 && freeFailures == 0 && barcoFailures == 0 ? 0 : 1;
     }
 
     // Comprueba que el planificador de muros deja libres las puertas y cierra todo borde que no es puerta.

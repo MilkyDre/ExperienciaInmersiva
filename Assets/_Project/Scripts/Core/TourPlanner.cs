@@ -9,6 +9,8 @@ namespace CentroInnovacion.Core
         public int roomId;
         public float distance;   // metros recorridos sobre la trayectoria
         public float x, z;       // posición de planta del punto de parada
+        public bool hasLook;     // la cámara mira hacia (lookX, lookZ) mientras se detiene
+        public float lookX, lookZ;
     }
 
     /// <summary>Trayectoria de la cámara guiada (polilínea suave en coordenadas de planta).</summary>
@@ -116,7 +118,11 @@ namespace CentroInnovacion.Core
                 if (r.kind != RoomKind.Route) continue;
                 var a = Anchor(r);
                 float from = path.stops.Count > 0 ? path.stops[path.stops.Count - 1].distance + 0.5f : 0f;
-                path.stops.Add(new TourStop { roomId = id, x = a.x, z = a.z, distance = path.Project(a.x, a.z, from) });
+                path.stops.Add(new TourStop
+                {
+                    roomId = id, x = a.x, z = a.z, distance = path.Project(a.x, a.z, from),
+                    hasLook = r.hasLook, lookX = r.lookX, lookZ = r.lookZ
+                });
             }
             return path;
         }

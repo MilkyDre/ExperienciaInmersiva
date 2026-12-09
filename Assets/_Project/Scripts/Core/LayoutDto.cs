@@ -76,6 +76,9 @@ namespace CentroInnovacion.Core
         // Punto de parada de la cámara en el recorrido (si no se indica, el centro del primer rectángulo).
         public bool hasAnchor;
         public float anchorX, anchorZ;
+        // Hacia dónde mira la cámara guiada mientras se detiene en esta sala (si no se indica, sigue la trayectoria).
+        public bool hasLook;
+        public float lookX, lookZ;
 
         public bool IsDark { get { return lighting == Lighting.Dark; } }
         public bool InRoute

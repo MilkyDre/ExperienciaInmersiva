@@ -53,7 +53,14 @@
       "name": "Navega en barco",
       "kind": "route",
       "lighting": "oscura",
-      "rects": [{"x0": 31.4, "x1": 37.2, "z0": 0.15, "z1": 9.2}]
+      "rects": [{"x0": 31.4, "x1": 37.2, "z0": 0.15, "z1": 9.2}],
+      "hasAnchor": true,
+      "anchorX": 32.9,
+      "anchorZ": 4.5,
+      "hasLook": true,
+      "lookX": 36.2,
+      "lookZ": 4.5,
+      "note": "Cubierta fija con el timón; pantalla envolvente en U (norte, este y sur) con hueco para la salida de emergencia E04. El pilar (35,4; 4,5) hace de palo mayor."
     },
     {
       "id": 5,
