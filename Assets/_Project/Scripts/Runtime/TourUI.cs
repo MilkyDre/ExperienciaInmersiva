@@ -60,7 +60,7 @@ namespace CentroInnovacion
             attract = new VisualElement(); attract.AddToClassList("attract"); attract.pickingMode = PickingMode.Ignore;
             var top = new VisualElement(); top.AddToClassList("attract-top"); top.pickingMode = PickingMode.Ignore;
             var title = new Label("CREA Coquimbo"); title.AddToClassList("attract-title");
-            var sub = new Label("Centro gratuito de tecnología e innovación para jóvenes · Recorre el centro antes de que exista"); sub.AddToClassList("attract-sub");
+            var sub = new Label("Centro municipal, gratuito y de tecnología e innovación para jóvenes de 12 a 25 años · Recorre el centro antes de que exista"); sub.AddToClassList("attract-sub");
             top.Add(title); top.Add(sub); attract.Add(top);
             var bottom = new VisualElement(); bottom.AddToClassList("attract-bottom"); bottom.pickingMode = PickingMode.Ignore;
             var hint = new Label("Elige cómo quieres recorrer el centro"); hint.AddToClassList("attract-hint"); hint.pickingMode = PickingMode.Ignore;
