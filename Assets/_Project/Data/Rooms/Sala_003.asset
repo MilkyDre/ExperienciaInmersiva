@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7797ad46dc1391d4795b56661eb6fc6f, type: 3}
+  m_Name: Sala_003
+  m_EditorClassIdentifier: CentroInnovacion.Runtime::CentroInnovacion.RoomData
+  data:
+    id: 3
+    name: Club de aprendizaje
+    kind: route
+    lighting: iluminada
+    rects:
+    - x0: 26
+      x1: 31.4
+      z0: 4.6
+      z1: 9.2
+    zones: []
+    hallOverlaps: 
+    note: 
+    hasAnchor: 0
+    anchorX: 0
+    anchorZ: 0
+    hasLook: 0
+    lookX: 0
+    lookZ: 0

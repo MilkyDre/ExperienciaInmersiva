@@ -58,7 +58,8 @@ namespace CentroInnovacion
                 dolly.SplineOffset = new Vector3(0f, eyeHeight, 0f);
                 var composer = vgo.AddComponent<CinemachineRotationComposer>();
                 composer.Damping = new Vector2(0.6f, 0.6f);
-                vcam.Target = new CameraTarget { LookAtTarget = lookTarget };
+                // En Cinemachine 3 LookAtTarget solo se usa con CustomLookAtTarget = true; sin eso la cámara no gira nunca.
+                vcam.Target = new CameraTarget { LookAtTarget = lookTarget, CustomLookAtTarget = true };
                 brain = cam.GetComponent<CinemachineBrain>();
                 if (brain == null) brain = cam.gameObject.AddComponent<CinemachineBrain>();
             }

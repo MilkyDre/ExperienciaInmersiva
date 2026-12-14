@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7797ad46dc1391d4795b56661eb6fc6f, type: 3}
+  m_Name: Sala_200
+  m_EditorClassIdentifier: CentroInnovacion.Runtime::CentroInnovacion.RoomData
+  data:
+    id: 200
+    name: "Colaci\xF3n (servicio)"
+    kind: service
+    lighting: iluminada
+    rects:
+    - x0: 5
+      x1: 7
+      z0: 9.2
+      z1: 13.8
+    - x0: 7
+      x1: 9.2
+      z0: 11.5
+      z1: 13.8
+    zones: []
+    hallOverlaps: 
+    note: Recortada respecto de la tabla original (5,0-9,2) para abrir el pasillo de la sala 9.
+    hasAnchor: 0
+    anchorX: 0
+    anchorZ: 0
+    hasLook: 0
+    lookX: 0
+    lookZ: 0
