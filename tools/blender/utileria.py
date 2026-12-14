@@ -25,6 +25,8 @@ PALETA = {
     "Arena": (0.85, 0.76, 0.54), "Tierra": (0.30, 0.22, 0.15), "Hoja": (0.33, 0.55, 0.32), "Hoja_clara": (0.50, 0.68, 0.36),
     "Coral_rojo": (0.91, 0.42, 0.42), "Coral_rosa": (0.95, 0.62, 0.66), "Coral_amarillo": (0.96, 0.78, 0.38),
     "Libro_rojo": (0.70, 0.25, 0.22), "Libro_azul": (0.22, 0.38, 0.62), "Libro_verde": (0.30, 0.52, 0.36),
+    "Pantalla_azul": (0.16, 0.42, 0.72), "Pantalla_verde": (0.20, 0.62, 0.48), "Acrilico": (0.55, 0.35, 0.20),
+    "Amarillo": (0.95, 0.78, 0.25),
 }
 _mats = {}
 
@@ -92,6 +94,18 @@ def lathe(cx, cy, perfil, material, seg=20):
     bm.faces.new(rings[-1])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return _obj("torno", bm, material, smooth=True)
+
+
+def seg(p0, p1, r0, material, r1=None, n=10):
+    """Cilindro (o cono) entre dos puntos: brazos, piernas, espada."""
+    import mathutils
+    a, b = mathutils.Vector(p0), mathutils.Vector(p1)
+    d = b - a
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=n, radius1=r0, radius2=r0 if r1 is None else r1, depth=d.length)
+    rot = d.normalized().to_track_quat("Z", "Y").to_matrix().to_4x4()
+    bmesh.ops.transform(bm, matrix=mathutils.Matrix.Translation((a + b) / 2) @ rot, verts=bm.verts)
+    return _obj("segmento", bm, material, smooth=True)
 
 
 def blob(cx, cy, cz, rx, ry, rz, material, sub=2, seed=0, jitter=0.12):
@@ -280,13 +294,134 @@ def sofa(w, d, h):
         box(s * w / 2 - (0.12 if s > 0 else 0), s * w / 2 + (0.12 if s < 0 else 0), -d / 2, d / 2 - 0.16, base, h - 0.12, "Tela_azul")
 
 
+def visor(cx, cy, cz, s=1.0, color="Blanco", mira=-1):
+    """Visor de RV/RA: frente redondeado, lentes oscuras al frente (mira = -1 frente hacia -Y) y correa."""
+    blob(cx, cy, cz, 0.095 * s, 0.055 * s, 0.055 * s, color, sub=2, jitter=0.0)
+    box(cx - 0.085 * s, cx + 0.085 * s, cy + mira * 0.05 * s - 0.004, cy + mira * 0.05 * s + 0.004, cz - 0.03 * s, cz + 0.03 * s, "Pantalla")
+    y0, y1 = sorted((cy - mira * 0.02 * s, cy - mira * 0.13 * s))                           # correa, hacia atrás
+    box(cx - 0.10 * s, cx + 0.10 * s, y0, y1, cz - 0.012 * s, cz + 0.012 * s, "Grafito")
+
+
 def soporte_rv(w, d, h):
-    cyl(0, 0, min(w, d) / 2 - 0.02, 0.0, 0.03, "Grafito", seg=28)                          # tapete circular
-    cyl(0, 0, min(w, d) / 2 - 0.05, 0.03, 0.035, "Cian", seg=28)
-    box(-0.05, 0.05, d / 2 - 0.12, d / 2 - 0.02, 0, h, "Metal_oscuro")                      # poste
-    box(-0.25, 0.25, d / 2 - 0.10, d / 2 - 0.04, h - 0.32, h - 0.02, "Pantalla")             # pantalla del poste
-    blob(0, d / 2 - 0.20, h - 0.40, 0.10, 0.06, 0.05, "Blanco", sub=1, jitter=0.0)           # visor colgado
-    box(-0.02, 0.02, d / 2 - 0.20, d / 2 - 0.10, h - 0.36, h - 0.33, "Metal_oscuro")
+    r = min(w, d) / 2 - 0.02
+    cyl(0, 0, r, 0.0, 0.03, "Grafito", seg=28)                                              # zona de juego marcada
+    cyl(0, 0, r - 0.03, 0.03, 0.035, "Cian", seg=28)
+    cyl(0, 0, r - 0.08, 0.035, 0.036, "Grafito", seg=28)
+    box(-0.04, 0.04, d / 2 - 0.10, d / 2 - 0.02, 0, h, "Metal_oscuro")                      # poste con monitor
+    box(-0.26, 0.26, d / 2 - 0.09, d / 2 - 0.05, h - 0.34, h - 0.02, "Pantalla_azul")
+    box(-0.28, 0.28, d / 2 - 0.05, d / 2 - 0.03, h - 0.36, h, "Grafito")
+    cyl(0.32, d / 2 - 0.15, 0.06, 0.0, 0.62, "Metal_oscuro", seg=10)                       # busto con el visor puesto
+    blob(0.32, d / 2 - 0.15, 0.74, 0.09, 0.10, 0.12, "Gris", sub=2, jitter=0.0)
+    visor(0.32, d / 2 - 0.25, 0.76, s=1.15)
+    for x in (-0.22, 0.22):                                                                 # mandos en su base
+        box(x - 0.06, x + 0.06, d / 2 - 0.30, d / 2 - 0.18, 0.0, 0.05, "Grafito")
+        cyl(x, d / 2 - 0.24, 0.035, 0.05, 0.17, "Blanco", seg=10)
+
+
+def monitor(cx, cy, z, ancho, alto, color="Pantalla_azul"):
+    box(cx - 0.12, cx + 0.12, cy - 0.06, cy + 0.06, z, z + 0.015, "Grafito")                # pie
+    box(cx - 0.02, cx + 0.02, cy, cy + 0.03, z, z + 0.12, "Grafito")
+    box(cx - ancho / 2, cx + ancho / 2, cy - 0.025, cy + 0.01, z + 0.10, z + 0.10 + alto, "Grafito")   # marco
+    box(cx - ancho / 2 + 0.015, cx + ancho / 2 - 0.015, cy - 0.03, cy - 0.025, z + 0.115, z + 0.085 + alto, color)
+
+
+def puesto_pc(w, d, h):
+    """Escritorio de 0,7 m de fondo contra el muro y, delante, el espacio de las sillas (todo dentro de w x d)."""
+    m, fd = 0.74, 0.7
+    y0 = d / 2 - fd                                                                          # borde frontal del escritorio
+    box(-w / 2, w / 2, y0, d / 2, m - 0.03, m, "Blanco")
+    for sx in (-1, 1):
+        box(sx * (w / 2 - 0.04) - 0.02, sx * (w / 2 - 0.04) + 0.02, y0 + 0.04, d / 2 - 0.04, 0, m - 0.03, "Metal_oscuro")
+    box(-w / 2 + 0.04, w / 2 - 0.04, d / 2 - 0.04, d / 2 - 0.02, 0.35, m - 0.03, "Grafito")   # faldón
+    n = 2 if w >= 1.3 else 1
+    colores = ["Pantalla_azul", "Pantalla_verde"]
+    for i in range(n):
+        x = 0 if n == 1 else (-w / 4 if i == 0 else w / 4)
+        monitor(x, d / 2 - 0.16, m, 0.52, min(0.32, h - m - 0.12), colores[i % 2])
+        box(x - 0.21, x + 0.21, y0 + 0.10, y0 + 0.25, m, m + 0.02, "Grafito")                  # teclado
+        box(x + 0.25, x + 0.31, y0 + 0.14, y0 + 0.23, m, m + 0.025, "Grafito")                 # mouse
+        tx = (0.18, 0.36) if (i == 0 or n == 1) else (-0.36, -0.18)
+        box(x + tx[0], x + tx[1], d / 2 - 0.45, d / 2 - 0.08, 0.02, 0.45, "Grafito")           # torre
+        cy = max(-d / 2 + 0.23, y0 - 0.22)
+        cyl(x, cy, 0.22, 0.0, 0.05, "Metal_oscuro", seg=10)                                     # silla
+        cyl(x, cy, 0.03, 0.05, 0.42, "Metal_oscuro", seg=8)
+        box(x - 0.21, x + 0.21, cy - 0.21, cy + 0.21, 0.42, 0.48, "Tela_azul")
+        box(x - 0.21, x + 0.21, cy - 0.24, cy - 0.19, 0.48, 0.85, "Tela_azul")                 # respaldo
+
+
+def pantalla_clase(w, d, h):
+    box(-w / 2, w / 2, -0.05, 0.05, 0.85, h - 0.05, "Grafito")                              # marco
+    box(-w / 2 + 0.04, w / 2 - 0.04, -0.055, -0.05, 0.89, h - 0.09, "Pantalla_azul")
+    box(-w * 0.3, w * 0.1, -0.06, -0.055, 1.30, 1.55, "Blanco")                              # algo proyectado
+    box(-w * 0.3, w * 0.25, -0.06, -0.055, 1.15, 1.20, "Cian")
+    for sx in (-1, 1):
+        box(sx * w * 0.3 - 0.04, sx * w * 0.3 + 0.04, -0.03, 0.03, 0.0, 0.85, "Metal_oscuro")   # patas con ruedas
+        box(sx * w * 0.3 - 0.05, sx * w * 0.3 + 0.05, -d / 2 + 0.02, d / 2 - 0.02, 0.0, 0.05, "Metal_oscuro")
+
+
+def mesa_robots(w, d, h):
+    mesa(w, d, h)
+    rnd = random.Random(5)
+    for i, x in enumerate((-w * 0.28, 0.0, w * 0.28)):
+        y = rnd.uniform(-0.08, 0.08)
+        box(x - 0.08, x + 0.08, y - 0.07, y + 0.07, h, h + 0.06, ["Naranja", "Azul", "Amarillo"][i])   # robot móvil
+        for sx in (-1, 1):
+            cyl(x + sx * 0.085, y, 0.035, h, h + 0.05, "Grafito", seg=10)
+        cyl(x, y + 0.03, 0.012, h + 0.06, h + 0.10, "Cian", seg=6)                            # sensor
+
+
+def cortadora_laser(w, d, h):
+    box(-w / 2, w / 2, -d / 2, d / 2, 0.0, 0.70, "Grafito")                                  # gabinete
+    box(-w / 2, w / 2, -d / 2, d / 2, 0.70, 0.82, "Blanco")
+    box(-w / 2 + 0.05, w / 2 - 0.05, -d / 2 + 0.05, d / 2 - 0.05, 0.82, h - 0.02, "Acrilico")  # tapa de acrílico ahumado
+    box(-w / 2, w / 2, -d / 2, d / 2, h - 0.02, h, "Blanco")
+    box(w / 2 - 0.25, w / 2 - 0.06, -d / 2 - 0.005, -d / 2, 0.45, 0.62, "Pantalla_azul")      # panel de control
+    cyl(w / 2 - 0.12, -d / 2 - 0.02, 0.03, 0.30, 0.34, "Naranja", seg=12)                     # parada de emergencia
+    box(-w / 2 + 0.08, w / 2 - 0.35, -d / 2 - 0.005, -d / 2, 0.10, 0.60, "Metal_oscuro")       # puerta
+
+
+def fresadora_cnc(w, d, h):
+    box(-w / 2, w / 2, -d / 2, d / 2, 0.0, 0.70, "Blanco")                                   # mesa base
+    box(-w / 2 + 0.05, w / 2 - 0.05, -d / 2 + 0.05, d / 2 - 0.05, 0.70, 0.76, "Metal")      # cama
+    for sx in (-1, 1):                                                                       # pórtico
+        box(sx * (w / 2 - 0.08) - 0.04, sx * (w / 2 - 0.08) + 0.04, -0.06, 0.06, 0.76, h - 0.08, "Naranja")
+    box(-w / 2 + 0.04, w / 2 - 0.04, -0.07, 0.07, h - 0.14, h - 0.04, "Naranja")
+    box(-0.07, 0.07, -0.13, 0.0, h - 0.30, h, "Metal_oscuro")                                 # cabezal
+    cyl(0, -0.07, 0.015, h - 0.38, h - 0.30, "Metal", seg=8)
+    box(-0.20, 0.15, -0.20, 0.10, 0.76, 0.80, "Madera_clara")                                 # pieza en trabajo
+    box(-w / 2 - 0.0, -w / 2 + 0.02, -d / 2, d / 2, 0.76, h - 0.2, "Acrilico")               # protección lateral
+    box(w / 2 - 0.02, w / 2, -d / 2, d / 2, 0.76, h - 0.2, "Acrilico")
+
+
+def estacion_visores(w, d, h):
+    box(-w / 2, w / 2, -d / 2, d / 2, 0.0, 0.08, "Grafito")
+    box(-w / 2, -w / 2 + 0.03, -d / 2, d / 2, 0.0, h, "Blanco")
+    box(w / 2 - 0.03, w / 2, -d / 2, d / 2, 0.0, h, "Blanco")
+    box(-w / 2 + 0.03, w / 2 - 0.03, d / 2 - 0.02, d / 2, 0.0, h, "Blanco")
+    box(-w / 2, w / 2, -d / 2, d / 2, h - 0.03, h, "Blanco")
+    niveles = 3
+    for k in range(niveles):
+        z = 0.08 + k * (h - 0.11) / niveles
+        box(-w / 2 + 0.03, w / 2 - 0.03, -d / 2, d / 2 - 0.02, z, z + 0.02, "Blanco")
+        box(-w / 2 + 0.03, w / 2 - 0.03, -d / 2 - 0.002, -d / 2 + 0.01, z + 0.02, z + 0.03, "Cian")   # luz de carga
+        n = 4
+        for i in range(n):
+            x = -w / 2 + 0.03 + (i + 0.5) * (w - 0.06) / n
+            visor(x, -0.02, z + 0.02 + 0.06, s=1.0, color="Blanco" if (i + k) % 3 else "Grafito")
+    box(-0.3, 0.3, -d / 2 - 0.005, -d / 2, h - 0.18, h - 0.06, "Pantalla_azul")            # cartel "RA · RV"
+
+
+def mesa_tablets(w, d, h):
+    t = 0.04
+    box(-w / 2, w / 2, -d / 2, d / 2, h - t, h, "Blanco")
+    box(-w / 2 + 0.05, w / 2 - 0.05, -d / 2 + 0.05, d / 2 - 0.05, 0.0, h - t, "Madera_clara")
+    n = 3
+    for i in range(n):
+        x = -w / 2 + (i + 0.5) * w / n
+        box(x - 0.04, x + 0.04, -0.03, 0.05, h, h + 0.04, "Grafito")                           # soporte inclinado
+        box(x - 0.13, x + 0.13, -0.06, 0.0, h + 0.02, h + 0.22, "Grafito")                     # tablet
+        box(x - 0.12, x + 0.12, -0.065, -0.06, h + 0.03, h + 0.21, "Pantalla_verde" if i % 2 else "Pantalla_azul")
+        cyl(x, 0.12, 0.05, h, h + 0.06, "Naranja", seg=8)                                      # marcador RA (objeto a escanear)
 
 
 def banco_taller(w, d, h):
@@ -336,10 +471,12 @@ def cojin(w, d, h):
     _obj("cojin", bm, "Tela_naranja", smooth=True)
 
 
-DIRECCIONALES = {"mostrador", "banco", "gradas", "estante", "cofre", "puesto_juego", "sofa", "soporte_rv", "banco_taller"}
+DIRECCIONALES = {"mostrador", "banco", "gradas", "estante", "cofre", "puesto_juego", "sofa", "soporte_rv", "banco_taller",
+                 "puesto_pc", "pantalla_clase", "mesa_robots", "cortadora_laser", "fresadora_cnc", "estacion_visores", "mesa_tablets"}
 CONSTRUCTORES = {k: v for k, v in globals().items() if callable(v) and k in {
     "mostrador", "banco", "pedestal_holo", "arenero", "gradas", "jardinera", "mesa", "estante", "barril", "cofre",
-    "maqueta", "coral", "puesto_juego", "sofa", "soporte_rv", "banco_taller", "impresora_3d", "plinto", "cojin"}}
+    "maqueta", "coral", "puesto_juego", "sofa", "soporte_rv", "banco_taller", "impresora_3d", "plinto", "cojin",
+    "puesto_pc", "pantalla_clase", "mesa_robots", "cortadora_laser", "fresadora_cnc", "estacion_visores", "mesa_tablets"}}
 
 
 def frente(p, rooms):
@@ -367,7 +504,7 @@ def limpiar():
     _parts.clear()
 
 
-def exportar(nom):
+def exportar(nom, carpeta=None):
     objs = list(_parts)
     bpy.ops.object.select_all(action="DESELECT")
     for ob in objs:
@@ -395,7 +532,7 @@ def exportar(nom):
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
     bm.to_mesh(ob.data)
     bm.free()
-    path = os.path.join(OUT, nom + ".fbx")
+    path = os.path.join(carpeta or OUT, nom + ".fbx")
     bpy.ops.export_scene.fbx(filepath=path, use_selection=True, object_types={"MESH"}, apply_unit_scale=True,
                              apply_scale_options="FBX_SCALE_UNITS", axis_forward="-Z", axis_up="Y", bake_space_transform=True,
                              mesh_smooth_type="FACE", add_leaf_bones=False, bake_anim=False, use_mesh_modifiers=True)
@@ -435,6 +572,13 @@ def main():
             total += hechos[nom]
         salida.append({"index": i, "kind": kind, "x": p["x"], "z": p["z"], "model": nom, "yaw": yaw})
 
+    for f in os.listdir(OUT):                       # modelos que ya no usa ningún objeto (p. ej. al quitar el estante)
+        base, ext = os.path.splitext(f)
+        if ext.lower() == ".fbx" and base not in hechos:
+            os.remove(os.path.join(OUT, f))
+            if os.path.exists(os.path.join(OUT, f + ".meta")):
+                os.remove(os.path.join(OUT, f + ".meta"))
+            print("[Utilería] borrado (ya no se usa):", f)
     with open(os.path.join(OUT, "utileria.json"), "w", encoding="utf-8") as f:
         paleta = [{"name": k, "r": v[0], "g": v[1], "b": v[2]} for k, v in PALETA.items()]   # colores sRGB para Unity
         json.dump({"generator": "tools/blender/utileria.py", "props": salida, "palette": paleta}, f, ensure_ascii=False, indent=1)
@@ -443,4 +587,5 @@ def main():
     print("[Utilería] LISTO: %d modelos, %d objetos, %d triángulos en total" % (len(hechos), len(salida), total))
 
 
-main()
+if __name__ == "__main__" and not os.environ.get("UTILERIA_COMO_MODULO"):
+    main()

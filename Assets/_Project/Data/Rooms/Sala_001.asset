@@ -24,11 +24,11 @@ MonoBehaviour:
       z1: 9.2
     zones: []
     hallOverlaps: 
-    note: 
+    note: "Al detenerse, la c\xE1mara mira los tres pedestales de hologramas."
     hasAnchor: 0
     anchorX: 0
     anchorZ: 0
-    hasLook: 0
-    lookX: 0
-    lookZ: 0
-    lookY: 0
+    hasLook: 1
+    lookX: 11.7
+    lookZ: 8.5
+    lookY: 1.2

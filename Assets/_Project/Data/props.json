@@ -47,7 +47,7 @@
   {
    "room": 1,
    "kind": "pedestal_holo",
-   "x": 16.3,
+   "x": 13.8,
    "z": 8.5,
    "w": 0.7,
    "d": 0.7,
@@ -101,36 +101,47 @@
   },
   {
    "room": 3,
-   "kind": "mesa",
-   "x": 27.0,
-   "z": 5.6,
-   "w": 1.6,
-   "d": 0.8,
-   "h": 0.75,
+   "kind": "puesto_pc",
+   "x": 27.4,
+   "z": 8.47,
+   "w": 1.4,
+   "d": 1.2,
+   "h": 1.2,
    "rot": 0,
-   "note": ""
+   "note": "dos computadores (incluye sillas)"
   },
   {
    "room": 3,
-   "kind": "mesa",
-   "x": 28.0,
-   "z": 8.3,
-   "w": 1.6,
-   "d": 0.8,
-   "h": 0.75,
+   "kind": "puesto_pc",
+   "x": 29.2,
+   "z": 8.47,
+   "w": 1.4,
+   "d": 1.2,
+   "h": 1.2,
    "rot": 0,
-   "note": ""
+   "note": "dos computadores (incluye sillas)"
   },
   {
    "room": 3,
-   "kind": "estante",
-   "x": 29.6,
-   "z": 8.7,
-   "w": 1.2,
-   "d": 0.4,
-   "h": 1.6,
+   "kind": "pantalla_clase",
+   "x": 26.42,
+   "z": 5.4,
+   "w": 0.4,
+   "d": 1.3,
+   "h": 1.9,
    "rot": 0,
-   "note": ""
+   "note": "pantalla interactiva"
+  },
+  {
+   "room": 3,
+   "kind": "mesa_robots",
+   "x": 27.2,
+   "z": 5.2,
+   "w": 1.0,
+   "d": 0.6,
+   "h": 0.8,
+   "rot": 0,
+   "note": "robots programables"
   },
   {
    "room": 5,
@@ -309,6 +320,28 @@
    "note": ""
   },
   {
+   "room": 11,
+   "kind": "estacion_visores",
+   "x": 24.25,
+   "z": 9.7,
+   "w": 1.4,
+   "d": 0.45,
+   "h": 1.4,
+   "rot": 0,
+   "note": "carga de visores RA/RV"
+  },
+  {
+   "room": 11,
+   "kind": "mesa_tablets",
+   "x": 27.6,
+   "z": 9.8,
+   "w": 1.6,
+   "d": 0.7,
+   "h": 0.9,
+   "rot": 0,
+   "note": "tablets de realidad aumentada"
+  },
+  {
    "room": 12,
    "kind": "banco_taller",
    "x": 33.0,
@@ -340,6 +373,39 @@
    "h": 0.7,
    "rot": 0,
    "note": ""
+  },
+  {
+   "room": 12,
+   "kind": "impresora_3d",
+   "x": 38.25,
+   "z": 13.0,
+   "w": 0.8,
+   "d": 0.8,
+   "h": 0.7,
+   "rot": 0,
+   "note": ""
+  },
+  {
+   "room": 12,
+   "kind": "cortadora_laser",
+   "x": 31.8,
+   "z": 9.9,
+   "w": 1.3,
+   "d": 0.9,
+   "h": 1.0,
+   "rot": 0,
+   "note": "cortadora láser cerrada"
+  },
+  {
+   "room": 12,
+   "kind": "fresadora_cnc",
+   "x": 35.7,
+   "z": 9.85,
+   "w": 1.2,
+   "d": 0.8,
+   "h": 1.1,
+   "rot": 0,
+   "note": "fresadora CNC de escritorio"
   },
   {
    "room": 13,

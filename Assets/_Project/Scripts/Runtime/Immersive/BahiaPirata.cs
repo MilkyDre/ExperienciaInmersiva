@@ -14,6 +14,8 @@ namespace CentroInnovacion
         public Material coinMaterial;  // Unlit dorado
         public Material ghostMaterial; // Inmersivo/Brillo (modo fantasma)
         public Transform chest;        // el cofre (para ubicar el fantasma)
+        public Mesh ghostMesh;         // figura de Blender (holo_drake); sin ella queda el fantasma simple de cápsulas
+        [TextArea] public string ghostCaption;
         public float floorY = 0f;
 
         class Ripple { public Renderer r; public float t = -1f; }
@@ -22,6 +24,7 @@ namespace CentroInnovacion
         readonly Ripple[] ripples = new Ripple[6];
         Coin[] coins;
         Transform ghost; Renderer[] ghostParts; Renderer ghostPool;
+        HoloFigure drake;
         float lastRipple = -10f, ghostT = -1f, sway;
         int nextRipple, nextCoin;
 
@@ -52,6 +55,11 @@ namespace CentroInnovacion
 
         void BuildGhost()
         {
+            if (ghostMesh != null)
+            {
+                drake = HoloFigure.Create("Holograma Drake", transform, ghostMesh, ghostMaterial, 0.85f, new Color(0.45f, 0.95f, 1f, 0.8f), false);
+                return;
+            }
             var g = new GameObject("Fantasma"); g.transform.SetParent(transform, false);
             ghost = g.transform;
             var body = GameObject.CreatePrimitive(PrimitiveType.Capsule); body.name = "Cuerpo";
@@ -87,10 +95,21 @@ namespace CentroInnovacion
             if (!Physics.Raycast(ray, out hit, 40f)) return false;
             var tag = hit.collider.GetComponentInParent<PropTag>();
             if (tag != null && tag.kind == "barril") { Burst(hit.collider.bounds.center + Vector3.up * hit.collider.bounds.extents.y); return true; }
-            if (tag != null && tag.kind == "cofre") { ghostT = 0f; return true; }
+            if (tag != null && tag.kind == "cofre") { WakeGhost(); return true; }
             if (!InsideRoom(hit.point)) return false;
             if (Mathf.Abs(hit.normal.y) < 0.6f) { LaunchRipple(hit.point, hit.normal); return true; }   // pared
             return false;                                                                          // piso: que camine
+        }
+
+        /// <summary>Despierta al capitán del cofre (también lo usan las pruebas).</summary>
+        public void WakeGhost()
+        {
+            if (drake != null && chest != null)
+            {
+                drake.Show(chest.position + Vector3.up * (chest.lossyScale.y * 0.5f + 0.05f));
+                if (Say != null && !string.IsNullOrEmpty(ghostCaption)) Say(ghostCaption);
+            }
+            else ghostT = 0f;
         }
 
         void LaunchRipple(Vector3 point, Vector3 normal)
@@ -149,7 +168,8 @@ namespace CentroInnovacion
                 if (left <= 0f) { c.life = -1f; c.t.gameObject.SetActive(false); }
             }
 
-            if (ghostT >= 0f && chest != null)
+            if (drake != null) drake.Tick(dt, calm, cam);
+            if (ghostT >= 0f && chest != null && ghost != null)
             {
                 ghostT += dt;
                 float fade = ImmersiveSafety.HologramFadeSeconds, stay = ImmersiveSafety.HologramStaySeconds;

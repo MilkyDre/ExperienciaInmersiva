@@ -23,7 +23,9 @@ namespace CentroInnovacion.Core
             new object[] { 5, "barril", 2 }, new object[] { 5, "cofre", 1 },
             new object[] { 6, "maqueta", 1 },
             new object[] { 8, "coral", 3 },
-            new object[] { 12, "banco_taller", 1 },
+            new object[] { 3, "puesto_pc", 2 }, new object[] { 3, "pantalla_clase", 1 },
+            new object[] { 11, "soporte_rv", 2 }, new object[] { 11, "estacion_visores", 1 },
+            new object[] { 12, "banco_taller", 1 }, new object[] { 12, "impresora_3d", 2 },
             new object[] { 14, "cojin", 2 },
         };
 

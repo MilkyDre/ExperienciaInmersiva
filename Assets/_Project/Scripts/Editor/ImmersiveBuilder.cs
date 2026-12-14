@@ -42,13 +42,33 @@ namespace CentroInnovacion.Editor
 
             var root = new GameObject("SalasInmersivas");
             var mgr = root.AddComponent<InteractionManager>();
+            var drake = HoloMesh("holo_drake");
+
+            // ---- Sala 1: Galería holográfica (hologramas de Blender sobre los pedestales) ----
+            var r1 = rooms[1];
+            var galeria = Child<GaleriaHolografica>(root, "Galería holográfica", r1, "Toca un pedestal para despertar su holograma.");
+            galeria.ghostMaterial = ghost; galeria.glow = glow;
+            galeria.pedestals = Object.FindObjectsByType<PropTag>().Where(t => t.kind == "pedestal_holo")
+                                      .OrderBy(t => t.transform.position.x).Select(t => t.transform).ToArray();
+            galeria.figures = new[] { drake, HoloMesh("holo_guia"), HoloMesh("holo_galeon") };
+            galeria.scales = new[] { 0.9f, 0.9f, 0.7f };
+            galeria.spins = new[] { false, false, true };
+            galeria.captions = new[]
+            {
+                "Francis Drake, corsario inglés, pasó por esta costa en 1578. La leyenda dice que escondió un tesoro en La Herradura.",
+                "¡Hola! Soy una guía holográfica. Aquí puedes programar, crear con inteligencia artificial e imprimir tus ideas en 3D.",
+                "La nave de Drake, el Golden Hind, dio la vuelta al mundo entre 1577 y 1580.",
+            };
+            if (galeria.pedestals.Length < 3) Debug.LogWarning("[Inmersivo] La galería tiene " + galeria.pedestals.Length + " pedestales (se esperan 3).");
 
             // ---- Sala 5: Bahía pirata ----
             var r5 = rooms[5];
-            var pirata = Child<BahiaPirata>(root, "Bahía pirata", r5, "Toca las paredes para lanzar ondas, los barriles para soltar monedas y el cofre para despertar al fantasma.");
+            var pirata = Child<BahiaPirata>(root, "Bahía pirata", r5, "Toca las paredes para lanzar ondas, los barriles para soltar monedas y el cofre para despertar al corsario Drake.");
             pirata.glow = glow; pirata.coinMaterial = coin; pirata.ghostMaterial = ghost;
             var chest = Object.FindObjectsByType<PropTag>().FirstOrDefault(t => t.kind == "cofre");
             pirata.chest = chest != null ? chest.transform : null;
+            pirata.ghostMesh = drake;
+            pirata.ghostCaption = "¡Soy Francis Drake! Navegué por esta bahía en 1578. ¿Será cierto lo del tesoro?";
             foreach (var pos in new[] { new Vector2(28.4f, 2.6f), new Vector2(27.0f, 4.0f) })
                 Lantern(pirata.transform, LayoutSpace.ToWorld(pos.x, pos.y, 2.3f), new Color32(0xFF, 0x9A, 0x4A, 255), 1.5f, 4.2f);
 
@@ -76,6 +96,14 @@ namespace CentroInnovacion.Editor
 
             AssetDatabase.SaveAssets();
             return mgr;
+        }
+
+        /// <summary>Malla de un holograma hecho con tools/blender/hologramas.py (null si falta: queda el respaldo simple).</summary>
+        static Mesh HoloMesh(string name)
+        {
+            var m = AssetDatabase.LoadAssetAtPath<Mesh>(ProjectPaths.Root + "/Art/Models/Hologramas/" + name + ".fbx");
+            if (m == null) Debug.LogWarning("[Inmersivo] Falta el holograma " + name + ".fbx (ver docs/BLENDER.md).");
+            return m;
         }
 
         static T Child<T>(GameObject parent, string name, RoomDto room, string hint) where T : RoomInteraction
