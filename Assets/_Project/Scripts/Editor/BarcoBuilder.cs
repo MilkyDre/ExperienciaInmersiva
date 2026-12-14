@@ -330,7 +330,7 @@ namespace CentroInnovacion.Editor
             return b.ToMesh("Barco_AroTimon");
         }
 
-        static Mesh SaveMesh(string name, Mesh mesh)
+        internal static Mesh SaveMesh(string name, Mesh mesh)
         {
             string path = MeshDir + "/" + name + ".asset";
             var existing = AssetDatabase.LoadAssetAtPath<Mesh>(path);
@@ -369,7 +369,7 @@ namespace CentroInnovacion.Editor
             return go;
         }
 
-        static Material ShaderMat(string name, string shaderName)
+        internal static Material ShaderMat(string name, string shaderName)
         {
             string path = ProjectPaths.Materials + "/" + name + ".mat";
             var sh = Shader.Find(shaderName);
@@ -385,7 +385,7 @@ namespace CentroInnovacion.Editor
             return m;
         }
 
-        static Material LitMat(string name, Color color, float smoothness, float metallic, Texture2D tex = null)
+        internal static Material LitMat(string name, Color color, float smoothness, float metallic, Texture2D tex = null)
         {
             string path = ProjectPaths.Materials + "/" + name + ".mat";
             var m = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -398,7 +398,7 @@ namespace CentroInnovacion.Editor
             return m;
         }
 
-        static Material EmissiveMat(string name, Color color, float intensity)
+        internal static Material EmissiveMat(string name, Color color, float intensity)
         {
             var m = LitMat(name, color, 0.4f, 0f);
             m.EnableKeyword("_EMISSION");

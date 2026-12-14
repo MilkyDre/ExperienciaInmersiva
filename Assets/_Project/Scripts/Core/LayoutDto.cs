@@ -79,6 +79,7 @@ namespace CentroInnovacion.Core
         // Hacia dónde mira la cámara guiada mientras se detiene en esta sala (si no se indica, sigue la trayectoria).
         public bool hasLook;
         public float lookX, lookZ;
+        public float lookY;   // altura del punto de mira en metros; 0 = a la altura de los ojos
 
         public bool IsDark { get { return lighting == Lighting.Dark; } }
         public bool InRoute

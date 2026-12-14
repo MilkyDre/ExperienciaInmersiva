@@ -10,7 +10,7 @@ namespace CentroInnovacion.Core
         public float distance;   // metros recorridos sobre la trayectoria
         public float x, z;       // posición de planta del punto de parada
         public bool hasLook;     // la cámara mira hacia (lookX, lookZ) mientras se detiene
-        public float lookX, lookZ;
+        public float lookX, lookZ, lookY;   // lookY = 0: a la altura de los ojos
     }
 
     /// <summary>Trayectoria de la cámara guiada (polilínea suave en coordenadas de planta).</summary>
@@ -121,7 +121,7 @@ namespace CentroInnovacion.Core
                 path.stops.Add(new TourStop
                 {
                     roomId = id, x = a.x, z = a.z, distance = path.Project(a.x, a.z, from),
-                    hasLook = r.hasLook, lookX = r.lookX, lookZ = r.lookZ
+                    hasLook = r.hasLook, lookX = r.lookX, lookZ = r.lookZ, lookY = r.lookY
                 });
             }
             return path;

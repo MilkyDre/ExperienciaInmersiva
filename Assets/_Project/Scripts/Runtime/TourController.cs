@@ -18,6 +18,7 @@ namespace CentroInnovacion
         public TouchInputRouter input;
         public TourUI ui;
         public BarcoExperience barco;   // sala 4; opcional (si falta, el recorrido funciona igual)
+        public InteractionManager interactions;   // salas 5 a 8 (Hito 5); opcional
 
         TourFlow flow;
         TourPath path;
@@ -55,6 +56,12 @@ namespace CentroInnovacion
             ui.MiniMapStopTapped += stop => { flow.UserActivity(); flow.TeleportFree(stop); };
             ui.ReduceMotionChanged += on => { flow.UserActivity(); flow.ReduceMotion = on; };
 
+            if (interactions != null)
+            {
+                interactions.Setup(rig.cam);
+                interactions.Toast += t => ui.ShowToast(t);
+            }
+
             if (barco != null)
             {
                 barco.Setup();
@@ -87,7 +94,19 @@ namespace CentroInnovacion
                 case TourMode.Attract: UpdateAttract(); break;
                 default: UpdateGuided(); break;
             }
+            if (flow.Mode != TourMode.Free) RunInteractions(-1);
             UpdateBarco();
+        }
+
+        // Salas inmersivas 5 a 8: en guiado, la sala activa es la de la parada; en libre, la sala donde está el visitante.
+        void RunInteractions(int freeRoom)
+        {
+            if (interactions == null) return;
+            bool free_ = flow.Mode == TourMode.Free;
+            int room = free_ ? (free.Active ? freeRoom : -1) : (flow.AtStop ? flow.CurrentRoomId : -1);
+            bool interactive = room >= 0 && flow.Mode != TourMode.Attract && !flow.Fading;
+            interactions.Process(input, Time.deltaTime, flow.ReduceMotion, room, interactive);
+            if (interactions.TapConsumed || interactions.LockLook) flow.UserActivity();
         }
 
         // Sala 4: la pantalla del barco siempre se anima; el timón táctil aparece solo cuando el visitante está en la sala
@@ -140,10 +159,11 @@ namespace CentroInnovacion
             ui.ShowFree(true);
             if (!free.Active) return;
 
-            free.Tick(input);
             Vector2 p = free.PlanPosition;
             var room = RoomLocator.RoomAt(layout, p.x, p.y);
             freeRoomId = room != null ? room.id : -1;
+            RunInteractions(freeRoomId);
+            free.Tick(input, interactions != null && interactions.TapConsumed, interactions != null && interactions.LockLook);
             ui.SetFreeState(p.x, p.y, free.YawDegrees, room != null ? room.id : -1, room != null ? room.name : null);
         }
 

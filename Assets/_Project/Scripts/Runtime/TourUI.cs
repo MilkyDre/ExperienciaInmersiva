@@ -25,6 +25,8 @@ namespace CentroInnovacion
         Button motionButton;
         bool reduceMotion;
         VisualElement helm;
+        Label toast;
+        IVisualElementScheduledItem toastTimer;
         HelmWheel helmWheel;
 
         public void Build(LayoutDto layout, TourPath path)
@@ -106,6 +108,11 @@ namespace CentroInnovacion
             helm.style.display = DisplayStyle.None;
             root.Add(helm);
 
+            // Aviso breve (pista al entrar a una sala inmersiva).
+            toast = new Label(); toast.AddToClassList("toast"); toast.pickingMode = PickingMode.Ignore;
+            toast.style.display = DisplayStyle.None;
+            root.Add(toast);
+
             // Accesibilidad.
             var access = new VisualElement(); access.AddToClassList("access"); access.pickingMode = PickingMode.Ignore;
             motionButton = new Button(ToggleMotion);
@@ -170,6 +177,17 @@ namespace CentroInnovacion
         }
 
         public void HideInfo() { panel.style.display = DisplayStyle.None; }
+
+        /// <summary>Muestra un aviso breve arriba al centro y lo oculta solo.</summary>
+        public void ShowToast(string text, float seconds = 7f)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            toast.text = text;
+            toast.style.display = DisplayStyle.Flex;
+            if (toastTimer != null) toastTimer.Pause();
+            toastTimer = toast.schedule.Execute(() => toast.style.display = DisplayStyle.None);
+            toastTimer.ExecuteLater((long)(seconds * 1000f));
+        }
 
         public void SetFade(float alpha) { fade.style.opacity = alpha; }
 

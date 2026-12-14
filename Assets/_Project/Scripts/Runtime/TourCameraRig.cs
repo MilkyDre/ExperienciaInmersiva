@@ -92,7 +92,7 @@ namespace CentroInnovacion
             if (stop != null && stop.hasLook && lookBlend > 0f)
             {
                 float k = lookBlend * lookBlend * (3f - 2f * lookBlend);
-                lookTarget.position = Vector3.Lerp(pathLook, LayoutSpace.ToWorld(stop.lookX, stop.lookZ, eyeHeight - 0.05f), k);
+                lookTarget.position = Vector3.Lerp(pathLook, LayoutSpace.ToWorld(stop.lookX, stop.lookZ, stop.lookY > 0f ? stop.lookY : eyeHeight - 0.05f), k);
             }
             else lookTarget.position = pathLook;
 

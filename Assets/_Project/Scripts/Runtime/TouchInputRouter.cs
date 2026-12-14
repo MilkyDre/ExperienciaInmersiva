@@ -24,6 +24,12 @@ namespace CentroInnovacion
         public Vector2 Drag { get; private set; }      // píxeles, Y positivo hacia arriba
         public float Pinch { get; private set; } = 1f; // > 1: acercar
 
+        // Primer dedo (o mouse) que empezó fuera de la interfaz: sirve para trazar (constelaciones). Origen abajo a la izquierda.
+        public bool PointerBegan { get; private set; }
+        public bool PointerHeld { get; private set; }
+        public bool PointerEnded { get; private set; }
+        public Vector2 PointerPosition { get; private set; }
+
         readonly GestureRecognizer recognizer = new GestureRecognizer { SlopPixels = 40f };
         readonly List<TouchSample> samples = new List<TouchSample>();
         readonly HashSet<int> blocked = new HashSet<int>();
@@ -60,6 +66,14 @@ namespace CentroInnovacion
                 if (!mouseBlocked && (down || held || up)) samples.Add(new TouchSample(-1, mp.x, mp.y, down, up));
                 if (up) mouseBlocked = false;
                 if (!(IsOverUi != null && IsOverUi(mp))) wheel = mouse.scroll.ReadValue().y;
+            }
+
+            PointerBegan = PointerHeld = PointerEnded = false;
+            if (samples.Count > 0)
+            {
+                var s0 = samples[0];
+                PointerPosition = new Vector2(s0.x, s0.y);
+                PointerBegan = s0.began; PointerEnded = s0.ended; PointerHeld = !s0.ended;
             }
 
             recognizer.Process(Time.unscaledTime, samples);

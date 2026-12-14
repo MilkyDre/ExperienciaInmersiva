@@ -111,7 +111,7 @@ static class BarcoChecks
         var stop = path.stops.First(s => s.roomId == 4);
         Check(stop.hasLook && Math.Abs(stop.lookX - 36.2f) < 0.01f, "cámara: la parada del barco mira hacia la proa/pantalla");
         Check(Math.Abs(stop.x - 32.9f) < 0.01f && Math.Abs(stop.z - 4.5f) < 0.01f, "cámara: la parada del barco está detrás del timón (32,9; 4,5)");
-        Check(path.stops.Where(s => s.roomId != 4).All(s => !s.hasLook), "cámara: las demás paradas siguen la trayectoria");
+        Check(path.stops.Where(s => s.hasLook).Select(s => s.roomId).OrderBy(i => i).SequenceEqual(new[] { 4, 5, 6, 7, 8 }), "cámara: solo las salas inmersivas 4 a 8 tienen punto de mira; las demás siguen la trayectoria");
     }
 
     // Dibujo de la sala (planta, norte arriba, Aldunate a la izquierda) para revisar el diseño sin abrir Unity.

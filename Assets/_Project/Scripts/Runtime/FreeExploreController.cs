@@ -96,19 +96,28 @@ namespace CentroInnovacion
             if (stop.hasLook) dir = LayoutSpace.ToWorld(stop.lookX - stop.x, stop.lookZ - stop.z);   // mira hacia el punto de la sala
             yaw = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
             pitch = 0f; fov = defaultFov;
+            if (stop.hasLook && stop.lookY > 0f)
+            {
+                float dist = Mathf.Max(0.5f, Mathf.Sqrt((stop.lookX - stop.x) * (stop.lookX - stop.x) + (stop.lookZ - stop.z) * (stop.lookZ - stop.z)));
+                pitch = Mathf.Clamp(-Mathf.Atan2(stop.lookY - eyeHeight, dist) * Mathf.Rad2Deg, -50f, 60f);   // negativo = mirar hacia arriba
+            }
             active = true;
             ApplyCamera(true);
         }
 
-        public void Tick(TouchInputRouter input)
+        /// <summary>tapConsumed: una sala inmersiva usó el toque (no caminar). lockLook: el dedo está trazando (no girar la cámara).</summary>
+        public void Tick(TouchInputRouter input, bool tapConsumed = false, bool lockLook = false)
         {
             if (!active || !agent.enabled) return;
 
-            yaw -= input.Drag.x * lookSensitivity;                         // arrastrar = tomar el mundo
-            pitch = Mathf.Clamp(pitch + input.Drag.y * lookSensitivity, -50f, 60f);
+            if (!lockLook)
+            {
+                yaw -= input.Drag.x * lookSensitivity;                     // arrastrar = tomar el mundo
+                pitch = Mathf.Clamp(pitch + input.Drag.y * lookSensitivity, -50f, 60f);
+            }
             fov = Mathf.Clamp(fov / input.Pinch, minFov, maxFov);
 
-            if (input.Tap) WalkTo(input.TapPosition);
+            if (input.Tap && !tapConsumed) WalkTo(input.TapPosition);
 
             if (marker.gameObject.activeSelf)
             {
