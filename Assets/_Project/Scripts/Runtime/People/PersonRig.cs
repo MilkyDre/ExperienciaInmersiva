@@ -1,4 +1,5 @@
 using CentroInnovacion.Core;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace CentroInnovacion
@@ -8,6 +9,7 @@ namespace CentroInnovacion
     /// Es un marcador de posición: para cambiarlo por un modelo de Mixamo basta reemplazar este objeto por un prefab
     /// con un componente que reciba el mismo PersonPose (posición, rumbo, 'walk' y actividad).
     /// </summary>
+    [NoAutoStaticsCleanup] // id de shader y un bloque reutilizable: válidos entre sesiones de Play
     public class PersonRig : MonoBehaviour
     {
         Transform legL, legR, armL, armR, head, body;
