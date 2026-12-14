@@ -16,6 +16,9 @@ namespace CentroInnovacion.Core
         public const float CalmFactor = 0.35f;             // "Reducir movimiento" / modo calma: todo al 35 %
         public const float IdleDriftDegPerSec = 0.8f;      // deriva suave cuando nadie toca el timón
 
+        // Las condiciones comparan constantes, así que el compilador sabe hoy que no se cumplen (CS0162).
+        // Se mantienen como guardia: si alguien cambia un límite, Validate (y BarcoTests) lo detectan.
+#pragma warning disable CS0162
         public static System.Collections.Generic.List<ValidationIssue> Validate()
         {
             var l = new System.Collections.Generic.List<ValidationIssue>();
@@ -27,6 +30,7 @@ namespace CentroInnovacion.Core
             if (MaxTurnRateDegPerSec * CalmFactor > 3f) err("Con movimiento reducido el horizonte aún gira más de 3 grados por segundo.");
             return l;
         }
+#pragma warning restore CS0162
     }
 
     /// <summary>

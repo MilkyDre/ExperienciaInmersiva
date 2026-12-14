@@ -27,7 +27,7 @@ namespace CentroInnovacion.Editor
             if (dto == null) return;
             var barco = Build(dto);
             if (barco == null) return;
-            var tour = Object.FindFirstObjectByType<TourController>();
+            var tour = Object.FindAnyObjectByType<TourController>();
             if (tour != null) { tour.barco = barco; EditorUtility.SetDirty(tour); }
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             Debug.Log("[Centro Innovación] Sala del barco regenerada" + (tour == null ? " (no hay TourController en la escena: enlázalo a mano o usa '4 Generar escena')." : "."));
@@ -403,7 +403,7 @@ namespace CentroInnovacion.Editor
             var m = LitMat(name, color, 0.4f, 0f);
             m.EnableKeyword("_EMISSION");
             m.SetColor("_EmissionColor", color * intensity);
-            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeIndirectEmission;
             EditorUtility.SetDirty(m);
             return m;
         }
