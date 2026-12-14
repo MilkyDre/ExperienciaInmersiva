@@ -18,6 +18,7 @@ namespace CentroInnovacion
         public TouchInputRouter input;
         public TourUI ui;
         public BarcoExperience barco;   // sala 4; opcional (si falta, el recorrido funciona igual)
+        public PeopleManager people;                // grupos de niños con guía (Hito 6); opcional
         public InteractionManager interactions;   // salas 5 a 8 (Hito 5); opcional
 
         TourFlow flow;
@@ -55,6 +56,8 @@ namespace CentroInnovacion
             ui.ExitClicked += () => { flow.UserActivity(); flow.ExitToAttract(); };
             ui.MiniMapStopTapped += stop => { flow.UserActivity(); flow.TeleportFree(stop); };
             ui.ReduceMotionChanged += on => { flow.UserActivity(); flow.ReduceMotion = on; };
+
+            if (people != null) people.Setup(layout, path, rig.cam);
 
             if (interactions != null)
             {
@@ -95,6 +98,7 @@ namespace CentroInnovacion
                 default: UpdateGuided(); break;
             }
             if (flow.Mode != TourMode.Free) RunInteractions(-1);
+            if (people != null) people.Tick(Time.deltaTime, flow.ReduceMotion);
             UpdateBarco();
         }
 

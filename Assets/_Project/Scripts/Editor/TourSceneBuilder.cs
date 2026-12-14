@@ -43,6 +43,7 @@ namespace CentroInnovacion.Editor
             var barco = BarcoBuilder.Build(dto);
             PropsBuilder.Build(dto);
             var interactions = ImmersiveBuilder.Build(dto);
+            var people = PeopleBuilder.Build(dto);
 
             var camGo = new GameObject("Main Camera");
             camGo.tag = "MainCamera";
@@ -67,7 +68,7 @@ namespace CentroInnovacion.Editor
 
             var tourGo = new GameObject("TourController");
             var tour = tourGo.AddComponent<TourController>();
-            tour.layoutJson = layoutAsset; tour.roomInfoJson = infoAsset; tour.rig = rig; tour.ui = ui; tour.free = free; tour.input = router; tour.barco = barco; tour.interactions = interactions;
+            tour.layoutJson = layoutAsset; tour.roomInfoJson = infoAsset; tour.rig = rig; tour.ui = ui; tour.free = free; tour.input = router; tour.barco = barco; tour.interactions = interactions; tour.people = people;
 
             var kioskGo = new GameObject("KioskManager");
             kioskGo.AddComponent<KioskManager>().tour = tour;
