@@ -42,6 +42,8 @@ namespace CentroInnovacion.Editor
             RenderSettings.ambientLight = new Color(0.16f, 0.17f, 0.20f);
             var barco = BarcoBuilder.Build(dto);
             PropsBuilder.Build(dto);
+            AcabadosBuilder.Build(dto);      // texturas a escala real, zócalos, cielo raso y líneas de luz
+            PantallasBuilder.Build(dto);     // pantallas de pared con cartelería digital y el conversatorio de la plaza
             var interactions = ImmersiveBuilder.Build(dto);
             var people = PeopleBuilder.Build(dto);
 

@@ -174,10 +174,10 @@
     {
       "id": 14,
       "titulo": "Plaza abierta Melgarejo y rincón de calma",
-      "queSeHace": "Fin del recorrido. Un espacio luminoso para conversar lo que vivieron y descansar en el rincón de calma antes de salir por calle Melgarejo.",
-      "tecnologia": "Luz natural; en el rincón de calma, luz tenue regulable y paneles acústicos.",
+      "queSeHace": "Fin del recorrido. Un conversatorio con gradas, atril y una pantalla grande para charlas abiertas, y un rincón de calma para descansar antes de salir por calle Melgarejo.",
+      "tecnologia": "Pantalla grande en el muro de Melgarejo, atril y sillas para panelistas; luz natural; en el rincón de calma, luz tenue regulable y paneles acústicos.",
       "resguardos": [
-        "Espacio despejado, sin cámaras oscuras ni desniveles",
+        "Gradas bajas con borde marcado y espacio despejado, sin cámaras oscuras",
         "Rincón de calma siempre visible para un adulto",
         "Salida señalizada y visible desde toda la plaza",
         "Registro de salida; menores de 18 años salen con su apoderado"

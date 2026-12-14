@@ -38,6 +38,7 @@ namespace CentroInnovacion.Editor
             { "sofa", new Color32(0x45, 0x6B, 0x8C, 255) }, { "soporte_rv", new Color32(0x3A, 0x3F, 0x4A, 255) },
             { "banco_taller", new Color32(0xB0, 0x86, 0x4F, 255) }, { "impresora_3d", new Color32(0xE0, 0x7A, 0x2E, 255) },
             { "plinto", new Color32(0xF0, 0xF0, 0xEE, 255) }, { "cojin", new Color32(0xF0, 0x9A, 0x4E, 255) },
+            { "atril", new Color32(0x8C, 0x62, 0x3A, 255) }, { "silla_panel", new Color32(0x3E, 0x56, 0x7A, 255) },
         };
 
         /// <summary>Lee y valida props.json. Devuelve null si hay errores.</summary>
