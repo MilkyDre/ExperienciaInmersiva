@@ -18,6 +18,13 @@ namespace CentroInnovacion.Editor
     public static class PropsBuilder
     {
         public const string PropsJson = ProjectPaths.Root + "/Data/props.json";
+        // Modelos low-poly hechos en Blender con tools/blender/utileria.py. Si falta alguno, ese objeto queda como caja.
+        public const string ModelsDir = ProjectPaths.Root + "/Art/Models/Utileria";
+        const string ModelsManifest = ModelsDir + "/utileria.json";
+
+        [System.Serializable] class ModelEntry { public int index; public string kind; public float x, z; public string model; public float yaw; }
+        [System.Serializable] class PaletteEntry { public string name; public float r, g, b; }
+        [System.Serializable] class ModelFile { public List<ModelEntry> props = new List<ModelEntry>(); public List<PaletteEntry> palette = new List<PaletteEntry>(); }
 
         static readonly Dictionary<string, Color> Colors = new Dictionary<string, Color>
         {
@@ -59,9 +66,13 @@ namespace CentroInnovacion.Editor
             var root = new GameObject("Utileria").transform;
             var groups = new Dictionary<int, Transform>();
             var mats = new Dictionary<string, Material>();
+            Dictionary<string, Color> palette;
+            var models = LoadModels(file, out palette);
+            int withModel = 0;
 
-            foreach (var p in file.props)
+            for (int i = 0; i < file.props.Count; i++)
             {
+                var p = file.props[i];
                 Transform g;
                 if (!groups.TryGetValue(p.room, out g)) { g = new GameObject("Sala " + p.room).transform; g.SetParent(root, false); groups[p.room] = g; }
                 Material m;
@@ -71,12 +82,89 @@ namespace CentroInnovacion.Editor
                     m = BarcoBuilder.LitMat("Prop_" + p.kind, c, 0.25f, 0f);
                     mats[p.kind] = m;
                 }
-                Make(p, g, m);
+                ModelEntry e;
+                GameObject model = null;
+                if (models.TryGetValue(i, out e)) model = AssetDatabase.LoadAssetAtPath<GameObject>(ModelsDir + "/" + e.model + ".fbx");
+                if (model != null) { MakeModel(p, g, model, e.yaw, mats, palette); withModel++; }
+                else Make(p, g, m);
             }
 
             BuildLights(dto);
             AssetDatabase.SaveAssets();
-            Debug.Log("[Centro Innovación] Utilería: " + file.props.Count + " objetos en " + groups.Count + " salas.");
+            Debug.Log("[Centro Innovación] Utilería: " + file.props.Count + " objetos en " + groups.Count + " salas (" + withModel + " con modelo de Blender, "
+                      + (file.props.Count - withModel) + " como caja).");
+        }
+
+        /// <summary>utileria.json, comprobando que cada entrada siga correspondiendo al mismo objeto de props.json.</summary>
+        static Dictionary<int, ModelEntry> LoadModels(PropsFile file, out Dictionary<string, Color> palette)
+        {
+            var map = new Dictionary<int, ModelEntry>();
+            palette = new Dictionary<string, Color>();
+            if (!File.Exists(ModelsManifest)) return map;
+            var mf = JsonUtility.FromJson<ModelFile>(File.ReadAllText(ModelsManifest));
+            foreach (var c in mf.palette) palette[c.name] = new Color(c.r, c.g, c.b);
+            int stale = 0;
+            foreach (var e in mf.props)
+            {
+                bool same = e.index >= 0 && e.index < file.props.Count && file.props[e.index].kind == e.kind
+                            && Mathf.Abs(file.props[e.index].x - e.x) < 0.01f && Mathf.Abs(file.props[e.index].z - e.z) < 0.01f;
+                if (same) map[e.index] = e; else stale++;
+            }
+            if (stale > 0)
+                Debug.LogWarning("[Utilería] props.json cambió desde que se generaron los modelos (" + stale + " sin modelo). "
+                                 + "Vuelve a ejecutar tools/blender/utileria.py (ver docs/BLENDER.md).");
+            return map;
+        }
+
+        /// <summary>
+        /// Igual que la caja (mismo objeto raíz, escala w×h×d y BoxCollider, de lo que dependen la maqueta, el cofre y los
+        /// toques), pero se ve el modelo: un hijo deshace la escala y otro lo gira para que mire de espaldas al muro.
+        /// </summary>
+        static void MakeModel(PropDto p, Transform parent, GameObject model, float yaw, Dictionary<string, Material> mats, Dictionary<string, Color> palette)
+        {
+            var go = new GameObject(p.kind);
+            go.transform.SetParent(parent, false);
+            go.transform.position = LayoutSpace.ToWorld(p.x, p.z, p.h / 2f);
+            go.transform.rotation = Quaternion.Euler(0f, -p.rot, 0f);
+            go.transform.localScale = new Vector3(p.w, p.h, p.d);
+            go.AddComponent<BoxCollider>();
+            go.AddComponent<PropTag>().kind = p.kind;
+
+            var unscale = new GameObject("Modelo").transform;
+            unscale.SetParent(go.transform, false);
+            unscale.localPosition = new Vector3(0f, -0.5f, 0f);
+            unscale.localScale = new Vector3(1f / p.w, 1f / p.h, 1f / p.d);
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(model);
+            inst.transform.SetParent(unscale, false);
+            inst.transform.localPosition = Vector3.zero;
+            inst.transform.localRotation = Quaternion.Euler(0f, yaw, 0f);
+            inst.transform.localScale = Vector3.one;
+
+            foreach (var r in inst.GetComponentsInChildren<Renderer>())
+            {
+                var src = r.sharedMaterials;
+                var dst = new Material[src.Length];
+                for (int k = 0; k < src.Length; k++) dst[k] = PropMaterial(src[k], mats, palette);
+                r.sharedMaterials = dst;
+                GameObjectUtility.SetStaticEditorFlags(r.gameObject, StaticEditorFlags.ContributeGI);
+            }
+            foreach (var c in inst.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+        }
+
+        /// <summary>Material URP del proyecto con el nombre y color que trae el FBX (Madera_clara, Metal, Pantalla...).</summary>
+        static Material PropMaterial(Material imported, Dictionary<string, Material> cache, Dictionary<string, Color> palette)
+        {
+            string name = imported != null ? imported.name : "Gris";
+            Material m;
+            if (cache.TryGetValue("fbx:" + name, out m)) return m;
+            Color c;
+            if (!palette.TryGetValue(name, out c)) c = imported != null && imported.HasProperty("_BaseColor") ? imported.GetColor("_BaseColor") : new Color(0.6f, 0.6f, 0.6f);
+            c.a = 1f;
+            bool metal = name.StartsWith("Metal") || name.StartsWith("Laton");
+            float smooth = metal ? 0.6f : name.StartsWith("Pantalla") ? 0.8f : 0.25f;
+            m = BarcoBuilder.LitMat("Util_" + name, c, smooth, metal ? 0.7f : 0f);
+            cache["fbx:" + name] = m;
+            return m;
         }
 
         static void Make(PropDto p, Transform parent, Material mat)

@@ -1,0 +1,461 @@
+{
+ "generator": "tools/blender/utileria.py",
+ "props": [
+  {
+   "index": 0,
+   "kind": "mostrador",
+   "x": 4.2,
+   "z": 7.9,
+   "model": "mostrador_2.6x0.8x1.1",
+   "yaw": 0
+  },
+  {
+   "index": 1,
+   "kind": "banco",
+   "x": 0.6,
+   "z": 6.5,
+   "model": "banco_1.6x0.4x0.45",
+   "yaw": 90
+  },
+  {
+   "index": 2,
+   "kind": "pedestal_holo",
+   "x": 11.2,
+   "z": 8.5,
+   "model": "pedestal_holo_0.7x0.7x1",
+   "yaw": 0
+  },
+  {
+   "index": 3,
+   "kind": "pedestal_holo",
+   "x": 12.5,
+   "z": 8.5,
+   "model": "pedestal_holo_0.7x0.7x1",
+   "yaw": 0
+  },
+  {
+   "index": 4,
+   "kind": "pedestal_holo",
+   "x": 16.3,
+   "z": 8.5,
+   "model": "pedestal_holo_0.7x0.7x1",
+   "yaw": 0
+  },
+  {
+   "index": 5,
+   "kind": "arenero",
+   "x": 14.2,
+   "z": 5.5,
+   "model": "arenero_2.6x1x0.35",
+   "yaw": 0
+  },
+  {
+   "index": 6,
+   "kind": "gradas",
+   "x": 20.95,
+   "z": 8.5,
+   "model": "gradas_2.7x1x0.9",
+   "yaw": 0
+  },
+  {
+   "index": 7,
+   "kind": "gradas",
+   "x": 24.35,
+   "z": 8.5,
+   "model": "gradas_2.1x1x0.9",
+   "yaw": 0
+  },
+  {
+   "index": 8,
+   "kind": "jardinera",
+   "x": 21.5,
+   "z": 5.4,
+   "model": "jardinera_2x0.6x0.6",
+   "yaw": 0
+  },
+  {
+   "index": 9,
+   "kind": "mesa",
+   "x": 27.0,
+   "z": 5.6,
+   "model": "mesa_1.6x0.8x0.75",
+   "yaw": 0
+  },
+  {
+   "index": 10,
+   "kind": "mesa",
+   "x": 28.0,
+   "z": 8.3,
+   "model": "mesa_1.6x0.8x0.75",
+   "yaw": 0
+  },
+  {
+   "index": 11,
+   "kind": "estante",
+   "x": 29.6,
+   "z": 8.7,
+   "model": "estante_1.2x0.4x1.6",
+   "yaw": 0
+  },
+  {
+   "index": 12,
+   "kind": "barril",
+   "x": 26.7,
+   "z": 3.5,
+   "model": "barril_0.55x0.55x0.8",
+   "yaw": 0
+  },
+  {
+   "index": 13,
+   "kind": "barril",
+   "x": 26.7,
+   "z": 4.15,
+   "model": "barril_0.55x0.55x0.8",
+   "yaw": 0
+  },
+  {
+   "index": 14,
+   "kind": "barril",
+   "x": 27.5,
+   "z": 3.9,
+   "model": "barril_0.55x0.55x0.8",
+   "yaw": 0
+  },
+  {
+   "index": 15,
+   "kind": "cofre",
+   "x": 26.75,
+   "z": 2.6,
+   "model": "cofre_0.5x0.8x0.5",
+   "yaw": 90
+  },
+  {
+   "index": 16,
+   "kind": "maqueta",
+   "x": 22.6,
+   "z": 1.4,
+   "model": "maqueta_2.2x1.4x0.9",
+   "yaw": 0
+  },
+  {
+   "index": 17,
+   "kind": "coral",
+   "x": 9.9,
+   "z": 1.0,
+   "model": "coral_0.9x0.9x0.8_1",
+   "yaw": 0
+  },
+  {
+   "index": 18,
+   "kind": "coral",
+   "x": 13.8,
+   "z": 3.6,
+   "model": "coral_1x0.8x0.9_2",
+   "yaw": 0
+  },
+  {
+   "index": 19,
+   "kind": "coral",
+   "x": 11.2,
+   "z": 0.8,
+   "model": "coral_0.8x0.8x0.6_3",
+   "yaw": 0
+  },
+  {
+   "index": 20,
+   "kind": "puesto_juego",
+   "x": 11.0,
+   "z": 12.9,
+   "model": "puesto_juego_1.6x0.8x0.8",
+   "yaw": 0
+  },
+  {
+   "index": 21,
+   "kind": "puesto_juego",
+   "x": 13.4,
+   "z": 12.9,
+   "model": "puesto_juego_1.6x0.8x0.8",
+   "yaw": 0
+  },
+  {
+   "index": 22,
+   "kind": "puesto_juego",
+   "x": 15.8,
+   "z": 12.9,
+   "model": "puesto_juego_1.6x0.8x0.8",
+   "yaw": 0
+  },
+  {
+   "index": 23,
+   "kind": "puesto_juego",
+   "x": 18.2,
+   "z": 12.9,
+   "model": "puesto_juego_1.6x0.8x0.8",
+   "yaw": 0
+  },
+  {
+   "index": 24,
+   "kind": "sofa",
+   "x": 20.0,
+   "z": 13.2,
+   "model": "sofa_0.9x0.9x0.6",
+   "yaw": 0
+  },
+  {
+   "index": 25,
+   "kind": "soporte_rv",
+   "x": 23.2,
+   "z": 13.0,
+   "model": "soporte_rv_1.4x1x0.9",
+   "yaw": 0
+  },
+  {
+   "index": 26,
+   "kind": "soporte_rv",
+   "x": 26.0,
+   "z": 13.0,
+   "model": "soporte_rv_1.4x1x0.9",
+   "yaw": 0
+  },
+  {
+   "index": 27,
+   "kind": "soporte_rv",
+   "x": 28.8,
+   "z": 13.0,
+   "model": "soporte_rv_1.4x1x0.9",
+   "yaw": 0
+  },
+  {
+   "index": 28,
+   "kind": "banco_taller",
+   "x": 33.0,
+   "z": 13.0,
+   "model": "banco_taller_2.4x0.9x0.9",
+   "yaw": 0
+  },
+  {
+   "index": 29,
+   "kind": "banco_taller",
+   "x": 36.4,
+   "z": 13.0,
+   "model": "banco_taller_2.4x0.9x0.9",
+   "yaw": 0
+  },
+  {
+   "index": 30,
+   "kind": "impresora_3d",
+   "x": 39.2,
+   "z": 13.0,
+   "model": "impresora_3d_0.8x0.8x0.7",
+   "yaw": 0
+  },
+  {
+   "index": 31,
+   "kind": "plinto",
+   "x": 38.2,
+   "z": 4.0,
+   "model": "plinto_0.7x0.7x1",
+   "yaw": 0
+  },
+  {
+   "index": 32,
+   "kind": "plinto",
+   "x": 37.65,
+   "z": 7.9,
+   "model": "plinto_0.6x0.6x1",
+   "yaw": 0
+  },
+  {
+   "index": 33,
+   "kind": "banco",
+   "x": 42.4,
+   "z": 12.4,
+   "model": "banco_2x0.5x0.45",
+   "yaw": 0
+  },
+  {
+   "index": 34,
+   "kind": "jardinera",
+   "x": 47.0,
+   "z": 4.0,
+   "model": "jardinera_1.2x1.2x0.6",
+   "yaw": 0
+  },
+  {
+   "index": 35,
+   "kind": "cojin",
+   "x": 45.4,
+   "z": 12.2,
+   "model": "cojin_0.9x0.9x0.3",
+   "yaw": 0
+  },
+  {
+   "index": 36,
+   "kind": "cojin",
+   "x": 46.6,
+   "z": 12.9,
+   "model": "cojin_0.9x0.9x0.3",
+   "yaw": 0
+  },
+  {
+   "index": 37,
+   "kind": "cojin",
+   "x": 47.8,
+   "z": 12.3,
+   "model": "cojin_0.9x0.9x0.3",
+   "yaw": 0
+  }
+ ],
+ "palette": [
+  {
+   "name": "Madera_clara",
+   "r": 0.73,
+   "g": 0.56,
+   "b": 0.37
+  },
+  {
+   "name": "Madera_oscura",
+   "r": 0.42,
+   "g": 0.27,
+   "b": 0.15
+  },
+  {
+   "name": "Madera_barril",
+   "r": 0.45,
+   "g": 0.28,
+   "b": 0.14
+  },
+  {
+   "name": "Blanco",
+   "r": 0.93,
+   "g": 0.93,
+   "b": 0.91
+  },
+  {
+   "name": "Gris",
+   "r": 0.55,
+   "g": 0.59,
+   "b": 0.62
+  },
+  {
+   "name": "Grafito",
+   "r": 0.2,
+   "g": 0.22,
+   "b": 0.26
+  },
+  {
+   "name": "Metal",
+   "r": 0.62,
+   "g": 0.64,
+   "b": 0.66
+  },
+  {
+   "name": "Metal_oscuro",
+   "r": 0.22,
+   "g": 0.22,
+   "b": 0.24
+  },
+  {
+   "name": "Laton",
+   "r": 0.78,
+   "g": 0.6,
+   "b": 0.25
+  },
+  {
+   "name": "Pantalla",
+   "r": 0.05,
+   "g": 0.07,
+   "b": 0.1
+  },
+  {
+   "name": "Cian",
+   "r": 0.35,
+   "g": 0.8,
+   "b": 0.9
+  },
+  {
+   "name": "Naranja",
+   "r": 0.88,
+   "g": 0.48,
+   "b": 0.18
+  },
+  {
+   "name": "Azul",
+   "r": 0.27,
+   "g": 0.42,
+   "b": 0.55
+  },
+  {
+   "name": "Tela_naranja",
+   "r": 0.94,
+   "g": 0.6,
+   "b": 0.31
+  },
+  {
+   "name": "Tela_azul",
+   "r": 0.3,
+   "g": 0.45,
+   "b": 0.6
+  },
+  {
+   "name": "Arena",
+   "r": 0.85,
+   "g": 0.76,
+   "b": 0.54
+  },
+  {
+   "name": "Tierra",
+   "r": 0.3,
+   "g": 0.22,
+   "b": 0.15
+  },
+  {
+   "name": "Hoja",
+   "r": 0.33,
+   "g": 0.55,
+   "b": 0.32
+  },
+  {
+   "name": "Hoja_clara",
+   "r": 0.5,
+   "g": 0.68,
+   "b": 0.36
+  },
+  {
+   "name": "Coral_rojo",
+   "r": 0.91,
+   "g": 0.42,
+   "b": 0.42
+  },
+  {
+   "name": "Coral_rosa",
+   "r": 0.95,
+   "g": 0.62,
+   "b": 0.66
+  },
+  {
+   "name": "Coral_amarillo",
+   "r": 0.96,
+   "g": 0.78,
+   "b": 0.38
+  },
+  {
+   "name": "Libro_rojo",
+   "r": 0.7,
+   "g": 0.25,
+   "b": 0.22
+  },
+  {
+   "name": "Libro_azul",
+   "r": 0.22,
+   "g": 0.38,
+   "b": 0.62
+  },
+  {
+   "name": "Libro_verde",
+   "r": 0.3,
+   "g": 0.52,
+   "b": 0.36
+  }
+ ]
+}
