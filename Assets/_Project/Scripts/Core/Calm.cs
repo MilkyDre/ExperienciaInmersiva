@@ -18,6 +18,8 @@ namespace CentroInnovacion.Core
         public const float BloomIntensity = 0.22f;          // bloom suave
         public const float BloomIntensityCalm = 0.1f;
 
+        // Las comprobaciones comparan constantes (CS0162): se dejan como guardia por si alguien cambia un valor.
+#pragma warning disable CS0162
         public static List<ValidationIssue> Validate()
         {
             var l = new List<ValidationIssue>();
@@ -37,6 +39,7 @@ namespace CentroInnovacion.Core
             }
             return l;
         }
+#pragma warning restore CS0162
     }
 
     /// <summary>Estado del modo calma: nivel 0..1 que sube y baja suavemente. Derivados: luz, volumen y movimiento.</summary>
@@ -72,6 +75,9 @@ namespace CentroInnovacion.Core
         public float lfoHz;
     }
 
+    // Core también se compila con .NET (sin atributos de Unity); la tabla es constante y se lee en cada frame, así que se
+    // queda como static readonly y se silencia el aviso de limpieza de estáticos.
+#pragma warning disable UAL0010, UAL0013
     public static class AmbientCatalog
     {
         static AmbientBed Bed(int room, string mood, float gain, float noise, float lfo, params float[] f)
@@ -115,4 +121,5 @@ namespace CentroInnovacion.Core
             return active ? Math.Min(1f, current + step) : Math.Max(0f, current - step);
         }
     }
+#pragma warning restore UAL0010, UAL0013
 }
