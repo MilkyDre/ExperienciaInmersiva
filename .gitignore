@@ -45,3 +45,6 @@ __pycache__/
 
 # El runner .NET de tools/ sÃ­ se versiona
 !tools/**/*.csproj
+
+# Configuración local de Unity-MCP (trae rutas y credenciales de cada PC)
+.mcp.json
