@@ -18,6 +18,8 @@ namespace CentroInnovacion.Core
         public const float ConstellationResetSeconds = 25f; // la constelación completa se apaga sola y se puede repetir
         public const float StarPulseHz = 0.3f;               // las estrellas-guía respiran despacio
 
+        // Las comprobaciones comparan constantes (CS0162): se dejan como guardia por si alguien cambia un valor.
+#pragma warning disable CS0162
         public static List<ValidationIssue> Validate()
         {
             var l = new List<ValidationIssue>();
@@ -31,6 +33,7 @@ namespace CentroInnovacion.Core
             if (CoinsPerBurst > MaxCoins) err("Una ráfaga de monedas excede el máximo de monedas vivas.");
             return l;
         }
+#pragma warning restore CS0162
     }
 
     /// <summary>Marea de la maqueta: nivel 0..1 que sube y baja suavemente.</summary>

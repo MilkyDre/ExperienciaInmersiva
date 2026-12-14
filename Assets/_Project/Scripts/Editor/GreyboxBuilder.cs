@@ -194,7 +194,12 @@ namespace CentroInnovacion.Editor
             m.SetColor("_BaseColor", color);
             m.SetColor("_Color", color);
             if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.1f);
-            if (emissive) { m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", color * 1.5f); }
+            if (emissive)
+            {
+                m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", color * 1.5f);
+                // sin RealtimeDirectEmission, URP 17.7 apaga _EMISSION al guardar (ver BarcoBuilder.EmissiveMat)
+                m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeDirectEmission | MaterialGlobalIlluminationFlags.RealtimeIndirectEmission;
+            }
             EditorUtility.SetDirty(m);
             return m;
         }

@@ -17,7 +17,7 @@ namespace CentroInnovacion.Core
         public const float PillarClearance = 0.25f;   // desde el centro del pilar hasta el borde del objeto
 
         // Piezas obligatorias por sala: (sala, tipo, mínimo).
-        static readonly object[][] Required =
+        static object[][] Required => new[]
         {
             new object[] { 1, "pedestal_holo", 2 }, new object[] { 1, "arenero", 1 },
             new object[] { 5, "barril", 2 }, new object[] { 5, "cofre", 1 },

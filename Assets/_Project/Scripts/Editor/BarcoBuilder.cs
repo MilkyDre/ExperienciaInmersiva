@@ -403,7 +403,9 @@ namespace CentroInnovacion.Editor
             var m = LitMat(name, color, 0.4f, 0f);
             m.EnableKeyword("_EMISSION");
             m.SetColor("_EmissionColor", color * intensity);
-            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeIndirectEmission;
+            // URP 17.7 solo deja _EMISSION encendido si está RealtimeDirectEmission: sin esa marca, al guardar el material
+            // URP apaga la emisión y el objeto se ve negro (pasó con el farol).
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeDirectEmission | MaterialGlobalIlluminationFlags.RealtimeIndirectEmission;
             EditorUtility.SetDirty(m);
             return m;
         }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using Unity.Scripting.LifecycleManagement;
 using CentroInnovacion.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -13,6 +14,7 @@ namespace CentroInnovacion.Editor
     /// Utilería (Data/props.json) y luces de techo de las salas iluminadas. Los datos se validan con las mismas reglas P01-P08
     /// que las pruebas de .NET: nada tapa puertas, recorrido ni pilares. Se puede regenerar cuantas veces haga falta.
     /// </summary>
+    [NoAutoStaticsCleanup] // Colors es una tabla constante
     public static class PropsBuilder
     {
         public const string PropsJson = ProjectPaths.Root + "/Data/props.json";

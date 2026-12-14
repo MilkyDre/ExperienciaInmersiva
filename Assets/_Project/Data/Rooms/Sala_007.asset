@@ -24,10 +24,11 @@ MonoBehaviour:
       z1: 4.6
     zones: []
     hallOverlaps: 
-    note: 
+    note: "Mira hacia el cielorraso: ah\xED se trazan las constelaciones."
     hasAnchor: 0
     anchorX: 0
     anchorZ: 0
-    hasLook: 0
-    lookX: 0
-    lookZ: 0
+    hasLook: 1
+    lookX: 16
+    lookZ: 1.4
+    lookY: 3.1

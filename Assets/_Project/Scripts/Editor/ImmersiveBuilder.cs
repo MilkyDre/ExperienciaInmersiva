@@ -47,7 +47,7 @@ namespace CentroInnovacion.Editor
             var r5 = rooms[5];
             var pirata = Child<BahiaPirata>(root, "Bahía pirata", r5, "Toca las paredes para lanzar ondas, los barriles para soltar monedas y el cofre para despertar al fantasma.");
             pirata.glow = glow; pirata.coinMaterial = coin; pirata.ghostMaterial = ghost;
-            var chest = Object.FindObjectsByType<PropTag>(FindObjectsSortMode.None).FirstOrDefault(t => t.kind == "cofre");
+            var chest = Object.FindObjectsByType<PropTag>().FirstOrDefault(t => t.kind == "cofre");
             pirata.chest = chest != null ? chest.transform : null;
             foreach (var pos in new[] { new Vector2(28.4f, 2.6f), new Vector2(27.0f, 4.0f) })
                 Lantern(pirata.transform, LayoutSpace.ToWorld(pos.x, pos.y, 2.3f), new Color32(0xFF, 0x9A, 0x4A, 255), 1.5f, 4.2f);
@@ -56,7 +56,7 @@ namespace CentroInnovacion.Editor
             var r6 = rooms[6];
             var maquetaComp = Child<MaquetaViva>(root, "Maqueta viva", r6, "Toca la maqueta para que caiga la noche o amanezca. Mira cómo sube y baja la marea.");
             maquetaComp.glow = glow;
-            var table = Object.FindObjectsByType<PropTag>(FindObjectsSortMode.None).FirstOrDefault(t => t.kind == "maqueta");
+            var table = Object.FindObjectsByType<PropTag>().FirstOrDefault(t => t.kind == "maqueta");
             if (table != null) BuildMaqueta(maquetaComp, table.transform, dto);
             else Debug.LogWarning("[Inmersivo] No hay un objeto 'maqueta' en la sala 6 (revisa props.json).");
 

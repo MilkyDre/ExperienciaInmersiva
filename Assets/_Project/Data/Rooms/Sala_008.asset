@@ -24,10 +24,11 @@ MonoBehaviour:
       z1: 4.6
     zones: []
     hallOverlaps: 
-    note: 
+    note: "El piso es el fondo del mar: t\xF3calo y los peces se apartan."
     hasAnchor: 0
     anchorX: 0
     anchorZ: 0
-    hasLook: 0
-    lookX: 0
-    lookZ: 0
+    hasLook: 1
+    lookX: 11
+    lookZ: 2.4
+    lookY: 0.4
