@@ -23,7 +23,8 @@ namespace CentroInnovacion.Editor
             if (urp == null) urp = CreateUrpAsset();
 
             urp.renderScale = 0.75f;                          // 4K -> 2880 x 1620 internos
-            urp.upscalingFilter = UpscalingFilterSelection.STP; // si FSR da mejor imagen, cambiar a FSR
+            // si FSR da mejor imagen, cambiar a FSR3IUpscaler.registeredId / registeredName
+            SetUpscaler(urp, STPIUpscaler.registeredId, STPIUpscaler.registeredName);
             urp.supportsHDR = true;
             urp.msaaSampleCount = 1;                          // STP/TAA no se combinan con MSAA
             urp.shadowDistance = 30f;
@@ -41,6 +42,34 @@ namespace CentroInnovacion.Editor
             AssetDatabase.SaveAssets();
             Debug.Log("[Centro Innovación] Proyecto configurado: URP '" + urp.name + "', render scale 0,75, STP, espacio de color lineal.\n" +
                       "Siguiente: Tools/Centro Innovación/1 Importar datos (layout.json).");
+        }
+
+        /// <summary>
+        /// Desde Unity 6000.7 el upscaler vive en una lista de prioridad sin API pública:
+        /// se deja el pedido primero (conservando el resto como respaldo) y se activa el modo Upscaling.
+        /// </summary>
+        static void SetUpscaler(UniversalRenderPipelineAsset urp, string upscalerId, string upscalerName)
+        {
+            var so = new SerializedObject(urp);
+            var list = so.FindProperty("m_UpscalerPriority");
+            var mode = so.FindProperty("m_ScalingMode");
+            if (list == null || mode == null)
+            {
+                Debug.LogWarning("ProjectSetup: esta versión de URP no tiene m_UpscalerPriority; configura el upscaler a mano en el asset de URP.");
+                return;
+            }
+
+            for (int i = list.arraySize - 1; i >= 0; i--)
+                if (list.GetArrayElementAtIndex(i).FindPropertyRelative("upscalerId").stringValue == upscalerId)
+                    list.DeleteArrayElementAtIndex(i);
+
+            list.InsertArrayElementAtIndex(0);
+            var entry = list.GetArrayElementAtIndex(0);
+            entry.FindPropertyRelative("upscalerId").stringValue = upscalerId;
+            entry.FindPropertyRelative("upscalerName").stringValue = upscalerName;
+
+            mode.enumValueIndex = 1; // ScalingMode.Upscaling
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         static UniversalRenderPipelineAsset CreateUrpAsset()

@@ -13,7 +13,7 @@ namespace CentroInnovacion
     {
         public event Action<int> StopTapped;
 
-        readonly LayoutDto layout;
+        readonly LayoutDto layoutData;
         readonly TourPath path;
         readonly MiniMapView view;
         float playerX, playerZ, playerYaw;
@@ -21,7 +21,7 @@ namespace CentroInnovacion
 
         public MiniMap(LayoutDto layout, TourPath path, float width, float height)
         {
-            this.layout = layout; this.path = path;
+            layoutData = layout; this.path = path;
             style.width = width; style.height = height;
             view = MiniMapView.Fit(layout.shell.lengthX, layout.shell.widthZ, width, height, 6f);
             generateVisualContent += OnGenerate;
@@ -49,7 +49,7 @@ namespace CentroInnovacion
 
         void OnPointerDown(PointerDownEvent e)
         {
-            int stop = view.StopAt(layout, path, e.localPosition.x, e.localPosition.y);
+            int stop = view.StopAt(layoutData, path, e.localPosition.x, e.localPosition.y);
             if (stop >= 0 && StopTapped != null) StopTapped(stop);
             e.StopPropagation();
         }
@@ -81,7 +81,7 @@ namespace CentroInnovacion
         {
             var p = mgc.painter2D;
 
-            foreach (var r in layout.rooms)
+            foreach (var r in layoutData.rooms)
                 foreach (var q in r.rects)
                 {
                     Rect(p, q); p.fillColor = Fill(r); p.Fill();
@@ -99,7 +99,7 @@ namespace CentroInnovacion
             p.Stroke();
 
             // Sala actual.
-            var cur = layout.rooms.Find(r => r.id == currentRoom);
+            var cur = layoutData.rooms.Find(r => r.id == currentRoom);
             if (cur != null)
                 foreach (var q in cur.rects)
                 {

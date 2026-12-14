@@ -5,6 +5,7 @@
     "CentroInnovacion.Core",
     "CentroInnovacion.Runtime",
     "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime",
     "Unity.InputSystem",
     "UnityEngine.UI"
   ],

@@ -4,6 +4,7 @@ using CentroInnovacion.Core;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace CentroInnovacion.Editor
 {
@@ -11,6 +12,7 @@ namespace CentroInnovacion.Editor
     /// Genera la escena Greybox desde los datos (nunca a mano). Se puede regenerar cuantas veces haga falta.
     /// Coordenadas: ver LayoutSpace (Z_mundo = -Z_planta).
     /// </summary>
+    [NoAutoStaticsCleanup] // FloorColors es una tabla constante: no hay estado que limpiar entre recargas
     public static class GreyboxBuilder
     {
         static readonly Dictionary<string, Color> FloorColors = new Dictionary<string, Color>
@@ -160,7 +162,7 @@ namespace CentroInnovacion.Editor
             go.transform.position = LayoutSpace.ToWorld((x0 + x1) / 2, (z0 + z1) / 2, (y0 + y1) / 2);
             go.transform.localScale = new Vector3(x1 - x0, y1 - y0, z1 - z0);
             go.GetComponent<Renderer>().sharedMaterial = mat;
-            GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic | StaticEditorFlags.ContributeGI | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic);
+            GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic | StaticEditorFlags.ContributeGI);
             return go;
         }
 
