@@ -23,10 +23,12 @@ namespace CentroInnovacion.Editor
             if (urp == null) urp = CreateUrpAsset();
 
             urp.renderScale = 0.75f;                          // 4K -> 2880 x 1620 internos
-            // si FSR da mejor imagen, cambiar a FSR3IUpscaler.registeredId / registeredName
-            SetUpscaler(urp, STPIUpscaler.registeredId, STPIUpscaler.registeredName);
+            // FSR 1 es espacial: no desplaza la imagen entre frames. STP (temporal) hacía temblar todos los bordes
+            // aun con la cámara quieta, así que se quita de la lista. El antialiasing lo pone SMAA en la cámara (PolishBuilder).
+            RemoveUpscaler(urp, STPIUpscaler.registeredId);
+            SetUpscaler(urp, Fsr1Id, Fsr1Name);
             urp.supportsHDR = true;
-            urp.msaaSampleCount = 1;                          // STP/TAA no se combinan con MSAA
+            urp.msaaSampleCount = 1;                          // con SMAA no hace falta MSAA (y cuesta mucho en 4K)
             urp.shadowDistance = 30f;
             EditorUtility.SetDirty(urp);
 
@@ -40,7 +42,7 @@ namespace CentroInnovacion.Editor
             QualitySettings.SetQualityLevel(current, false);
 
             AssetDatabase.SaveAssets();
-            Debug.Log("[Centro Innovación] Proyecto configurado: URP '" + urp.name + "', render scale 0,75, STP, espacio de color lineal.\n" +
+            Debug.Log("[Centro Innovación] Proyecto configurado: URP '" + urp.name + "', render scale 0,75, FSR 1, espacio de color lineal.\n" +
                       "Siguiente: Tools/Centro Innovación/1 Importar datos (layout.json).");
         }
 
@@ -48,6 +50,20 @@ namespace CentroInnovacion.Editor
         /// Desde Unity 6000.7 el upscaler vive en una lista de prioridad sin API pública:
         /// se deja el pedido primero (conservando el resto como respaldo) y se activa el modo Upscaling.
         /// </summary>
+        // Ids de URP 17.7 (UniversalRenderPipeline.k_UpscalerId_FSR1 / k_UpscalerName_FSR1 son internos).
+        const string Fsr1Id = "amd.fsr1", Fsr1Name = "FidelityFX Super Resolution 1.0";
+
+        static void RemoveUpscaler(UniversalRenderPipelineAsset urp, string upscalerId)
+        {
+            var so = new SerializedObject(urp);
+            var list = so.FindProperty("m_UpscalerPriority");
+            if (list == null) return;
+            for (int i = list.arraySize - 1; i >= 0; i--)
+                if (list.GetArrayElementAtIndex(i).FindPropertyRelative("upscalerId").stringValue == upscalerId)
+                    list.DeleteArrayElementAtIndex(i);
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         static void SetUpscaler(UniversalRenderPipelineAsset urp, string upscalerId, string upscalerName)
         {
             var so = new SerializedObject(urp);

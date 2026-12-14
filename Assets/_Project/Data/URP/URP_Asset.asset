@@ -31,8 +31,8 @@ MonoBehaviour:
   m_ScalingMode: 1
   m_SelectedUpscalerName: 
   m_UpscalerPriority:
-  - upscalerId: unity.stp
-    upscalerName: Spatial-Temporal Post-Processing
+  - upscalerId: amd.fsr1
+    upscalerName: FidelityFX Super Resolution 1.0
   - upscalerId: unity.auto
     upscalerName: Auto (Bilinear or Nearest-Neighbor)
   m_UpscalerOptions: []

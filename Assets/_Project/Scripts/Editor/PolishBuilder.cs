@@ -48,6 +48,9 @@ namespace CentroInnovacion.Editor
             {
                 var data = cam.GetUniversalAdditionalCameraData();
                 data.renderPostProcessing = true;
+                // SMAA: antialiasing de un solo frame (sin el temblor de TAA/STP), barato frente a MSAA en 4K.
+                data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+                data.antialiasingQuality = AntialiasingQuality.High;
             }
             Debug.Log("[Centro Innovación] Pulido listo: ACES + bloom suave, ambiente sonoro por sala, modo calma. F3 muestra fps en Play.");
             return polish;
@@ -56,10 +59,14 @@ namespace CentroInnovacion.Editor
         static VolumeProfile Profile()
         {
             ProjectPaths.EnsureFolder(ProjectPaths.UrpDir);
-            var existing = AssetDatabase.LoadAssetAtPath<VolumeProfile>(ProfilePath);
-            if (existing != null) AssetDatabase.DeleteAsset(ProfilePath);
-            var p = ScriptableObject.CreateInstance<VolumeProfile>();
-            AssetDatabase.CreateAsset(p, ProfilePath);
+            // Se reutiliza el asset (borrarlo dejaba al volumen de la escena apuntando a efectos destruidos) y cada efecto
+            // se guarda como sub-asset: sin AddObjectToAsset el perfil quedaba con components = {fileID: 0} y el
+            // ejecutable no tenía tonemapping, bloom ni el oscurecimiento del modo calma.
+            var p = AssetDatabase.LoadAssetAtPath<VolumeProfile>(ProfilePath);
+            if (p == null) { p = ScriptableObject.CreateInstance<VolumeProfile>(); AssetDatabase.CreateAsset(p, ProfilePath); }
+            foreach (var sub in AssetDatabase.LoadAllAssetsAtPath(ProfilePath))
+                if (sub is VolumeComponent) Object.DestroyImmediate(sub, true);
+            p.components.Clear();
 
             var tone = p.Add<Tonemapping>(true);
             tone.mode.Override(TonemappingMode.ACES);
@@ -73,6 +80,12 @@ namespace CentroInnovacion.Editor
             var color = p.Add<ColorAdjustments>(true);
             color.postExposure.Override(0f);
 
+            foreach (var c in p.components)
+            {
+                c.name = c.GetType().Name;
+                c.hideFlags = HideFlags.HideInInspector | HideFlags.HideInHierarchy;
+                AssetDatabase.AddObjectToAsset(c, p);
+            }
             EditorUtility.SetDirty(p);
             AssetDatabase.SaveAssets();
             return p;
