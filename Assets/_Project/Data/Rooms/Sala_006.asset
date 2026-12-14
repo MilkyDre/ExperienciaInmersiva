@@ -24,10 +24,11 @@ MonoBehaviour:
       z1: 4.6
     zones: []
     hallOverlaps: 
-    note: 
-    hasAnchor: 0
-    anchorX: 0
-    anchorZ: 0
-    hasLook: 0
-    lookX: 0
-    lookZ: 0
+    note: Maqueta al norte de la sala; el recorrido pasa por el sur (entre los pilares y la maqueta).
+    hasAnchor: 1
+    anchorX: 24.6
+    anchorZ: 3.4
+    hasLook: 1
+    lookX: 23
+    lookZ: 1.5
+    lookY: 0.85

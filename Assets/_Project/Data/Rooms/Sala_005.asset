@@ -24,10 +24,11 @@ MonoBehaviour:
       z1: 4.6
     zones: []
     hallOverlaps: 
-    note: 
+    note: "Toca los muros (ondas), los barriles (monedas) y el cofre (fantasma hologr\xE1fico)."
     hasAnchor: 0
     anchorX: 0
     anchorZ: 0
-    hasLook: 0
-    lookX: 0
-    lookZ: 0
+    hasLook: 1
+    lookX: 26
+    lookZ: 2.8
+    lookY: 1

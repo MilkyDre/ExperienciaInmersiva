@@ -1,8 +1,10 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace CentroInnovacion
 {
     /// <summary>Ayudas para crear y mover cuadrados luminosos (ondas, estrellas, líneas) con el shader Inmersivo/Brillo.</summary>
+    [NoAutoStaticsCleanup] // ids de shader y un bloque reutilizable: válidos entre sesiones de Play
     public static class GlowQuads
     {
         public const int Disc = 0, Ring = 1, Solid = 2, Line = 3, Ghost = 4, Caustics = 5;
@@ -14,7 +16,8 @@ namespace CentroInnovacion
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
             go.name = name;
-            var col = go.GetComponent<Collider>(); if (col != null) Object.Destroy(col);
+            var col = go.GetComponent<Collider>();
+            if (col != null) { if (Application.isPlaying) Object.Destroy(col); else Object.DestroyImmediate(col); }   // también se usa desde los generadores del Editor
             go.transform.SetParent(parent, false);
             var r = go.GetComponent<Renderer>();
             r.sharedMaterial = mat;
