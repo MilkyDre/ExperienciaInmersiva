@@ -7,23 +7,23 @@
       "queSeHace": "Llegan los grupos, se registran con su apoderado, pasan al baño y dejan las mochilas. Una ola proyectada en el piso marca el inicio del camino.",
       "tecnologia": "Mesón de registro, lockers y proyección en el piso.",
       "resguardos": [
-        "Registro de entrada y salida con el apoderado",
+        "Registro de entrada y salida; apoderado para menores de 18 años",
         "Credencial o pulsera por grupo y aforo visible",
-        "Baños accesibles e infantiles, visibles desde el mesón"
+        "Baños accesibles, visibles desde el mesón"
       ],
-      "edad": "Todas las edades"
+      "edad": "12 a 25 años"
     },
     {
       "id": 1,
       "titulo": "Galería holográfica y arenero RA",
-      "queSeHace": "Objetos de la historia de Coquimbo flotan en hologramas y, en el arenero, la bahía cambia mientras los niños mueven la arena.",
+      "queSeHace": "Objetos de la historia de Coquimbo flotan en hologramas y, en el arenero, la bahía cambia mientras los jóvenes mueven la arena.",
       "tecnologia": "Pirámides y pantallas holográficas; arenero de realidad aumentada con proyector y sensor.",
       "resguardos": [
         "Pantallas de ventilador sobre 2,2 m y tras protección acrílica",
-        "Arena cinética sin polvo, con bordes redondeados a altura infantil",
+        "Arena cinética sin polvo, con bordes redondeados a altura cómoda",
         "Pedestales anclados al piso"
       ],
-      "edad": "Todas las edades"
+      "edad": "12 a 25 años"
     },
     {
       "id": 2,
@@ -32,10 +32,10 @@
       "tecnologia": "Pantalla, audio y micrófonos inalámbricos; patio de luz vidriado.",
       "resguardos": [
         "Gradas con contrahuella cerrada, nariz antideslizante y pasamanos",
-        "Peldaños de altura cómoda para niños",
+        "Peldaños de altura cómoda",
         "Vidrio laminado templado en el patio de luz"
       ],
-      "edad": "Todas las edades"
+      "edad": "12 a 25 años"
     },
     {
       "id": 3,
@@ -47,12 +47,12 @@
         "Enchufes con protección",
         "Vidrio hacia el ágora para supervisión"
       ],
-      "edad": "Grupos escolares y talleres"
+      "edad": "12 a 25 años"
     },
     {
       "id": 4,
       "titulo": "Navega en barco",
-      "queSeHace": "Los niños suben a una cubierta de madera y toman el timón: al girarlo, el horizonte se mueve en una pantalla que los rodea. Navegan de noche, con barcos de vela, un faro en la costa y el cielo lleno de estrellas.",
+      "queSeHace": "Los jóvenes suben a una cubierta de madera y toman el timón: al girarlo, el horizonte se mueve en una pantalla que los rodea. Navegan de noche, con barcos de vela, un faro en la costa y el cielo lleno de estrellas.",
       "tecnologia": "Proyección envolvente de unos 250°, piso con agua animada y espuma, timón táctil y audio envolvente.",
       "resguardos": [
         "Cubierta de madera fija: el piso nunca se mueve",
@@ -60,7 +60,7 @@
         "Sin destellos rápidos y con volumen limitado",
         "Salida de emergencia señalizada"
       ],
-      "edad": "Todas las edades, con acompañante"
+      "edad": "12 a 25 años"
     },
     {
       "id": 5,
@@ -72,7 +72,7 @@
         "Volumen limitado y sin destellos",
         "Salida de emergencia señalizada"
       ],
-      "edad": "Todas las edades, con acompañante"
+      "edad": "12 a 25 años"
     },
     {
       "id": 6,
@@ -84,19 +84,19 @@
         "Luz tenue con guía en el zócalo",
         "Salida de emergencia señalizada"
       ],
-      "edad": "Todas las edades"
+      "edad": "12 a 25 años"
     },
     {
       "id": 7,
       "titulo": "Cielo de Elqui",
-      "queSeHace": "Los niños se recuestan, al menos con la imaginación, bajo el cielo del valle. Al tocar las estrellas se dibujan constelaciones como la Cruz del Sur y Orión.",
+      "queSeHace": "Los jóvenes se recuestan, al menos con la imaginación, bajo el cielo del valle. Al tocar las estrellas se dibujan constelaciones como la Cruz del Sur y Orión.",
       "tecnologia": "Cielo estrellado proyectado y estrellas táctiles.",
       "resguardos": [
         "Sala oscura con luz guía en el zócalo",
         "Movimiento lento y sin destellos",
         "Salida de emergencia señalizada"
       ],
-      "edad": "Todas las edades"
+      "edad": "12 a 25 años"
     },
     {
       "id": 8,
@@ -108,7 +108,7 @@
         "Luz guía en el zócalo",
         "Salida de emergencia señalizada"
       ],
-      "edad": "Todas las edades"
+      "edad": "12 a 25 años"
     },
     {
       "id": 9,
@@ -119,7 +119,7 @@
         "Carril señalizado, separado del flujo de llegada",
         "Un monitor acompaña al grupo"
       ],
-      "edad": "Todas las edades"
+      "edad": "12 a 25 años"
     },
     {
       "id": 10,
@@ -130,21 +130,21 @@
         "Juegos según la clasificación por edad",
         "Turnos con tiempo definido y pausas",
         "Volumen limitado y vidrio acústico",
-        "Cables canalizados y sillas a altura infantil"
+        "Cables canalizados y sillas regulables"
       ],
-      "edad": "Desde 7 años"
+      "edad": "12 a 25 años"
     },
     {
       "id": 11,
       "titulo": "Sala de realidad aumentada y virtual",
-      "queSeHace": "Realidad aumentada con tablets para todas las edades y realidad virtual para quienes tienen la edad mínima del visor.",
+      "queSeHace": "Realidad aumentada con tablets y realidad virtual para quienes cumplen la edad mínima del visor.",
       "tecnologia": "Tablets con RA y visores de realidad virtual y mixta.",
       "resguardos": [
-        "Visores solo desde la edad mínima que indica el fabricante; los menores usan RA en tablet",
+        "Visores solo desde la edad mínima que indica el fabricante",
         "Sesiones cortas con pausa",
         "Un monitor por zona y área libre de obstáculos con borde marcado"
       ],
-      "edad": "RA: todas las edades. RV: según el fabricante"
+      "edad": "12 a 25 años; RV según la edad mínima del visor"
     },
     {
       "id": 12,
@@ -153,22 +153,22 @@
       "tecnologia": "Impresoras 3D cerradas, escáner 3D y kits de electrónica.",
       "resguardos": [
         "Impresoras con puerta cerrada que pausan al abrirse",
-        "Soldadura solo para adolescentes, con monitor y extractor de humo",
+        "Soldadura solo con monitor y extractor de humo",
         "Lavaojos, botiquín y extintor a la vista",
         "Acceso solo con monitor"
       ],
-      "edad": "Desde 8 años con monitor"
+      "edad": "12 a 25 años, con monitor"
     },
     {
       "id": 13,
       "titulo": "Muelle de exhibición",
-      "queSeHace": "Aquí se muestran los proyectos que crearon los niños y jóvenes, como en un muelle donde llegan las obras. También es el lugar para practicar cómo presentar una idea o un emprendimiento.",
+      "queSeHace": "Aquí se muestran los proyectos que crearon las y los jóvenes, como en un muelle donde llegan las obras. También es el lugar para practicar cómo presentar una idea o un emprendimiento.",
       "tecnologia": "Vitrinas y pantallas con los proyectos del taller.",
       "resguardos": [
-        "Vitrinas cerradas y a altura infantil",
+        "Vitrinas cerradas y a altura cómoda",
         "Espacio despejado y bien iluminado"
       ],
-      "edad": "Todas las edades"
+      "edad": "12 a 25 años"
     },
     {
       "id": 14,
@@ -179,9 +179,9 @@
         "Espacio despejado, sin cámaras oscuras ni desniveles",
         "Rincón de calma siempre visible para un adulto",
         "Salida señalizada y visible desde toda la plaza",
-        "Entrega del niño al apoderado con registro de salida"
+        "Registro de salida; menores de 18 años salen con su apoderado"
       ],
-      "edad": "Todas las edades"
+      "edad": "12 a 25 años"
     }
   ]
 }
