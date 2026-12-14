@@ -1,4 +1,4 @@
-# Unity
+﻿# Unity
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
@@ -10,6 +10,7 @@
 /[Rr]ecordings/
 *.csproj
 *.sln
+*.slnx
 *.suo
 *.user
 *.userprefs
@@ -42,5 +43,5 @@ tools/**/obj/
 __pycache__/
 .DS_Store
 
-# El runner .NET de tools/ sí se versiona
+# El runner .NET de tools/ sÃ­ se versiona
 !tools/**/*.csproj
