@@ -69,3 +69,7 @@
 
 /* Hito 5: pista al entrar a una sala inmersiva */
 .toast { position: absolute; top: 60px; left: 480px; right: 480px; font-size: 44px; -unity-font-style: bold; -unity-text-align: middle-center; white-space: normal; color: rgb(255, 255, 255); background-color: rgba(8, 20, 28, 0.82); padding: 24px 48px; border-radius: 36px; }
+
+/* Hito 7: modo calma */
+.btn-calm { margin-right: 24px; }
+.btn-active { background-color: rgb(46, 125, 96); }

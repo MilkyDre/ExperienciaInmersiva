@@ -54,7 +54,7 @@ static partial class Program
         int tourFailures = TourChecks.Run(layout, path);
         int freeFailures = FreeChecks.Run(layout);
         int barcoFailures = BarcoChecks.Run(layout);
-        int hito5Failures = Hito5Checks.Run(layout, path) + Hito6Checks.Run(layout, path);
+        int hito5Failures = Hito5Checks.Run(layout, path) + Hito6Checks.Run(layout, path) + Hito7Checks.Run(layout);
         return ok && failed == 0 && wallFailures == 0 && tourFailures == 0 && freeFailures == 0 && barcoFailures == 0 && hito5Failures == 0 ? 0 : 1;
     }
 

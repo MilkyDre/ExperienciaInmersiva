@@ -18,6 +18,7 @@ namespace CentroInnovacion
         public TouchInputRouter input;
         public TourUI ui;
         public BarcoExperience barco;   // sala 4; opcional (si falta, el recorrido funciona igual)
+        public PolishManager polish;                // modo calma, post-proceso y sonido (Hito 7); opcional
         public PeopleManager people;                // grupos de niños con guía (Hito 6); opcional
         public InteractionManager interactions;   // salas 5 a 8 (Hito 5); opcional
 
@@ -28,6 +29,8 @@ namespace CentroInnovacion
         readonly Dictionary<int, string> names = new Dictionary<int, string>();
         int shownStop = -1;
         int freeRoomId = -1;
+        bool userReduce, calmOn;
+        TourMode lastMode = TourMode.Attract;
 
         public TourFlow Flow { get { return flow; } }
         public TourPath Path { get { return path; } }
@@ -55,8 +58,15 @@ namespace CentroInnovacion
             ui.PreviousClicked += () => { flow.UserActivity(); flow.Previous(); };
             ui.ExitClicked += () => { flow.UserActivity(); flow.ExitToAttract(); };
             ui.MiniMapStopTapped += stop => { flow.UserActivity(); flow.TeleportFree(stop); };
-            ui.ReduceMotionChanged += on => { flow.UserActivity(); flow.ReduceMotion = on; };
+            ui.ReduceMotionChanged += on => { flow.UserActivity(); userReduce = on; flow.ReduceMotion = userReduce || calmOn; };
+            ui.CalmChanged += on =>
+            {
+                flow.UserActivity(); calmOn = on;
+                if (polish != null) polish.SetCalm(on);
+                flow.ReduceMotion = userReduce || calmOn;   // calma incluye menos movimiento de cámara (fundidos en vez de vuelos)
+            };
 
+            if (polish != null) polish.Setup();
             if (people != null) people.Setup(layout, path, rig.cam);
 
             if (interactions != null)
@@ -99,7 +109,25 @@ namespace CentroInnovacion
             }
             if (flow.Mode != TourMode.Free) RunInteractions(-1);
             if (people != null) people.Tick(Time.deltaTime, flow.ReduceMotion);
+            UpdatePolish();
             UpdateBarco();
+        }
+
+        // Pulido: el modo calma se apaga al volver al modo atracción (el siguiente visitante empieza con lo normal);
+        // el ambiente sonoro sigue la sala donde está la cámara.
+        void UpdatePolish()
+        {
+            if (flow.Mode == TourMode.Attract && lastMode != TourMode.Attract && calmOn)
+            {
+                calmOn = false; ui.ResetCalm();
+                if (polish != null) polish.SetCalm(false);
+                flow.ReduceMotion = userReduce;
+            }
+            lastMode = flow.Mode;
+            if (polish == null) return;
+            Vector2 p = LayoutSpace.ToPlan(rig.cam.transform.position);
+            var room = RoomLocator.RoomAt(layout, p.x, p.y);
+            polish.Tick(Time.deltaTime, room != null ? room.id : -1);
         }
 
         // Salas inmersivas 5 a 8: en guiado, la sala activa es la de la parada; en libre, la sala donde está el visitante.

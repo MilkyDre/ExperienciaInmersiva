@@ -14,6 +14,7 @@
     <Compile Include="BarcoChecks.cs" />
     <Compile Include="Hito5Checks.cs" />
     <Compile Include="Hito6Checks.cs" />
+    <Compile Include="Hito7Checks.cs" />
     <Compile Include="../../Assets/_Project/Scripts/Core/*.cs" LinkBase="Core" />
   </ItemGroup>
 </Project>

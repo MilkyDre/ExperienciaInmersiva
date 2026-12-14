@@ -70,6 +70,8 @@ namespace CentroInnovacion.Editor
             var tour = tourGo.AddComponent<TourController>();
             tour.layoutJson = layoutAsset; tour.roomInfoJson = infoAsset; tour.rig = rig; tour.ui = ui; tour.free = free; tour.input = router; tour.barco = barco; tour.interactions = interactions; tour.people = people;
 
+            tour.polish = PolishBuilder.Build();   // después de crear la cámara: activa el post-proceso en ella
+
             var kioskGo = new GameObject("KioskManager");
             kioskGo.AddComponent<KioskManager>().tour = tour;
 

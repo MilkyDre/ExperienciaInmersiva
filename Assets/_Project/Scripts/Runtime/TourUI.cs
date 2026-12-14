@@ -12,7 +12,7 @@ namespace CentroInnovacion
     public class TourUI : MonoBehaviour
     {
         public event Action StartGuidedClicked, ExploreClicked, NextClicked, PreviousClicked, ExitClicked;
-        public event Action<bool> ReduceMotionChanged;
+        public event Action<bool> ReduceMotionChanged, CalmChanged;
         public event Action<int> MiniMapStopTapped;
         public event Action HelmGrabbed, HelmReleased;
         public event Action<float> HelmDragged;
@@ -22,8 +22,8 @@ namespace CentroInnovacion
         Label bannerText, freeRoom;
         MiniMap miniMap;
         RoomInfoPanel panel;
-        Button motionButton;
-        bool reduceMotion;
+        Button motionButton, calmButton;
+        bool reduceMotion, calmOn;
         VisualElement helm;
         Label toast;
         IVisualElementScheduledItem toastTimer;
@@ -118,7 +118,10 @@ namespace CentroInnovacion
             motionButton = new Button(ToggleMotion);
             motionButton.AddToClassList("btn"); motionButton.AddToClassList("btn-small");
             RefreshMotionLabel();
-            access.Add(motionButton); root.Add(access);
+            calmButton = new Button(ToggleCalm);
+            calmButton.AddToClassList("btn"); calmButton.AddToClassList("btn-small"); calmButton.AddToClassList("btn-calm");
+            RefreshCalmLabel();
+            access.Add(calmButton); access.Add(motionButton); root.Add(access);
 
             // Fundido a negro (siempre encima de todo).
             fade = new VisualElement(); fade.AddToClassList("fade"); fade.pickingMode = PickingMode.Ignore;
@@ -196,6 +199,26 @@ namespace CentroInnovacion
             reduceMotion = !reduceMotion;
             RefreshMotionLabel();
             ReduceMotionChanged?.Invoke(reduceMotion);
+        }
+
+        void ToggleCalm()
+        {
+            calmOn = !calmOn;
+            RefreshCalmLabel();
+            CalmChanged?.Invoke(calmOn);
+        }
+
+        /// <summary>Apaga el modo calma desde fuera (al volver al modo atracción) sin avisar a nadie.</summary>
+        public void ResetCalm()
+        {
+            if (!calmOn) return;
+            calmOn = false; RefreshCalmLabel();
+        }
+
+        void RefreshCalmLabel()
+        {
+            calmButton.text = "Modo calma: " + (calmOn ? "sí" : "no");
+            calmButton.EnableInClassList("btn-active", calmOn);
         }
 
         void RefreshMotionLabel()
