@@ -87,7 +87,7 @@ namespace CentroInnovacion.Editor
                 return;
             }
             PlayerSettings.companyName = "Municipalidad de Coquimbo";
-            PlayerSettings.productName = "Centro de Innovación Coquimbo";
+            PlayerSettings.productName = "CREA Coquimbo";
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
             PlayerSettings.defaultScreenWidth = 3840;
             PlayerSettings.defaultScreenHeight = 2160;

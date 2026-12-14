@@ -1,12 +1,16 @@
 {
-  "nota": "BORRADOR de contenido para revisar con el equipo del centro. Los resguardos son propuestas, no certificaciones.",
+  "nota": "BORRADOR de contenido para revisar con el equipo de CREA Coquimbo. Los resguardos son propuestas, no certificaciones. Los talleres de IA, robótica, impresión 3D, videojuegos, diseño audiovisual y emprendimiento vienen de la nota de prensa del 8-dic-2026 (Plan Campeones); equipamiento y horarios por confirmar.",
   "salas": [
     {
       "id": 0,
       "titulo": "Recepción, baños y hall",
       "queSeHace": "Llegan los grupos, se registran con su apoderado, pasan al baño y dejan las mochilas. Una ola proyectada en el piso marca el inicio del camino.",
       "tecnologia": "Mesón de registro, lockers y proyección en el piso.",
-      "resguardos": ["Registro de entrada y salida con el apoderado", "Credencial o pulsera por grupo y aforo visible", "Baños accesibles e infantiles, visibles desde el mesón"],
+      "resguardos": [
+        "Registro de entrada y salida con el apoderado",
+        "Credencial o pulsera por grupo y aforo visible",
+        "Baños accesibles e infantiles, visibles desde el mesón"
+      ],
       "edad": "Todas las edades"
     },
     {
@@ -14,7 +18,11 @@
       "titulo": "Galería holográfica y arenero RA",
       "queSeHace": "Objetos de la historia de Coquimbo flotan en hologramas y, en el arenero, la bahía cambia mientras los niños mueven la arena.",
       "tecnologia": "Pirámides y pantallas holográficas; arenero de realidad aumentada con proyector y sensor.",
-      "resguardos": ["Pantallas de ventilador sobre 2,2 m y tras protección acrílica", "Arena cinética sin polvo, con bordes redondeados a altura infantil", "Pedestales anclados al piso"],
+      "resguardos": [
+        "Pantallas de ventilador sobre 2,2 m y tras protección acrílica",
+        "Arena cinética sin polvo, con bordes redondeados a altura infantil",
+        "Pedestales anclados al piso"
+      ],
       "edad": "Todas las edades"
     },
     {
@@ -22,15 +30,23 @@
       "titulo": "Ágora y patio de luz",
       "queSeHace": "Espacio abierto con gradas frente al patio de luz para conversatorios, charlas y encuentros con familias, mentores y otros municipios.",
       "tecnologia": "Pantalla, audio y micrófonos inalámbricos; patio de luz vidriado.",
-      "resguardos": ["Gradas con contrahuella cerrada, nariz antideslizante y pasamanos", "Peldaños de altura cómoda para niños", "Vidrio laminado templado en el patio de luz"],
+      "resguardos": [
+        "Gradas con contrahuella cerrada, nariz antideslizante y pasamanos",
+        "Peldaños de altura cómoda para niños",
+        "Vidrio laminado templado en el patio de luz"
+      ],
       "edad": "Todas las edades"
     },
     {
       "id": 3,
       "titulo": "Club de aprendizaje",
-      "queSeHace": "Aula flexible para talleres de programación, robótica educativa e historia local con docentes en convenio.",
+      "queSeHace": "Aula flexible para talleres gratuitos de programación, inteligencia artificial y robótica educativa, además de historia local, con docentes en convenio.",
       "tecnologia": "Pantalla interactiva, robots móviles programables y kits de robótica educativa.",
-      "resguardos": ["Mesas con freno y esquinas redondeadas", "Enchufes con protección", "Vidrio hacia el ágora para supervisión"],
+      "resguardos": [
+        "Mesas con freno y esquinas redondeadas",
+        "Enchufes con protección",
+        "Vidrio hacia el ágora para supervisión"
+      ],
       "edad": "Grupos escolares y talleres"
     },
     {
@@ -38,7 +54,12 @@
       "titulo": "Navega en barco",
       "queSeHace": "Los niños suben a una cubierta de madera y toman el timón: al girarlo, el horizonte se mueve en una pantalla que los rodea. Navegan de noche, con barcos de vela, un faro en la costa y el cielo lleno de estrellas.",
       "tecnologia": "Proyección envolvente de unos 250°, piso con agua animada y espuma, timón táctil y audio envolvente.",
-      "resguardos": ["Cubierta de madera fija: el piso nunca se mueve", "Un grupo por vez", "Sin destellos rápidos y con volumen limitado", "Salida de emergencia señalizada"],
+      "resguardos": [
+        "Cubierta de madera fija: el piso nunca se mueve",
+        "Un grupo por vez",
+        "Sin destellos rápidos y con volumen limitado",
+        "Salida de emergencia señalizada"
+      ],
       "edad": "Todas las edades, con acompañante"
     },
     {
@@ -46,7 +67,11 @@
       "titulo": "Bahía pirata",
       "queSeHace": "De noche, en la costa: los muros responden al tacto. Hay barriles que sueltan monedas, olas que se mueven y un cofre con un capitán holográfico.",
       "tecnologia": "Muros táctiles proyectados y holograma tipo Pepper's ghost en el cofre.",
-      "resguardos": ["Sala oscura con luz guía en el zócalo", "Volumen limitado y sin destellos", "Salida de emergencia señalizada"],
+      "resguardos": [
+        "Sala oscura con luz guía en el zócalo",
+        "Volumen limitado y sin destellos",
+        "Salida de emergencia señalizada"
+      ],
       "edad": "Todas las edades, con acompañante"
     },
     {
@@ -54,7 +79,11 @@
       "titulo": "Maqueta viva de la bahía",
       "queSeHace": "Una maqueta blanca de la bahía de Coquimbo cobra vida: sube y baja la marea, se encienden las luces de la noche y navegan barcos.",
       "tecnologia": "Proyección sobre maqueta física, con luces y animaciones.",
-      "resguardos": ["Maqueta anclada y de bordes redondeados", "Luz tenue con guía en el zócalo", "Salida de emergencia señalizada"],
+      "resguardos": [
+        "Maqueta anclada y de bordes redondeados",
+        "Luz tenue con guía en el zócalo",
+        "Salida de emergencia señalizada"
+      ],
       "edad": "Todas las edades"
     },
     {
@@ -62,7 +91,11 @@
       "titulo": "Cielo de Elqui",
       "queSeHace": "Los niños se recuestan, al menos con la imaginación, bajo el cielo del valle. Al tocar las estrellas se dibujan constelaciones como la Cruz del Sur y Orión.",
       "tecnologia": "Cielo estrellado proyectado y estrellas táctiles.",
-      "resguardos": ["Sala oscura con luz guía en el zócalo", "Movimiento lento y sin destellos", "Salida de emergencia señalizada"],
+      "resguardos": [
+        "Sala oscura con luz guía en el zócalo",
+        "Movimiento lento y sin destellos",
+        "Salida de emergencia señalizada"
+      ],
       "edad": "Todas las edades"
     },
     {
@@ -70,7 +103,11 @@
       "titulo": "Bajo el mar",
       "queSeHace": "El piso es el fondo del mar. Al tocarlo, los peces se apartan y vuelven a nadar a su alrededor.",
       "tecnologia": "Piso interactivo con proyección y detección táctil.",
-      "resguardos": ["Piso antideslizante y sin desniveles", "Luz guía en el zócalo", "Salida de emergencia señalizada"],
+      "resguardos": [
+        "Piso antideslizante y sin desniveles",
+        "Luz guía en el zócalo",
+        "Salida de emergencia señalizada"
+      ],
       "edad": "Todas las edades"
     },
     {
@@ -78,15 +115,23 @@
       "titulo": "Paso por el hall",
       "queSeHace": "Un pasillo de tránsito: el grupo vuelve por el hall y sigue hacia la franja sur del centro.",
       "tecnologia": "Sin experiencia interactiva; luz guía en el piso.",
-      "resguardos": ["Carril señalizado, separado del flujo de llegada", "Un monitor acompaña al grupo"],
+      "resguardos": [
+        "Carril señalizado, separado del flujo de llegada",
+        "Un monitor acompaña al grupo"
+      ],
       "edad": "Todas las edades"
     },
     {
       "id": 10,
       "titulo": "Sala de videojuegos",
-      "queSeHace": "Para jugar en equipo y crear juegos propios sobre lo que acaban de recorrer.",
+      "queSeHace": "Para jugar en equipo y aprender a programar y crear videojuegos propios sobre lo que acaban de recorrer.",
       "tecnologia": "Estaciones de juego cooperativo, computadores para crear juegos y pantalla para torneos.",
-      "resguardos": ["Juegos según la clasificación por edad", "Turnos con tiempo definido y pausas", "Volumen limitado y vidrio acústico", "Cables canalizados y sillas a altura infantil"],
+      "resguardos": [
+        "Juegos según la clasificación por edad",
+        "Turnos con tiempo definido y pausas",
+        "Volumen limitado y vidrio acústico",
+        "Cables canalizados y sillas a altura infantil"
+      ],
       "edad": "Desde 7 años"
     },
     {
@@ -94,23 +139,35 @@
       "titulo": "Sala de realidad aumentada y virtual",
       "queSeHace": "Realidad aumentada con tablets para todas las edades y realidad virtual para quienes tienen la edad mínima del visor.",
       "tecnologia": "Tablets con RA y visores de realidad virtual y mixta.",
-      "resguardos": ["Visores solo desde la edad mínima que indica el fabricante; los menores usan RA en tablet", "Sesiones cortas con pausa", "Un monitor por zona y área libre de obstáculos con borde marcado"],
+      "resguardos": [
+        "Visores solo desde la edad mínima que indica el fabricante; los menores usan RA en tablet",
+        "Sesiones cortas con pausa",
+        "Un monitor por zona y área libre de obstáculos con borde marcado"
+      ],
       "edad": "RA: todas las edades. RV: según el fabricante"
     },
     {
       "id": 12,
       "titulo": "Taller de creación",
-      "queSeHace": "Se imprimen réplicas en 3D y los niños arman sus propios circuitos de electrónica.",
+      "queSeHace": "Se imprimen réplicas en 3D, se arman circuitos de electrónica y se prototipan ideas propias.",
       "tecnologia": "Impresoras 3D cerradas, escáner 3D y kits de electrónica.",
-      "resguardos": ["Impresoras con puerta cerrada que pausan al abrirse", "Soldadura solo para adolescentes, con monitor y extractor de humo", "Lavaojos, botiquín y extintor a la vista", "Acceso solo con monitor"],
+      "resguardos": [
+        "Impresoras con puerta cerrada que pausan al abrirse",
+        "Soldadura solo para adolescentes, con monitor y extractor de humo",
+        "Lavaojos, botiquín y extintor a la vista",
+        "Acceso solo con monitor"
+      ],
       "edad": "Desde 8 años con monitor"
     },
     {
       "id": 13,
       "titulo": "Muelle de exhibición",
-      "queSeHace": "Aquí se muestran los proyectos que crearon los niños y jóvenes, como en un muelle donde llegan las obras.",
+      "queSeHace": "Aquí se muestran los proyectos que crearon los niños y jóvenes, como en un muelle donde llegan las obras. También es el lugar para practicar cómo presentar una idea o un emprendimiento.",
       "tecnologia": "Vitrinas y pantallas con los proyectos del taller.",
-      "resguardos": ["Vitrinas cerradas y a altura infantil", "Espacio despejado y bien iluminado"],
+      "resguardos": [
+        "Vitrinas cerradas y a altura infantil",
+        "Espacio despejado y bien iluminado"
+      ],
       "edad": "Todas las edades"
     },
     {
@@ -118,7 +175,12 @@
       "titulo": "Plaza abierta Melgarejo y rincón de calma",
       "queSeHace": "Fin del recorrido. Un espacio luminoso para conversar lo que vivieron y descansar en el rincón de calma antes de salir por calle Melgarejo.",
       "tecnologia": "Luz natural; en el rincón de calma, luz tenue regulable y paneles acústicos.",
-      "resguardos": ["Espacio despejado, sin cámaras oscuras ni desniveles", "Rincón de calma siempre visible para un adulto", "Salida señalizada y visible desde toda la plaza", "Entrega del niño al apoderado con registro de salida"],
+      "resguardos": [
+        "Espacio despejado, sin cámaras oscuras ni desniveles",
+        "Rincón de calma siempre visible para un adulto",
+        "Salida señalizada y visible desde toda la plaza",
+        "Entrega del niño al apoderado con registro de salida"
+      ],
       "edad": "Todas las edades"
     }
   ]
