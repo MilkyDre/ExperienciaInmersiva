@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using UnityEditor;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -18,6 +19,7 @@ namespace CentroInnovacion.Editor
     ///  4. Prefab con el pivote en el piso, centrado, y la escala comprobada contra las medidas reales (medidas.json).
     /// No toca la escena.
     /// </summary>
+    [NoAutoStaticsCleanup] // tabla constante de variantes
     public static class PropsRealistasBuilder
     {
         public const string ModelsDir = "Assets/Models/CentroCoquimbo";

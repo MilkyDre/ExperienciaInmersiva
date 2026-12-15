@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using CentroInnovacion.Core;
+using CentroInnovacion.Runtime;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -119,7 +120,7 @@ namespace CentroInnovacion.Editor
             tm.anchor = TextAnchor.MiddleCenter; tm.alignment = TextAlignment.Center;
             tm.color = Color.white;
             tm.text = "COWORKING · NIVEL 3";
-            var sr = sign.GetComponent<MeshRenderer>(); sr.sharedMaterial = font.material; sr.shadowCastingMode = ShadowCastingMode.Off;
+            Texto3D.Aplicar(tm);
 
             // Personas del coworking (se arman al entrar en Play, como el resto de la gente).
             if (c.personas.Count > 0)

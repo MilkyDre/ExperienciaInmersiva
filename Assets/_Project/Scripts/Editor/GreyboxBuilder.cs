@@ -231,6 +231,7 @@ namespace CentroInnovacion.Editor
         static void Label(Transform parent, string text, Vector3 worldPos)
         {
             var go = new GameObject("Etiqueta");
+            go.tag = "EditorOnly";   // guía de planificación: se ve en el editor, no en el kiosco
             go.transform.SetParent(parent, false);
             go.transform.position = worldPos;
             go.transform.rotation = Quaternion.Euler(90f, 0f, 0f); // legible desde arriba

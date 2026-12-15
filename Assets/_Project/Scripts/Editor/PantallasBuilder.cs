@@ -212,11 +212,9 @@ namespace CentroInnovacion.Editor
             go.transform.localPosition = local;
             var tm = go.AddComponent<TextMesh>();
             tm.anchor = TextAnchor.MiddleCenter; tm.alignment = TextAlignment.Center;
-            tm.font = font;
+            Texto3D.Aplicar(tm);
             tm.fontSize = 64; tm.characterSize = 0.02f;
             tm.text = " ";
-            go.GetComponent<MeshRenderer>().sharedMaterial = font.material;
-            SetNoShadows(go);
             return tm;
         }
     }

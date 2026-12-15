@@ -35,6 +35,7 @@ namespace CentroInnovacion.Editor
             if (!ok) { Debug.LogError("[Centro Innovación] El recorrido tiene errores; no se genera la escena."); return; }
 
             ProjectPaths.EnsureFolder(ProjectPaths.Scenes);
+            FuentesBuilder.EnsureMaterial();   // los TextMesh de greybox, pantallas y coworking usan Resources/Texto3D.mat
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             GreyboxBuilder.Populate(dto, false);
             // Ambiente plano y oscuro: las salas oscuras no deben recibir luz del cielo. (Hito 7: luz horneada con APV.)

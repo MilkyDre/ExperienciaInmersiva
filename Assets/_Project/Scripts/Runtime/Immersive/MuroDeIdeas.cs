@@ -107,7 +107,7 @@ namespace CentroInnovacion
             tm.color = new Color(0.12f, 0.13f, 0.16f, 1f);
             tm.text = Wrap(ideas[nextIdea % ideas.Length], 12);
             var tr = tgo.GetComponent<MeshRenderer>(); tr.sortingOrder = 1;
-            if (font != null) tr.sharedMaterial = font.material;
+            if (font != null) tr.sharedMaterial = CentroInnovacion.Runtime.Texto3D.Material != null ? CentroInnovacion.Runtime.Texto3D.Material : font.material;
             nextIdea++;
 
             var n = new Note { t = go.transform, r = r, text = tm, c = Colors[nextColor++ % Colors.Length], age = settled ? 1f : 0f };

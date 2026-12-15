@@ -29,6 +29,8 @@ namespace CentroInnovacion
         IVisualElementScheduledItem toastTimer;
         HelmWheel helmWheel;
 
+        public const string FuenteUIResource = "FuenteUI";
+
         public void Build(LayoutDto layout, TourPath path)
         {
             var ps = ScriptableObject.CreateInstance<PanelSettings>();
@@ -48,6 +50,10 @@ namespace CentroInnovacion
 
             var root = doc.rootVisualElement;
             root.styleSheets.Add(Resources.Load<StyleSheet>("TourUI"));
+            // Atlas fijo (FuentesBuilder): la UI no comparte el atlas dinámico de las pantallas 3D, que se rehace y borraba letras.
+            var fuente = Resources.Load<UnityEngine.TextCore.Text.FontAsset>(FuenteUIResource);
+            if (fuente != null) root.style.unityFontDefinition = FontDefinition.FromSDFFont(fuente);
+            else Debug.LogWarning("[Centro Innovación] Falta Resources/" + FuenteUIResource + ": la UI usa la fuente dinámica.");
             root.AddToClassList("tour-root");
             root.pickingMode = PickingMode.Ignore;
 
