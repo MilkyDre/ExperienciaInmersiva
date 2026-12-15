@@ -106,8 +106,18 @@ namespace CentroInnovacion.Editor
             }
 
             // Muros y dinteles (calculados en Core/WallPlanner).
+            // Los vidrios de los ventanales van aparte: Acabados repinta todo lo que cuelga de "Muros".
+            Transform ventanales = null;
             foreach (var b in WallPlanner.Plan(dto))
+            {
+                if (b.kind == "glass")
+                {
+                    if (ventanales == null) ventanales = Group(root, "Ventanales");
+                    Ventanal(ventanales, b);
+                    continue;
+                }
                 Cube(b.kind == "lintel" ? "Dintel" : "Muro", muros, b.x0, b.x1, b.z0, b.z1, b.y0, b.y1, matWall);
+            }
 
             // Pilares existentes.
             float ps = dto.pillarSize;
@@ -147,6 +157,58 @@ namespace CentroInnovacion.Editor
         }
 
         // ---- utilidades ----------------------------------------------------------------
+
+        /// <summary>Vidrio templado con marco de aluminio oscuro: travesaños arriba y abajo y un parante cada ~1,2 m.</summary>
+        static void Ventanal(Transform parent, WallBox b)
+        {
+            var go = new GameObject("Ventanal").transform;
+            go.SetParent(parent, false);
+            var frame = Mat("Ventanal_Marco", new Color32(0x2A, 0x2E, 0x33, 255));
+            bool alongX = b.x1 - b.x0 >= b.z1 - b.z0;
+            float lo = alongX ? b.x0 : b.z0, hi = alongX ? b.x1 : b.z1;
+            float c0 = alongX ? (b.z0 + b.z1) / 2 : (b.x0 + b.x1) / 2;
+            const float pane = 0.024f, bar = 0.05f, deep = 0.09f;
+            System.Func<float, float, float, float, float, Material, GameObject> part = (a0, a1, half, y0, y1, m) =>
+                alongX ? Cube("Pieza", go, a0, a1, c0 - half, c0 + half, y0, y1, m) : Cube("Pieza", go, c0 - half, c0 + half, a0, a1, y0, y1, m);
+            var glass = part(lo, hi, pane / 2, b.y0, b.y1, GlassMat());
+            glass.name = "Vidrio";
+            var gr = glass.GetComponent<Renderer>();
+            gr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            GameObjectUtility.SetStaticEditorFlags(glass, 0);   // transparente: fuera del GI y del batching estático
+            part(lo, hi, deep / 2, b.y0, b.y0 + bar, frame).name = "Travesano";
+            part(lo, hi, deep / 2, b.y1 - bar, b.y1, frame).name = "Travesano";
+            int n = Mathf.Max(1, Mathf.RoundToInt((hi - lo) / 1.2f));
+            for (int i = 0; i <= n; i++)
+            {
+                float a = Mathf.Lerp(lo + bar / 2, hi - bar / 2, i / (float)n);
+                part(a - bar / 2, a + bar / 2, deep / 2, b.y0, b.y1, frame).name = "Parante";
+            }
+        }
+
+        /// <summary>Vidrio claro (URP Lit transparente, muy liso). Lo usan los ventanales y las vitrinas de la utilería.</summary>
+        public static Material GlassMat()
+        {
+            string path = ProjectPaths.Materials + "/Vidrio.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null)
+            {
+                m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                AssetDatabase.CreateAsset(m, path);
+            }
+            var c = new Color(0.80f, 0.90f, 0.94f, 0.16f);
+            m.SetColor("_BaseColor", c);
+            m.SetFloat("_Smoothness", 0.92f); m.SetFloat("_Metallic", 0f);
+            m.SetFloat("_Surface", 1f); m.SetFloat("_Blend", 0f);
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            m.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            m.SetInt("_ZWrite", 0);
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+            m.SetShaderPassEnabled("ShadowCaster", false);
+            EditorUtility.SetDirty(m);
+            return m;
+        }
 
         static Transform Group(Transform parent, string name)
         {

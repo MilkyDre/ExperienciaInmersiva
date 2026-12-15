@@ -421,6 +421,20 @@
       "note": "Emergencia bajo el mar -> galería"
     }
   ],
+  "windows": [
+    {
+      "id": "V01",
+      "a": 12,
+      "b": 14,
+      "axis": "X",
+      "at": 40.2,
+      "center": 11.4,
+      "width": 3.6,
+      "sill": 0.9,
+      "head": 2.4,
+      "note": "Ventanal del taller de creación hacia la plaza Melgarejo (estudio de casos: laboratorio con paños vidriados que muestran lo que se hace adentro). Evita el pilar (40,2; 8,9)."
+    }
+  ],
   "route": [
     100,
     0,

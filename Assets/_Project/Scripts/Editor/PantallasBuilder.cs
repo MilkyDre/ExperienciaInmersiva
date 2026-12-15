@@ -5,6 +5,7 @@ using CentroInnovacion.Runtime;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace CentroInnovacion.Editor
 {
@@ -97,6 +98,12 @@ namespace CentroInnovacion.Editor
                 content.position = face + n * (BackdropDepth + FrameDepth + 0.004f);
                 content.rotation = rot;
 
+                if (s.content == ScreenCatalog.LiveTaller)
+                {
+                    EnVivo(dto, group, content, panel.GetComponent<Renderer>(), s, font);
+                    continue;
+                }
+
                 var title = Text("Titulo", content, new Vector3(0f, s.h * 0.12f, 0f), font);
                 var line = Text("Texto", content, new Vector3(0f, -s.h * 0.10f, 0f), font);
                 var bar = GameObject.CreatePrimitive(PrimitiveType.Quad);
@@ -124,6 +131,57 @@ namespace CentroInnovacion.Editor
                 }
             }
             Debug.Log("[Centro Innovación] Pantallas: " + file.screens.Count + " (valida con el menú 14 o las pruebas de .NET).");
+        }
+
+        /// <summary>
+        /// Pantalla del pasillo que muestra el taller en vivo: una cámara fija en la esquina del taller mira hacia los bancos y las
+        /// impresoras (y, al fondo, el ventanal a la plaza). Abajo, una leyenda fija "EN VIVO" con un punto rojo que no parpadea.
+        /// </summary>
+        static void EnVivo(LayoutDto dto, Transform group, Transform content, Renderer panel, ScreenDto s, Font font)
+        {
+            var liveMat = BarcoBuilder.ShaderMat("Pantalla_EnVivo", "Universal Render Pipeline/Unlit");
+            liveMat.SetColor("_BaseColor", Color.white);
+            EditorUtility.SetDirty(liveMat);
+            panel.sharedMaterial = liveMat;
+
+            var taller = dto.rooms.Find(r => r.id == 12).rects[0];
+            var camGo = new GameObject("Camara_Taller_EnVivo");
+            camGo.transform.SetParent(group, false);
+            camGo.transform.position = LayoutSpace.ToWorld(taller.x0 + 0.45f, taller.z0 + 0.45f, 2.7f);
+            camGo.transform.rotation = Quaternion.LookRotation(LayoutSpace.ToWorld(taller.x1 - 2.6f, taller.z1 - 1.0f, 0.7f) - camGo.transform.position, Vector3.up);
+            var cam = camGo.AddComponent<Camera>();
+            cam.fieldOfView = 62f; cam.nearClipPlane = 0.1f; cam.farClipPlane = 40f;
+            cam.enabled = false;
+            var data = cam.GetUniversalAdditionalCameraData();
+            data.renderPostProcessing = false; data.renderShadows = false;
+            data.antialiasing = UnityEngine.Rendering.Universal.AntialiasingMode.None;
+
+            var slide = ScreenCatalog.Get(s.content)[0];
+            float bx = -s.w / 2 + 0.08f, by = -s.h / 2 + 0.09f;
+            var strip = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            strip.name = "Franja";
+            Object.DestroyImmediate(strip.GetComponent<Collider>());
+            strip.transform.SetParent(content, false);
+            strip.transform.localPosition = new Vector3(0f, by, -0.001f);
+            strip.transform.localScale = new Vector3(s.w, 0.15f, 1f);
+            strip.GetComponent<Renderer>().sharedMaterial = BarcoBuilder.LitMat("Pantalla_Franja", new Color(0.02f, 0.03f, 0.04f), 0.2f, 0f);
+            SetNoShadows(strip);
+            var dot = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            dot.name = "Punto";
+            Object.DestroyImmediate(dot.GetComponent<Collider>());
+            dot.transform.SetParent(content, false);
+            dot.transform.localPosition = new Vector3(bx + 0.03f, by, -0.002f);
+            dot.transform.localScale = new Vector3(0.045f, 0.045f, 1f);
+            dot.GetComponent<Renderer>().sharedMaterial = BarcoBuilder.EmissiveMat("Pantalla_EnVivo_Punto", new Color(0.95f, 0.22f, 0.20f), 1.2f);
+            SetNoShadows(dot);
+            var label = Text("EnVivo", content, new Vector3(bx + 0.08f, by, -0.002f), font);
+            label.anchor = TextAnchor.MiddleLeft; label.alignment = TextAlignment.Left;
+            label.text = slide.title.ToUpperInvariant() + "  ·  " + slide.line;
+            label.characterSize = 0.055f / 6.4f;
+            label.color = new Color(0.95f, 0.97f, 1f);
+
+            var vivo = group.gameObject.AddComponent<VentanaEnVivo>();
+            vivo.feed = cam; vivo.screen = panel;
         }
 
         static GameObject Box(string name, Transform parent, Vector3 center, Quaternion rot, Vector3 size, Material mat, bool noShadows)

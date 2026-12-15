@@ -489,7 +489,7 @@
    "kind": "gradas",
    "x": 45.75,
    "z": 6.7,
-   "w": 0.85,
+   "w": 0.84,
    "d": 3.2,
    "h": 0.9,
    "rot": 0,
@@ -500,7 +500,7 @@
    "kind": "gradas",
    "x": 46.65,
    "z": 6.7,
-   "w": 0.85,
+   "w": 0.84,
    "d": 3.2,
    "h": 0.6,
    "rot": 0,
@@ -511,7 +511,7 @@
    "kind": "gradas",
    "x": 47.55,
    "z": 6.7,
-   "w": 0.85,
+   "w": 0.84,
    "d": 3.2,
    "h": 0.3,
    "rot": 0,
@@ -549,6 +549,50 @@
    "h": 0.85,
    "rot": 0,
    "note": "conversatorio: silla de panelista"
+  },
+  {
+   "room": 0,
+   "kind": "vitrina",
+   "x": 6.2,
+   "z": 2.6,
+   "w": 1.2,
+   "d": 0.5,
+   "h": 1.6,
+   "rot": 0,
+   "note": "vitrina de proyectos en el hall: adelanto del muelle de exhibición (estudio de casos, showroom junto al acceso)"
+  },
+  {
+   "room": 0,
+   "kind": "muro_curvo",
+   "x": 6.95,
+   "z": 3.95,
+   "w": 0.4,
+   "d": 2.0,
+   "h": 1.6,
+   "rot": 0,
+   "note": "mampara curva entre el hall y el carril de la sala 9 (estudio de casos, INES: muros curvos que separan sin cerrar)"
+  },
+  {
+   "room": 11,
+   "kind": "muro_curvo",
+   "x": 24.6,
+   "z": 12.975,
+   "w": 0.4,
+   "d": 1.25,
+   "h": 1.8,
+   "rot": 0,
+   "note": "mampara curva entre visores: arma cubículos de realidad virtual"
+  },
+  {
+   "room": 11,
+   "kind": "muro_curvo",
+   "x": 27.4,
+   "z": 12.975,
+   "w": 0.4,
+   "d": 1.25,
+   "h": 1.8,
+   "rot": 0,
+   "note": "mampara curva entre visores: arma cubículos de realidad virtual"
   }
  ]
 }

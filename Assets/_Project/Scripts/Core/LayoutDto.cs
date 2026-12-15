@@ -102,6 +102,21 @@ namespace CentroInnovacion.Core
         public string note;
     }
 
+    /// <summary>
+    /// Ventanal fijo entre dos salas: el muro queda entero hasta el antepecho (sill) y sobre el dintel (head), y en medio hay
+    /// vidrio. Para caminar y para la cámara sigue siendo muro (el antepecho ocupa toda la planta); solo deja ver de un lado al otro.
+    /// </summary>
+    [Serializable]
+    public class WindowDto
+    {
+        public string id;
+        public int a, b;
+        public string axis;   // igual que en DoorDto
+        public float at, center, width;
+        public float sill = 0.9f, head = 2.4f;
+        public string note;
+    }
+
     [Serializable]
     public class ShellDto
     {
@@ -121,6 +136,7 @@ namespace CentroInnovacion.Core
         public ShellDto shell = new ShellDto();
         public List<RoomDto> rooms = new List<RoomDto>();
         public List<DoorDto> doors = new List<DoorDto>();
+        public List<WindowDto> windows = new List<WindowDto>();
         public List<int> route = new List<int>();
         public List<PointDto> pillars = new List<PointDto>();
         public float pillarSize = 0.35f;

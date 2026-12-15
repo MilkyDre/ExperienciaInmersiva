@@ -39,6 +39,7 @@ namespace CentroInnovacion.Editor
             { "banco_taller", new Color32(0xB0, 0x86, 0x4F, 255) }, { "impresora_3d", new Color32(0xE0, 0x7A, 0x2E, 255) },
             { "plinto", new Color32(0xF0, 0xF0, 0xEE, 255) }, { "cojin", new Color32(0xF0, 0x9A, 0x4E, 255) },
             { "atril", new Color32(0x8C, 0x62, 0x3A, 255) }, { "silla_panel", new Color32(0x3E, 0x56, 0x7A, 255) },
+            { "vitrina", new Color32(0xF0, 0xF0, 0xEE, 255) }, { "muro_curvo", new Color32(0x4C, 0x6F, 0x8F, 255) },
         };
 
         /// <summary>Lee y valida props.json. Devuelve null si hay errores.</summary>
@@ -156,6 +157,7 @@ namespace CentroInnovacion.Editor
         static Material PropMaterial(Material imported, Dictionary<string, Material> cache, Dictionary<string, Color> palette)
         {
             string name = imported != null ? imported.name : "Gris";
+            if (name.StartsWith("Vidrio")) return GreyboxBuilder.GlassMat();   // vitrinas: vidrio de verdad, no un color opaco
             Material m;
             if (cache.TryGetValue("fbx:" + name, out m)) return m;
             Color c;
@@ -164,8 +166,48 @@ namespace CentroInnovacion.Editor
             bool metal = name.StartsWith("Metal") || name.StartsWith("Laton");
             float smooth = metal ? 0.6f : name.StartsWith("Pantalla") ? 0.8f : 0.25f;
             m = BarcoBuilder.LitMat("Util_" + name, c, smooth, metal ? 0.7f : 0f);
+            ApplyPolyHaven(m, name);
             cache["fbx:" + name] = m;
             return m;
+        }
+
+        // Texturas PBR de Poly Haven (CC0, ver Art/Textures/PolyHaven/CREDITOS.md): material -> (textura, tamaño real en m, usar color).
+        // Sin color (solo relieve) cuando el color de la textura no sirve, como el polar beige bajo el fieltro azul.
+        public const string PolyHavenDir = ProjectPaths.Root + "/Art/Textures/PolyHaven";
+        static readonly Dictionary<string, (string id, float size, bool diffuse)> PolyHaven = new Dictionary<string, (string, float, bool)>
+        {
+            { "Madera_clara", ("oak_veneer_01", 1.83f, true) },
+            { "Madera_oscura", ("dark_wood", 2.0f, true) },
+            { "Tela_azul", ("polar_fleece", 0.27f, false) },
+        };
+
+        static void ApplyPolyHaven(Material m, string name)
+        {
+            (string id, float size, bool diffuse) t;
+            if (!PolyHaven.TryGetValue(name, out t)) return;
+            float tiling = 1f / t.size;   // los modelos traen UV en metros
+            var nor = NormalMap(PolyHavenDir + "/" + t.id + "_nor_gl_1k.jpg");
+            if (nor != null)
+            {
+                m.SetTexture("_BumpMap", nor);
+                m.SetFloat("_BumpScale", 1f);
+                m.EnableKeyword("_NORMALMAP");
+            }
+            if (t.diffuse)
+            {
+                var diff = AssetDatabase.LoadAssetAtPath<Texture2D>(PolyHavenDir + "/" + t.id + "_diff_1k.jpg");
+                if (diff != null) { m.SetTexture("_BaseMap", diff); m.SetColor("_BaseColor", Color.white); }
+            }
+            m.SetTextureScale("_BaseMap", new Vector2(tiling, tiling));   // URP usa la escala de _BaseMap también para el relieve
+            EditorUtility.SetDirty(m);
+        }
+
+        static Texture2D NormalMap(string path)
+        {
+            var imp = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (imp == null) return null;
+            if (imp.textureType != TextureImporterType.NormalMap) { imp.textureType = TextureImporterType.NormalMap; imp.SaveAndReimport(); }
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
 
         static void Make(PropDto p, Transform parent, Material mat)

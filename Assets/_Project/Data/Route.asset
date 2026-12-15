@@ -63,6 +63,17 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 91277710e4da7964b9af47dfd63c0868, type: 2}
   - {fileID: 11400000, guid: 8536941cfd1450148817f5955c1c2705, type: 2}
   - {fileID: 11400000, guid: 5e32076dfcff3904e921920f324309ca, type: 2}
+  windows:
+  - id: V01
+    a: 12
+    b: 14
+    axis: X
+    at: 40.2
+    center: 11.4
+    width: 3.6
+    sill: 0.9
+    head: 2.4
+    note: "Ventanal del taller de creaci\xF3n hacia la plaza Melgarejo (estudio de casos: laboratorio con pa\xF1os vidriados que muestran lo que se hace adentro). Evita el pilar (40,2; 8,9)."
   route: 64000000000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e00000065000000i
   pillars:
   - x: 9.7

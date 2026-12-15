@@ -25,6 +25,7 @@ namespace CentroInnovacion.Editor
             route.pillars = new List<PointDto>(dto.pillars);
             route.pillarSize = dto.pillarSize;
             route.pillarSource = dto.pillarSource;
+            route.windows = new List<WindowDto>(dto.windows);
             route.rooms = new List<RoomData>();
             route.doors = new List<DoorData>();
 

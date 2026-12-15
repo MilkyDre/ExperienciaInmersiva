@@ -26,7 +26,7 @@ PALETA = {
     "Coral_rojo": (0.91, 0.42, 0.42), "Coral_rosa": (0.95, 0.62, 0.66), "Coral_amarillo": (0.96, 0.78, 0.38),
     "Libro_rojo": (0.70, 0.25, 0.22), "Libro_azul": (0.22, 0.38, 0.62), "Libro_verde": (0.30, 0.52, 0.36),
     "Pantalla_azul": (0.16, 0.42, 0.72), "Pantalla_verde": (0.20, 0.62, 0.48), "Acrilico": (0.55, 0.35, 0.20),
-    "Amarillo": (0.95, 0.78, 0.25),
+    "Amarillo": (0.95, 0.78, 0.25), "Vidrio": (0.80, 0.90, 0.94),
 }
 _mats = {}
 
@@ -471,12 +471,99 @@ def cojin(w, d, h):
     _obj("cojin", bm, "Tela_naranja", smooth=True)
 
 
+def vitrina(w, d, h):
+    """Vitrina de proyectos (adelanto del muelle en el hall): mueble bajo, caja de vidrio con repisa y piezas hechas en el taller."""
+    base = 0.85
+    box(-w / 2 + 0.04, w / 2 - 0.04, -d / 2 + 0.04, d / 2 - 0.04, 0.0, 0.08, "Grafito")              # zócalo retranqueado
+    box(-w / 2, w / 2, -d / 2, d / 2, 0.08, base, "Blanco")                                         # mueble
+    box(-w / 2 + 0.05, w / 2 - 0.05, -d / 2 - 0.005, -d / 2, 0.58, 0.62, "Naranja")                 # franja frontal
+    box(-w / 2, w / 2, -d / 2, d / 2, base, base + 0.03, "Madera_clara")                            # cubierta
+    box(-w / 2 + 0.01, w / 2 - 0.01, d / 2 - 0.02, d / 2, base + 0.03, h - 0.08, "Blanco")          # fondo
+    for sx in (-1, 1):                                                                               # parantes delanteros
+        box(sx * (w / 2 - 0.0125) - 0.0125, sx * (w / 2 - 0.0125) + 0.0125, -d / 2, -d / 2 + 0.025, base + 0.03, h - 0.08, "Metal")
+    box(-w / 2, w / 2, -d / 2, d / 2, h - 0.08, h, "Blanco")                                         # coronación
+    box(-w / 2 + 0.03, w / 2 - 0.03, -d / 2 + 0.03, -d / 2 + 0.05, h - 0.085, h - 0.08, "Cian")      # luz bajo la coronación
+    repisa = base + 0.03 + (h - 0.08 - base - 0.03) * 0.5
+    box(-w / 2 + 0.02, w / 2 - 0.02, -d / 2 + 0.03, d / 2 - 0.02, repisa, repisa + 0.012, "Vidrio")
+    # Piezas: abajo un jarrón impreso, un robot y un engranaje; arriba un barco y dos piezas cortadas con láser.
+    z0 = base + 0.03
+    lathe(-w * 0.30, 0.0, [(0.05, z0), (0.07, z0 + 0.06), (0.045, z0 + 0.16), (0.055, z0 + 0.22)], "Naranja", seg=16)
+    box(-0.08, 0.06, -0.06, 0.06, z0, z0 + 0.09, "Azul")
+    for sx in (-1, 1):
+        cyl(-0.01 + sx * 0.075, 0.0, 0.035, z0, z0 + 0.045, "Grafito", seg=10)
+    cyl(-0.01, 0.0, 0.012, z0 + 0.09, z0 + 0.13, "Cian", seg=6)
+    cyl(w * 0.28, 0.02, 0.08, z0, z0 + 0.025, "Cian", seg=12)
+    for k in range(8):
+        a = k * math.pi / 4
+        box(w * 0.28 + 0.085 * math.cos(a) - 0.015, w * 0.28 + 0.085 * math.cos(a) + 0.015,
+            0.02 + 0.085 * math.sin(a) - 0.015, 0.02 + 0.085 * math.sin(a) + 0.015, z0, z0 + 0.025, "Cian")
+    z1 = repisa + 0.012
+    half_cyl_x(-0.18, 0.12, 0.0, 0.05, z1, 0.05, "Madera_oscura")                                   # casco del barquito
+    box(-0.04, -0.03, -0.005, 0.005, z1 + 0.04, z1 + 0.22, "Madera_oscura")                         # mástil
+    box(-0.035, 0.08, -0.003, 0.003, z1 + 0.08, z1 + 0.20, "Blanco")                                # vela
+    box(w * 0.22, w * 0.22 + 0.16, -0.02, 0.0, z1, z1 + 0.12, "Acrilico")                           # piezas de láser
+    box(w * 0.22 + 0.04, w * 0.22 + 0.2, 0.03, 0.05, z1, z1 + 0.09, "Madera_clara")
+    # Vidrio al final (frente y costados), para que no tape la vista de las piezas en el modelo.
+    box(-w / 2 + 0.025, w / 2 - 0.025, -d / 2 + 0.006, -d / 2 + 0.014, base + 0.03, h - 0.08, "Vidrio")
+    for sx in (-1, 1):
+        box(sx * (w / 2 - 0.004) - 0.004, sx * (w / 2 - 0.004) + 0.004, -d / 2 + 0.02, d / 2 - 0.02, base + 0.03, h - 0.08, "Vidrio")
+
+
+def franja_curva(pts, t, z0, z1, material):
+    """Muro grueso que sigue una línea curva en planta (pts = [(x, y), ...]) entre las alturas z0 y z1."""
+    bm = bmesh.new()
+    n = len(pts)
+    rails = {"Lb": [], "Lt": [], "Rb": [], "Rt": []}
+    for i, (x, y) in enumerate(pts):
+        ax, ay = pts[max(i - 1, 0)]
+        bx, by = pts[min(i + 1, n - 1)]
+        tx, ty = bx - ax, by - ay
+        k = math.hypot(tx, ty) or 1.0
+        nx, ny = -ty / k * t / 2, tx / k * t / 2
+        rails["Lb"].append(bm.verts.new((x + nx, y + ny, z0)))
+        rails["Lt"].append(bm.verts.new((x + nx, y + ny, z1)))
+        rails["Rb"].append(bm.verts.new((x - nx, y - ny, z0)))
+        rails["Rt"].append(bm.verts.new((x - nx, y - ny, z1)))
+    Lb, Lt, Rb, Rt = rails["Lb"], rails["Lt"], rails["Rb"], rails["Rt"]
+    for i in range(n - 1):
+        bm.faces.new((Lb[i], Lb[i + 1], Lt[i + 1], Lt[i]))
+        bm.faces.new((Rb[i], Rt[i], Rt[i + 1], Rb[i + 1]))
+        bm.faces.new((Lt[i], Lt[i + 1], Rt[i + 1], Rt[i]))
+        bm.faces.new((Lb[i], Rb[i], Rb[i + 1], Lb[i + 1]))
+    bm.faces.new((Lb[0], Lt[0], Rt[0], Rb[0]))
+    bm.faces.new((Lb[-1], Rb[-1], Rt[-1], Lt[-1]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _obj("muro_curvo", bm, material)
+
+
+def muro_curvo(w, d, h):
+    """Mampara curva (estudio de casos, INES): separa zonas sin cerrarlas. Recorre el lado largo y se curva dentro de la caja."""
+    largo_y = d >= w
+    largo, ancho = (d, w) if largo_y else (w, d)
+    t = 0.09
+    flecha = ancho - t
+    pts = []
+    n = 18
+    for i in range(n + 1):
+        u = -1.0 + 2.0 * i / n
+        a = u * (largo / 2 - t / 2)
+        b = -ancho / 2 + t / 2 + flecha * (1.0 - u * u)
+        pts.append((b, a) if largo_y else (a, b))
+    franja_curva(pts, t * 0.8, 0.0, 0.08, "Grafito")              # zócalo
+    franja_curva(pts, t, 0.08, h - 0.04, "Tela_azul")             # panel acústico de fieltro
+    franja_curva(pts, t + 0.012, h - 0.04, h, "Madera_clara")     # coronación de madera
+    for k in (0.33, 0.66):                                         # dos líneas de madera a media altura
+        z = 0.08 + (h - 0.12) * k
+        franja_curva(pts, t + 0.006, z, z + 0.03, "Madera_clara")
+
+
 DIRECCIONALES = {"mostrador", "banco", "gradas", "estante", "cofre", "puesto_juego", "sofa", "soporte_rv", "banco_taller",
-                 "puesto_pc", "pantalla_clase", "mesa_robots", "cortadora_laser", "fresadora_cnc", "estacion_visores", "mesa_tablets"}
+                 "puesto_pc", "pantalla_clase", "mesa_robots", "cortadora_laser", "fresadora_cnc", "estacion_visores", "mesa_tablets", "vitrina"}
 CONSTRUCTORES = {k: v for k, v in globals().items() if callable(v) and k in {
     "mostrador", "banco", "pedestal_holo", "arenero", "gradas", "jardinera", "mesa", "estante", "barril", "cofre",
     "maqueta", "coral", "puesto_juego", "sofa", "soporte_rv", "banco_taller", "impresora_3d", "plinto", "cojin",
-    "puesto_pc", "pantalla_clase", "mesa_robots", "cortadora_laser", "fresadora_cnc", "estacion_visores", "mesa_tablets"}}
+    "puesto_pc", "pantalla_clase", "mesa_robots", "cortadora_laser", "fresadora_cnc", "estacion_visores", "mesa_tablets",
+    "vitrina", "muro_curvo"}}
 
 
 def frente(p, rooms):
@@ -530,6 +617,14 @@ def exportar(nom, carpeta=None):
     bm = bmesh.new()
     bm.from_mesh(ob.data)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
+    # UV en metros por proyección de caja (1 unidad UV = 1 m): así las texturas PBR de Poly Haven quedan a escala real.
+    uv = bm.loops.layers.uv.verify()
+    for face in bm.faces:
+        n = face.normal
+        eje = max(range(3), key=lambda k: abs(n[k]))
+        for loop in face.loops:
+            co = loop.vert.co
+            loop[uv].uv = (co.y, co.z) if eje == 0 else ((co.x, co.z) if eje == 1 else (co.x, co.y))
     bm.to_mesh(ob.data)
     bm.free()
     path = os.path.join(carpeta or OUT, nom + ".fbx")

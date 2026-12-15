@@ -4,12 +4,13 @@
     {
       "id": 0,
       "titulo": "Recepción, baños y hall",
-      "queSeHace": "Llegan los grupos, se registran con su apoderado, pasan al baño y dejan las mochilas. Una ola proyectada en el piso marca el inicio del camino.",
-      "tecnologia": "Mesón de registro, lockers y proyección en el piso.",
+      "queSeHace": "Llegan los grupos, se registran con su apoderado, pasan al baño y dejan las mochilas. Una ola proyectada en el piso marca el inicio del camino y una vitrina adelanta los proyectos que se exhiben al final, en el muelle.",
+      "tecnologia": "Mesón de registro, lockers, proyección en el piso, vitrina de proyectos y una mampara curva que separa el hall del carril de regreso.",
       "resguardos": [
         "Registro de entrada y salida; apoderado para menores de 18 años",
         "Credencial o pulsera por grupo y aforo visible",
-        "Baños accesibles, visibles desde el mesón"
+        "Baños accesibles, visibles desde el mesón",
+        "Vitrina cerrada con vidrio templado y mampara anclada al piso"
       ],
       "edad": "12 a 25 años"
     },
@@ -113,11 +114,12 @@
     {
       "id": 9,
       "titulo": "Paso por el hall",
-      "queSeHace": "Un pasillo de tránsito: el grupo vuelve por el hall y sigue hacia la franja sur del centro.",
-      "tecnologia": "Sin experiencia interactiva; luz guía en el piso.",
+      "queSeHace": "Un pasillo de tránsito: el grupo vuelve por el hall hacia la franja sur. Al fondo, una pantalla muestra en vivo el taller de creación, para ver cómo se trabaja antes de llegar.",
+      "tecnologia": "Pantalla con una cámara fija del taller (solo imagen, sin sonido); luz guía en el piso.",
       "resguardos": [
-        "Carril señalizado, separado del flujo de llegada",
-        "Un monitor acompaña al grupo"
+        "Carril señalizado y separado del flujo de llegada por una mampara curva",
+        "Un monitor acompaña al grupo",
+        "La cámara no graba: solo muestra la imagen en la pantalla"
       ],
       "edad": "12 a 25 años"
     },
@@ -138,25 +140,27 @@
       "id": 11,
       "titulo": "Sala de realidad aumentada y virtual",
       "queSeHace": "Realidad aumentada con tablets y realidad virtual para quienes cumplen la edad mínima del visor.",
-      "tecnologia": "Tablets con RA, visores de realidad virtual y mixta, y una estación de carga para los visores.",
+      "tecnologia": "Tablets con RA, visores de realidad virtual y mixta en cubículos separados por mamparas curvas de fieltro, y una estación de carga para los visores.",
       "resguardos": [
         "Visores solo desde la edad mínima que indica el fabricante",
         "Sesiones cortas con pausa",
-        "Un monitor por zona y área libre de obstáculos con borde marcado"
+        "Un monitor por zona y área libre de obstáculos con borde marcado",
+        "Cada visor en su cubículo: nadie choca con otro jugador"
       ],
       "edad": "12 a 25 años; RV según la edad mínima del visor"
     },
     {
       "id": 12,
       "titulo": "Taller de creación",
-      "queSeHace": "Se imprimen piezas en 3D, se cortan y graban diseños con láser, se fresan prototipos y se arman circuitos de electrónica.",
+      "queSeHace": "Se imprimen piezas en 3D, se cortan y graban diseños con láser, se fresan prototipos y se arman circuitos de electrónica. Un ventanal hacia la plaza Melgarejo deja ver desde afuera lo que se está creando.",
       "tecnologia": "Impresoras 3D cerradas, cortadora láser, fresadora CNC de escritorio, escáner 3D y kits de electrónica.",
       "resguardos": [
         "Impresoras con puerta cerrada que pausan al abrirse",
         "Cortadora láser y fresadora cerradas, con parada de emergencia",
         "Soldadura solo con monitor y extractor de humo",
         "Lavaojos, botiquín y extintor a la vista",
-        "Acceso solo con monitor"
+        "Acceso solo con monitor",
+        "Ventanal fijo de vidrio laminado, con antepecho a 0,9 m"
       ],
       "edad": "12 a 25 años, con monitor"
     },
@@ -175,7 +179,7 @@
       "id": 14,
       "titulo": "Plaza abierta Melgarejo y rincón de calma",
       "queSeHace": "Fin del recorrido. Un conversatorio con gradas, atril y una pantalla grande para charlas abiertas, y un rincón de calma para descansar antes de salir por calle Melgarejo.",
-      "tecnologia": "Pantalla grande en el muro de Melgarejo, atril y sillas para panelistas; luz natural; en el rincón de calma, luz tenue regulable y paneles acústicos.",
+      "tecnologia": "Pantalla grande en el muro de Melgarejo, atril y sillas para panelistas; ventanal hacia el taller de creación; luz natural; en el rincón de calma, luz tenue regulable y paneles acústicos.",
       "resguardos": [
         "Gradas bajas con borde marcado y espacio despejado, sin cámaras oscuras",
         "Rincón de calma siempre visible para un adulto",

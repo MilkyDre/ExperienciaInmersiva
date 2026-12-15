@@ -115,6 +115,39 @@ namespace CentroInnovacion.Core
                 }
             }
 
+            // ---- Ventanales (V01-V05) -------------------------------------------------
+            var windowIds = new HashSet<string>();
+            foreach (var win in d.windows ?? new List<WindowDto>())
+            {
+                string wn = "Ventanal " + win.id;
+                if (string.IsNullOrEmpty(win.id) || !windowIds.Add(win.id) || doorIds.Contains(win.id)) err("V01", wn + ": id vacío o repetido.");
+                RoomDto ra, rb;
+                if (!rooms.TryGetValue(win.a, out ra) || !rooms.TryGetValue(win.b, out rb)) { err("V01", wn + ": una de sus salas no existe."); continue; }
+                if (win.axis != "X" && win.axis != "Z") { err("V01", wn + ": eje debe ser \"X\" o \"Z\"."); continue; }
+                var asDoor = new DoorDto { id = win.id, a = win.a, b = win.b, axis = win.axis, at = win.at, center = win.center, width = win.width };
+                int sideA, sideB;
+                bool okA = FindEdge(ra, asDoor, out sideA), okB = FindEdge(rb, asDoor, out sideB);
+                if (!okA || !okB || sideA == sideB) err("V01", wn + ": no está sobre el muro que separa " + Name(ra) + " de " + Name(rb) + ".");
+                // V02: medidas razonables (antepecho a la altura de una baranda, dintel bajo el cielo).
+                if (win.width < 0.6f || win.sill < 0.6f || win.head <= win.sill + 0.5f || win.head > d.shell.clearHeight - 0.3f)
+                    err("V02", wn + ": medidas fuera de rango (ancho ≥ 0,6; antepecho ≥ 0,6; vidrio ≥ 0,5 de alto; dintel ≤ cielo − 0,3).");
+                // V03: pilares.
+                float wb0 = win.center - win.width / 2, wb1 = win.center + win.width / 2;
+                foreach (var p in d.pillars)
+                {
+                    float pAt = win.axis == "X" ? p.x : p.z, pAlong = win.axis == "X" ? p.z : p.x;
+                    if (Math.Abs(pAt - win.at) < half + wallBox && pAlong + half > wb0 + Eps && pAlong - half < wb1 - Eps)
+                        err("V03", wn + " choca con el pilar en (" + p.x.ToString("0.0") + "; " + p.z.ToString("0.0") + ").");
+                }
+                // V04: no se monta sobre una puerta del mismo muro.
+                foreach (var door in d.doors)
+                    if (door.axis == win.axis && Math.Abs(door.at - win.at) < Eps &&
+                        door.center + door.width / 2 > wb0 && door.center - door.width / 2 < wb1)
+                        err("V04", wn + " se superpone con la puerta " + door.id + ".");
+                // V05: las salas oscuras no tienen ventanales (la luz de al lado arruinaría la proyección).
+                if (ra.IsDark || rb.IsDark) err("V05", wn + " da a una sala oscura.");
+            }
+
             // ---- Ruta ----------------------------------------------------------------
             var order = d.route;
             if (order.Count < 2) { err("R01", "La ruta tiene menos de 2 salas."); return issues; }

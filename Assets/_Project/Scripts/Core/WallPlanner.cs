@@ -7,7 +7,7 @@ namespace CentroInnovacion.Core
     public class WallBox
     {
         public float x0, x1, z0, z1, y0, y1;
-        public string kind; // "wall" | "lintel"
+        public string kind; // "wall" | "lintel" | "glass" (vidrio de un ventanal, entre antepecho y dintel)
     }
 
     /// <summary>
@@ -74,12 +74,27 @@ namespace CentroInnovacion.Core
                     float a = door.center - door.width / 2, b = door.center + door.width / 2;
                     if (b > lo && a < hi) cuts.Add(new[] { a, b });
                 }
+                // Ventanales: el antepecho sigue siendo "wall" en toda la planta (nadie pasa por ahí), encima va el vidrio y el dintel.
+                if (d.windows != null)
+                    foreach (var win in d.windows)
+                    {
+                        bool winAlongX = win.axis == "Z";
+                        if (winAlongX != s.alongX || Math.Abs(win.at - s.at) > 0.02f) continue;
+                        float a = win.center - win.width / 2, b = win.center + win.width / 2;
+                        if (b > lo && a < hi) cuts.Add(new[] { a, b, win.sill, win.head });
+                    }
                 cuts.Sort((p, q) => p[0].CompareTo(q[0]));
                 float cursor = lo;
                 foreach (var c in cuts)
                 {
                     if (c[0] - cursor > Eps) boxes.Add(Make(s, cursor, c[0], t, 0, h, "wall"));
-                    boxes.Add(Make(s, c[0], c[1], t, d.shell.doorHeight, h, "lintel"));
+                    if (c.Length == 4)
+                    {
+                        boxes.Add(Make(s, c[0], c[1], t, 0, c[2], "wall"));
+                        boxes.Add(Make(s, c[0], c[1], t, c[2], c[3], "glass"));
+                        boxes.Add(Make(s, c[0], c[1], t, c[3], h, "lintel"));
+                    }
+                    else boxes.Add(Make(s, c[0], c[1], t, d.shell.doorHeight, h, "lintel"));
                     cursor = Math.Max(cursor, c[1]);
                 }
                 if (hi - cursor > Eps) boxes.Add(Make(s, cursor, hi, t, 0, h, "wall"));

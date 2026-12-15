@@ -42,6 +42,8 @@ namespace CentroInnovacion.Core
         public const float HoldSeconds = 9f;
         public const float FadeSeconds = 1.5f;
         public const int AccentCount = 5;
+        /// <summary>Contenido especial: en vez de diapositivas, la pantalla muestra lo que ve una cámara dentro del taller.</summary>
+        public const string LiveTaller = "taller_en_vivo";
 
         static readonly Dictionary<string, ScreenSlide[]> Slides = new Dictionary<string, ScreenSlide[]>
         {
@@ -78,6 +80,9 @@ namespace CentroInnovacion.Core
             { "proyectos", new[] {
                 S("Muelle de exhibición", "Aquí llegan los proyectos del centro", 1),
                 S("Presenta tu idea", "Practica cómo contar un proyecto", 0) } },
+            // Pantalla del pasillo (sala 9): muestra el taller en vivo con una cámara. El texto es solo la leyenda fija.
+            { "taller_en_vivo", new[] {
+                S("En vivo", "Taller de creación: así se trabaja ahora", 3) } },
             { "conversatorio", new[] {
                 S("Conversatorio", "Charlas y diálogos abiertos con la comunidad", 0),
                 S("Tecnología y jóvenes", "Ideas, experiencias y preguntas", 1),
@@ -113,7 +118,7 @@ namespace CentroInnovacion.Core
             var issues = new List<ValidationIssue>();
             Action<string, string> err = (c, m) => issues.Add(new ValidationIssue { Severity = Severity.Error, Code = c, Message = m });
             var rooms = d.rooms.ToDictionary(r => r.id);
-            var walls = WallPlanner.Plan(d);
+            var walls = WallPlanner.Plan(d).Where(b => b.kind != "glass").ToList();   // una pantalla no se cuelga de un vidrio
             float t = d.shell.wallThickness;
             var seen = new HashSet<string>();
 

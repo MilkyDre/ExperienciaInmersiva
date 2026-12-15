@@ -352,6 +352,62 @@
    "z": 12.3,
    "model": "cojin_0.9x0.9x0.3",
    "yaw": 0
+  },
+  {
+   "index": 44,
+   "kind": "gradas",
+   "x": 45.75,
+   "z": 6.7,
+   "model": "gradas_3.2x0.84x0.9",
+   "yaw": -90
+  },
+  {
+   "index": 45,
+   "kind": "gradas",
+   "x": 46.65,
+   "z": 6.7,
+   "model": "gradas_3.2x0.84x0.6",
+   "yaw": -90
+  },
+  {
+   "index": 46,
+   "kind": "gradas",
+   "x": 47.55,
+   "z": 6.7,
+   "model": "gradas_3.2x0.84x0.3",
+   "yaw": -90
+  },
+  {
+   "index": 50,
+   "kind": "vitrina",
+   "x": 6.2,
+   "z": 2.6,
+   "model": "vitrina_1.2x0.5x1.6",
+   "yaw": 180
+  },
+  {
+   "index": 51,
+   "kind": "muro_curvo",
+   "x": 6.95,
+   "z": 3.95,
+   "model": "muro_curvo_0.4x2x1.6",
+   "yaw": 0
+  },
+  {
+   "index": 52,
+   "kind": "muro_curvo",
+   "x": 24.6,
+   "z": 12.975,
+   "model": "muro_curvo_0.4x1.25x1.8",
+   "yaw": 0
+  },
+  {
+   "index": 53,
+   "kind": "muro_curvo",
+   "x": 27.4,
+   "z": 12.975,
+   "model": "muro_curvo_0.4x1.25x1.8",
+   "yaw": 0
   }
  ],
  "palette": [
@@ -528,6 +584,12 @@
    "r": 0.95,
    "g": 0.78,
    "b": 0.25
+  },
+  {
+   "name": "Vidrio",
+   "r": 0.8,
+   "g": 0.9,
+   "b": 0.94
   }
  ]
 }

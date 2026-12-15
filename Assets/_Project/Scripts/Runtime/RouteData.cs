@@ -12,6 +12,7 @@ namespace CentroInnovacion
         public ShellDto shell = new ShellDto();
         public List<RoomData> rooms = new List<RoomData>();
         public List<DoorData> doors = new List<DoorData>();
+        public List<WindowDto> windows = new List<WindowDto>();   // ventanales (vidrio sobre antepecho)
         public List<int> route = new List<int>();
         public List<PointDto> pillars = new List<PointDto>();
         public float pillarSize = 0.35f;
@@ -30,6 +31,7 @@ namespace CentroInnovacion
             };
             foreach (var r in rooms) if (r != null) d.rooms.Add(r.data);
             foreach (var p in doors) if (p != null) d.doors.Add(p.data);
+            if (windows != null) d.windows.AddRange(windows);
             return d;
         }
 
