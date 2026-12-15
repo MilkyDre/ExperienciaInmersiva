@@ -432,7 +432,7 @@
   {
    "room": 14,
    "kind": "banco",
-   "x": 42.4,
+   "x": 43.8,
    "z": 12.4,
    "w": 2.0,
    "d": 0.5,
@@ -593,6 +593,39 @@
    "h": 1.8,
    "rot": 0,
    "note": "mampara curva entre visores: arma cubículos de realidad virtual"
+  },
+  {
+   "room": 12,
+   "kind": "muestrario",
+   "x": 36.9,
+   "z": 9.55,
+   "w": 1.0,
+   "d": 0.45,
+   "h": 1.8,
+   "rot": 0,
+   "note": "biblioteca de materiales: maderas, acrílicos, metales y filamentos"
+  },
+  {
+   "room": 14,
+   "kind": "mesa_mentoria",
+   "x": 42.6,
+   "z": 10.5,
+   "w": 1.9,
+   "d": 1.9,
+   "h": 0.9,
+   "rot": 0,
+   "note": "rincón de mentoría: mesa redonda para cuatro"
+  },
+  {
+   "room": 14,
+   "kind": "muro_ideas",
+   "x": 41.6,
+   "z": 13.25,
+   "w": 1.6,
+   "d": 0.5,
+   "h": 1.9,
+   "rot": 0,
+   "note": "rincón de mentoría: muro de ideas (táctil)"
   }
  ]
 }

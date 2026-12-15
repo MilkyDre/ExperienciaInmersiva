@@ -44,7 +44,12 @@
       "name": "Ágora y patio de luz",
       "kind": "route",
       "lighting": "iluminada",
-      "rects": [{"x0": 18.4, "x1": 26.0, "z0": 4.6, "z1": 9.2}]
+      "rects": [{"x0": 18.4, "x1": 26.0, "z0": 4.6, "z1": 9.2}],
+      "hasLook": true,
+      "lookX": 25.0,
+      "lookZ": 6.9,
+      "lookY": 4.8,
+      "note": "Al detenerse, la cámara mira hacia arriba por el patio de luz: el coworking del 3er nivel (coworking.json)."
     },
     {
       "id": 3,

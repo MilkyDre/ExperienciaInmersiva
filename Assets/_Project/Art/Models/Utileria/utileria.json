@@ -316,7 +316,7 @@
   {
    "index": 39,
    "kind": "banco",
-   "x": 42.4,
+   "x": 43.8,
    "z": 12.4,
    "model": "banco_2x0.5x0.45",
    "yaw": 0
@@ -408,6 +408,72 @@
    "z": 12.975,
    "model": "muro_curvo_0.4x1.25x1.8",
    "yaw": 0
+  },
+  {
+   "index": 54,
+   "kind": "muestrario",
+   "x": 36.9,
+   "z": 9.55,
+   "model": "muestrario_1x0.45x1.8",
+   "yaw": 180
+  },
+  {
+   "index": 55,
+   "kind": "mesa_mentoria",
+   "x": 42.6,
+   "z": 10.5,
+   "model": "mesa_mentoria_1.9x1.9x0.9",
+   "yaw": 0
+  },
+  {
+   "index": 56,
+   "kind": "muro_ideas",
+   "x": 41.6,
+   "z": 13.25,
+   "model": "muro_ideas_1.6x0.5x1.9",
+   "yaw": 0
+  }
+ ],
+ "coworking": [
+  {
+   "index": 0,
+   "kind": "escritorio_cowork",
+   "model": "escritorio_cowork_2.4x1.6x1.1"
+  },
+  {
+   "index": 1,
+   "kind": "escritorio_cowork",
+   "model": "escritorio_cowork_2.4x1.6x1.1"
+  },
+  {
+   "index": 2,
+   "kind": "cabina_telefonica",
+   "model": "cabina_telefonica_1.1x1.1x2.3"
+  },
+  {
+   "index": 3,
+   "kind": "cabina_telefonica",
+   "model": "cabina_telefonica_1.1x1.1x2.3"
+  },
+  {
+   "index": 4,
+   "kind": "jardinera",
+   "model": "jardinera_1.2x1.2x0.6"
+  },
+  {
+   "index": 5,
+   "kind": "sofa",
+   "model": "sofa_0.9x0.9x0.6"
+  },
+  {
+   "index": 6,
+   "kind": "sofa",
+   "model": "sofa_0.9x0.9x0.6"
+  },
+  {
+   "index": 7,
+   "kind": "jardinera",
+   "model": "jardinera_1.2x1.2x0.6"
   }
  ],
  "palette": [

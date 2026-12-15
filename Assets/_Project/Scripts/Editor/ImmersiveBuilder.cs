@@ -94,6 +94,28 @@ namespace CentroInnovacion.Editor
             foreach (var pos in new[] { new Vector2(10.8f, 2.4f), new Vector2(13.4f, 2.4f) })
                 Lantern(mar.transform, LayoutSpace.ToWorld(pos.x, pos.y, 2.6f), new Color32(0x2E, 0x9C, 0xD8, 255), 1.1f, 4.0f);
 
+            // ---- Sala 14: muro de ideas del rincón de mentoría (estudio de casos: sala de lluvia de ideas) ----
+            var r14 = rooms[14];
+            var muro = Child<MuroDeIdeas>(root, "Muro de ideas", r14, "Toca el muro de ideas para pegar una idea en una nota.");
+            var board = Object.FindObjectsByType<PropTag>().FirstOrDefault(t => t.kind == "muro_ideas");
+            muro.board = board != null ? board.transform : null;
+            muro.noteMaterial = TransparentMat("Nota_Adhesiva", Color.white);
+            muro.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            muro.ideas = new[]
+            {
+                "Un robot que limpie la playa", "App para saber cuándo pasa la micro", "Videojuego de la bahía de Coquimbo",
+                "Mapa del reciclaje del barrio", "Huerto que se riega solo", "Audioguía del faro",
+                "Juguetes impresos en 3D para el jardín infantil", "Sensor de calidad del aire", "Feria de proyectos en la plaza",
+                "Taller de música electrónica", "Señalética en braille impresa en 3D", "Ruta pirata con realidad aumentada",
+            };
+            if (muro.board != null)   // el muro norte de la plaza queda a contraluz: una luz cálida suave sobre la pizarra
+            {
+                Vector2 b = LayoutSpace.ToPlan(muro.board.position), c = new Vector2((r14.rects[0].x0 + r14.rects[0].x1) * 0.5f, (r14.rects[0].z0 + r14.rects[0].z1) * 0.5f);
+                Vector2 hacia = b + (c - b).normalized * 1.1f;   // 1,1 m hacia el centro de la plaza
+                Lantern(muro.transform, LayoutSpace.ToWorld(hacia.x, hacia.y, 2.2f), new Color32(0xFF, 0xF1, 0xDC, 255), 0.9f, 3.2f);
+            }
+            if (muro.board == null) Debug.LogWarning("[Inmersivo] No hay un objeto 'muro_ideas' en la sala 14 (revisa props.json).");
+
             AssetDatabase.SaveAssets();
             return mgr;
         }

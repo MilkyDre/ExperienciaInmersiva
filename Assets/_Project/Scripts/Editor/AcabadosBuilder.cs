@@ -32,6 +32,7 @@ namespace CentroInnovacion.Editor
             if (GameObject.Find("Greybox") == null) { Debug.LogError("[Acabados] Abre primero la escena Tour (menú 4 la genera)."); return; }
             Build(dto);
             PantallasBuilder.Build(dto);
+            CoworkingBuilder.Build(dto);
             EditorSceneManager.MarkAllScenesDirty();
             Debug.Log("[Centro Innovación] Acabados y pantallas regenerados. Guarda la escena (Ctrl+S).");
         }
@@ -86,6 +87,7 @@ namespace CentroInnovacion.Editor
 
             // Cielo raso por sala (las salas al aire libre quedan abiertas) y líneas de luz en las salas claras.
             var lit = new MB(); var semi = new MB(); var dark = new MB(); var led = new MB();
+            var cw = CoworkingBuilder.Load();   // Hito 11: el ágora tiene un vacío (patio de luz) hacia el coworking del 3er nivel
             foreach (var r in dto.rooms)
             {
                 if (r.lighting == Lighting.Natural) continue;
@@ -96,6 +98,15 @@ namespace CentroInnovacion.Editor
                 {
                     float x0 = Mathf.Max(q.x0, t), x1 = Mathf.Min(q.x1, L - t), z0 = Mathf.Max(q.z0, t), z1 = Mathf.Min(q.z1, W - t);
                     var target = r.lighting == Lighting.Dark ? dark : (r.lighting == Lighting.Semidark ? semi : lit);
+                    if (cw != null && cw.room == r.id)
+                    {
+                        var v = cw.vacio;   // cielo alrededor del vacío; sin líneas de luz (cruzarían el vacío)
+                        AddPlanBox(target, x0, x1, z0, v.z0, h - drop, h + 0.08f - drop, 1.2f);
+                        AddPlanBox(target, x0, x1, v.z1, z1, h - drop, h + 0.08f - drop, 1.2f);
+                        AddPlanBox(target, x0, v.x0, v.z0, v.z1, h - drop, h + 0.08f - drop, 1.2f);
+                        AddPlanBox(target, v.x1, x1, v.z0, v.z1, h - drop, h + 0.08f - drop, 1.2f);
+                        continue;
+                    }
                     AddPlanBox(target, x0, x1, z0, z1, h - drop, h + 0.08f - drop, 1.2f);
                     if (r.lighting == Lighting.Dark || r.lighting == Lighting.Semidark || r.kind == RoomKind.Service || r.kind == RoomKind.Existing) continue;
                     float lx = x1 - x0, lz = z1 - z0;

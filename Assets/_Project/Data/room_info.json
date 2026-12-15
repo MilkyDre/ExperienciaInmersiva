@@ -29,12 +29,13 @@
     {
       "id": 2,
       "titulo": "Ágora y patio de luz",
-      "queSeHace": "Espacio abierto con gradas frente al patio de luz para conversatorios, charlas y encuentros con familias, mentores y otros municipios.",
-      "tecnologia": "Pantalla, audio y micrófonos inalámbricos; patio de luz vidriado.",
+      "queSeHace": "Espacio abierto con gradas frente al patio de luz para conversatorios, charlas y encuentros con familias, mentores y otros municipios. Mirando hacia arriba por el patio de luz se ve el coworking del 3er nivel: mesas compartidas, cabinas para llamadas y emprendedores trabajando.",
+      "tecnologia": "Pantalla, audio y micrófonos inalámbricos; patio de luz con lucarna que conecta con el coworking del 3er nivel.",
       "resguardos": [
         "Gradas con contrahuella cerrada, nariz antideslizante y pasamanos",
         "Peldaños de altura cómoda",
-        "Vidrio laminado templado en el patio de luz"
+        "Vidrio laminado templado en el patio de luz",
+        "Baranda de vidrio de 1,1 m con pasamanos alrededor del vacío del 3er nivel"
       ],
       "edad": "12 a 25 años"
     },
@@ -152,15 +153,16 @@
     {
       "id": 12,
       "titulo": "Taller de creación",
-      "queSeHace": "Se imprimen piezas en 3D, se cortan y graban diseños con láser, se fresan prototipos y se arman circuitos de electrónica. Un ventanal hacia la plaza Melgarejo deja ver desde afuera lo que se está creando.",
-      "tecnologia": "Impresoras 3D cerradas, cortadora láser, fresadora CNC de escritorio, escáner 3D y kits de electrónica.",
+      "queSeHace": "Se imprimen piezas en 3D, se cortan y graban diseños con láser, se fresan prototipos y se arman circuitos de electrónica. Un muestrario de materiales deja tocar maderas, acrílicos, metales y filamentos antes de elegir con qué crear. Un ventanal hacia la plaza Melgarejo deja ver desde afuera lo que se está creando.",
+      "tecnologia": "Impresoras 3D cerradas, cortadora láser, fresadora CNC de escritorio, escáner 3D, kits de electrónica y una biblioteca de materiales.",
       "resguardos": [
         "Impresoras con puerta cerrada que pausan al abrirse",
         "Cortadora láser y fresadora cerradas, con parada de emergencia",
         "Soldadura solo con monitor y extractor de humo",
         "Lavaojos, botiquín y extintor a la vista",
         "Acceso solo con monitor",
-        "Ventanal fijo de vidrio laminado, con antepecho a 0,9 m"
+        "Ventanal fijo de vidrio laminado, con antepecho a 0,9 m",
+        "Muestras de materiales con cantos pulidos, sin piezas sueltas pequeñas"
       ],
       "edad": "12 a 25 años, con monitor"
     },
@@ -178,10 +180,11 @@
     {
       "id": 14,
       "titulo": "Plaza abierta Melgarejo y rincón de calma",
-      "queSeHace": "Fin del recorrido. Un conversatorio con gradas, atril y una pantalla grande para charlas abiertas, y un rincón de calma para descansar antes de salir por calle Melgarejo.",
-      "tecnologia": "Pantalla grande en el muro de Melgarejo, atril y sillas para panelistas; ventanal hacia el taller de creación; luz natural; en el rincón de calma, luz tenue regulable y paneles acústicos.",
+      "queSeHace": "Fin del recorrido. Un conversatorio con gradas, atril y una pantalla grande para charlas abiertas; un rincón de mentoría con mesa redonda y un muro de ideas donde cada visitante pega la suya; y un rincón de calma para descansar antes de salir por calle Melgarejo.",
+      "tecnologia": "Pantalla grande en el muro de Melgarejo, atril y sillas para panelistas; muro de ideas táctil; ventanal hacia el taller de creación; luz natural; en el rincón de calma, luz tenue regulable y paneles acústicos.",
       "resguardos": [
         "Gradas bajas con borde marcado y espacio despejado, sin cámaras oscuras",
+        "Mentorías siempre en la plaza abierta, a la vista de todos",
         "Rincón de calma siempre visible para un adulto",
         "Salida señalizada y visible desde toda la plaza",
         "Registro de salida; menores de 18 años salen con su apoderado"

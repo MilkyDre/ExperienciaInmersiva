@@ -557,13 +557,125 @@ def muro_curvo(w, d, h):
         franja_curva(pts, t + 0.006, z, z + 0.03, "Madera_clara")
 
 
+def muro_ideas(w, d, h):
+    """Pizarra de pie del rincón de mentoría: las notas adhesivas las pega Unity al tocarla (MuroDeIdeas)."""
+    for sx in (-1, 1):                                                                       # parantes y patas
+        x = sx * (w / 2 - 0.04)
+        box(x - 0.03, x + 0.03, -0.03, 0.03, 0.0, h, "Metal_oscuro")
+        box(x - 0.04, x + 0.04, -d / 2, d / 2, 0.0, 0.03, "Metal_oscuro")
+    box(-w / 2 + 0.07, w / 2 - 0.07, -0.02, 0.02, 0.45, h - 0.22, "Madera_clara")            # marco
+    box(-w / 2 + 0.10, w / 2 - 0.10, -0.025, 0.025, 0.48, h - 0.25, "Blanco")                # superficie escribible (blanca por ambos lados)
+    box(-w / 2 + 0.07, w / 2 - 0.07, -0.03, 0.02, h - 0.20, h - 0.05, "Naranja")             # franja "Muro de ideas"
+    box(-w / 2 + 0.10, w / 2 - 0.10, -0.09, -0.02, 0.44, 0.47, "Grafito")                   # bandeja de plumones
+    for i, c in enumerate(("Azul", "Naranja", "Hoja")):
+        x = -0.3 + i * 0.12
+        box(x, x + 0.09, -0.07, -0.05, 0.47, 0.49, c)
+
+
+def mesa_mentoria(w, d, h):
+    """Mesa redonda para cuatro, del rincón de mentoría (estudio de casos IzQ: sala de mentoría)."""
+    tabla = 0.74
+    cyl(0, 0, 0.45, tabla - 0.035, tabla, "Madera_clara", seg=28)
+    cyl(0, 0, 0.05, 0.03, tabla - 0.035, "Metal_oscuro", seg=12)
+    cyl(0, 0, 0.26, 0.0, 0.03, "Metal_oscuro", seg=20)
+    radio = min(w, d) / 2 - 0.23
+    for k, color in enumerate(("Tela_naranja", "Azul", "Tela_naranja", "Azul")):
+        a = math.pi / 4 + k * math.pi / 2
+        cx, cy = radio * math.cos(a), radio * math.sin(a)
+        ox, oy = math.cos(a), math.sin(a)
+        for lx, ly in ((-0.16, -0.16), (-0.16, 0.16), (0.16, -0.16), (0.16, 0.16)):
+            box(cx + lx - 0.015, cx + lx + 0.015, cy + ly - 0.015, cy + ly + 0.015, 0.0, 0.44, "Metal")
+        box(cx - 0.2, cx + 0.2, cy - 0.2, cy + 0.2, 0.44, 0.48, color)                       # asiento
+        bx, by = cx + ox * 0.18, cy + oy * 0.18                                               # respaldo hacia afuera
+        px, py = -oy, ox
+        seg((bx - px * 0.17, by - py * 0.17, 0.66), (bx + px * 0.17, by + py * 0.17, 0.66), 0.09, color, n=4)
+        for sgn in (-1, 1):
+            seg((bx + sgn * px * 0.17, by + sgn * py * 0.17, 0.46), (bx + sgn * px * 0.17, by + sgn * py * 0.17, h - 0.08), 0.012, "Metal", n=6)
+
+
+def muestrario(w, d, h):
+    """Biblioteca de materiales del taller (estudio de casos, Cashmere): muestras de maderas, acrílicos, metales y filamentos."""
+    t = 0.025
+    for sx in (-1, 1):
+        box(sx * (w / 2) - (t if sx > 0 else 0), sx * (w / 2) + (0 if sx > 0 else t), -d / 2, d / 2, 0.0, h, "Madera_clara")
+    box(-w / 2, w / 2, d / 2 - 0.012, d / 2, 0.0, h, "Blanco")                                  # fondo
+    box(-w / 2, w / 2, -d / 2, d / 2, h - t, h, "Madera_clara")
+    box(-w / 2 + 0.06, w / 2 - 0.06, -d / 2 - 0.005, -d / 2, h - 0.17, h - 0.06, "Pantalla_azul")  # cartel
+    niveles = 5
+    colores = [("Madera_clara", "Madera_oscura", "Acrilico", "Cian"), ("Naranja", "Azul", "Amarillo", "Hoja"),
+               ("Metal", "Laton", "Grafito", "Blanco"), ("Vidrio", "Acrilico", "Coral_rosa", "Madera_barril")]
+    for k in range(niveles):
+        z = 0.06 + k * (h - 0.32) / (niveles - 1)
+        box(-w / 2 + t, w / 2 - t, -d / 2, d / 2 - 0.012, z - 0.02, z, "Madera_clara")
+        if k == niveles - 1:
+            for i in range(4):                                                                     # carretes de filamento
+                x = -w / 2 + 0.12 + i * (w - 0.24) / 3
+                lathe(x, 0.0, [(0.02, z), (0.075, z), (0.075, z + 0.012), (0.06, z + 0.012), (0.06, z + 0.06), (0.075, z + 0.06), (0.075, z + 0.072), (0.02, z + 0.072)],
+                      ("Naranja", "Cian", "Blanco", "Grafito")[i], seg=16)
+            continue
+        if k == 0:
+            box(-w / 2 + 0.06, w / 2 - 0.06, -d / 2 + 0.04, d / 2 - 0.05, z, z + 0.18, "Grafito")  # cajones de muestras
+            continue
+        fila = colores[(k - 1) % len(colores)]
+        for i, c in enumerate(fila):                                                               # placas de muestra apoyadas
+            x = -w / 2 + 0.1 + i * (w - 0.2) / 3
+            box(x - 0.07, x + 0.07, 0.0, 0.015, z, z + 0.2, c)
+            box(x - 0.05, x + 0.05, -0.08, -0.06, z, z + 0.05, c)
+
+
+def escritorio_cowork(w, d, h):
+    """Mesa compartida del coworking del 3er nivel: cubierta larga, notebooks, lámparas y pisos a ambos lados."""
+    tabla = 0.74
+    prof = min(0.8, d - 0.7)
+    box(-w / 2, w / 2, -prof / 2, prof / 2, tabla - 0.03, tabla, "Madera_clara")
+    for sx in (-1, 1):
+        x = sx * (w / 2 - 0.1)
+        box(x - 0.03, x + 0.03, -prof / 2 + 0.05, prof / 2 - 0.05, 0.0, tabla - 0.03, "Metal_oscuro")
+        box(x - 0.03, x + 0.03, -prof / 2 + 0.05, prof / 2 - 0.05, 0.0, 0.04, "Metal_oscuro")
+    box(-w / 2 + 0.2, w / 2 - 0.2, -0.015, 0.015, tabla, tabla + 0.3, "Tela_azul")              # separador central de fieltro
+    puestos = max(2, int(w / 0.8))
+    for side in (-1, 1):
+        for i in range(puestos):
+            x = -w / 2 + (i + 0.5) * w / puestos
+            y = side * prof * 0.28
+            box(x - 0.16, x + 0.16, y - 0.11, y + 0.11, tabla, tabla + 0.015, "Grafito")            # notebook: base
+            yb = y + side * 0.11
+            seg((x - 0.16, yb, tabla + 0.015), (x + 0.16, yb, tabla + 0.015), 0.006, "Grafito", n=4)
+            box(x - 0.16, x + 0.16, yb - 0.008 + side * 0.03, yb + 0.008 + side * 0.03, tabla + 0.02, tabla + 0.23, "Pantalla_azul")
+            ys = side * (prof / 2 + 0.25)                                                           # piso alto
+            cyl(x, ys, 0.17, 0.62, 0.66, ("Naranja", "Azul", "Hoja")[i % 3], seg=14)
+            cyl(x, ys, 0.02, 0.0, 0.62, "Metal", seg=8)
+            cyl(x, ys, 0.16, 0.0, 0.02, "Metal", seg=12)
+    for x in (-w / 4, w / 4):                                                                       # lámparas
+        cyl(x, 0, 0.05, tabla, tabla + 0.02, "Metal_oscuro", seg=10)
+        seg((x, 0, tabla + 0.02), (x, 0, h - 0.05), 0.008, "Metal_oscuro", n=6)
+        cyl(x, 0, 0.09, h - 0.08, h, "Amarillo", seg=14)
+
+
+def cabina_telefonica(w, d, h):
+    """Cabina acústica para llamadas (coworking): paneles de fieltro, techo con luz y frente de vidrio (hacia -Y)."""
+    t = 0.05
+    box(-w / 2, w / 2, d / 2 - t, d / 2, 0.0, h, "Tela_azul")                                     # fondo
+    for sx in (-1, 1):
+        box(sx * w / 2 - (t if sx > 0 else 0), sx * w / 2 + (0 if sx > 0 else t), -d / 2, d / 2, 0.0, h, "Tela_azul")
+    box(-w / 2, w / 2, -d / 2, d / 2, h - 0.08, h, "Madera_clara")                                 # techo
+    box(-w / 2 + t, w / 2 - t, -d / 2 + 0.06, d / 2 - t, h - 0.1, h - 0.08, "Amarillo")            # luz interior
+    box(-w / 2, w / 2, -d / 2, d / 2, 0.0, 0.05, "Madera_clara")                                   # zócalo
+    box(-w / 2 + t, w / 2 - t, -d / 2, -d / 2 + 0.012, 0.05, h - 0.08, "Vidrio")                  # puerta de vidrio
+    seg((w / 2 - 0.16, -d / 2 - 0.03, 0.9), (w / 2 - 0.16, -d / 2 - 0.03, 1.3), 0.012, "Metal", n=6)
+    box(-w / 2 + t, w / 2 - t, d / 2 - 0.45, d / 2 - t, 0.7, 0.74, "Madera_clara")                 # repisa
+    cyl(0.12, d / 2 - 0.3, 0.2, 0.0, 0.45, "Naranja", seg=16)                                     # piso
+    box(-0.15, 0.15, d / 2 - 0.35, d / 2 - 0.15, 0.74, 0.755, "Grafito")                           # notebook
+
+
 DIRECCIONALES = {"mostrador", "banco", "gradas", "estante", "cofre", "puesto_juego", "sofa", "soporte_rv", "banco_taller",
-                 "puesto_pc", "pantalla_clase", "mesa_robots", "cortadora_laser", "fresadora_cnc", "estacion_visores", "mesa_tablets", "vitrina"}
+                 "puesto_pc", "pantalla_clase", "mesa_robots", "cortadora_laser", "fresadora_cnc", "estacion_visores", "mesa_tablets", "vitrina", "muro_ideas", "muestrario"}
 CONSTRUCTORES = {k: v for k, v in globals().items() if callable(v) and k in {
     "mostrador", "banco", "pedestal_holo", "arenero", "gradas", "jardinera", "mesa", "estante", "barril", "cofre",
     "maqueta", "coral", "puesto_juego", "sofa", "soporte_rv", "banco_taller", "impresora_3d", "plinto", "cojin",
     "puesto_pc", "pantalla_clase", "mesa_robots", "cortadora_laser", "fresadora_cnc", "estacion_visores", "mesa_tablets",
-    "vitrina", "muro_curvo"}}
+    "vitrina", "muro_curvo", "muro_ideas", "mesa_mentoria", "muestrario",
+    "escritorio_cowork", "cabina_telefonica"}}
 
 
 def frente(p, rooms):
@@ -667,6 +779,17 @@ def main():
             total += hechos[nom]
         salida.append({"index": i, "kind": kind, "x": p["x"], "z": p["z"], "model": nom, "yaw": yaw})
 
+    cowork = []                                     # muebles del coworking del 3er nivel (coworking.json), vistos desde el ágora
+    cpath = os.path.join(DATA, "coworking.json")
+    if os.path.exists(cpath):
+        for i, it in enumerate(json.load(open(cpath, encoding="utf-8"))["items"]):
+            nom = nombre(it["kind"], it["w"], it["d"], it["h"])
+            if nom not in hechos:
+                CONSTRUCTORES[it["kind"]](it["w"], it["d"], it["h"])
+                hechos[nom] = exportar(nom)
+                total += hechos[nom]
+            cowork.append({"index": i, "kind": it["kind"], "model": nom})
+
     for f in os.listdir(OUT):                       # modelos que ya no usa ningún objeto (p. ej. al quitar el estante)
         base, ext = os.path.splitext(f)
         if ext.lower() == ".fbx" and base not in hechos:
@@ -676,7 +799,7 @@ def main():
             print("[Utilería] borrado (ya no se usa):", f)
     with open(os.path.join(OUT, "utileria.json"), "w", encoding="utf-8") as f:
         paleta = [{"name": k, "r": v[0], "g": v[1], "b": v[2]} for k, v in PALETA.items()]   # colores sRGB para Unity
-        json.dump({"generator": "tools/blender/utileria.py", "props": salida, "palette": paleta}, f, ensure_ascii=False, indent=1)
+        json.dump({"generator": "tools/blender/utileria.py", "props": salida, "coworking": cowork, "palette": paleta}, f, ensure_ascii=False, indent=1)
     for nom, t in sorted(hechos.items()):
         print("[Utilería] %-34s %5d triángulos" % (nom, t))
     print("[Utilería] LISTO: %d modelos, %d objetos, %d triángulos en total" % (len(hechos), len(salida), total))

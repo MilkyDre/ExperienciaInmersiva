@@ -24,11 +24,11 @@ MonoBehaviour:
       z1: 9.2
     zones: []
     hallOverlaps: 
-    note: 
+    note: "Al detenerse, la c\xE1mara mira hacia arriba por el patio de luz: el coworking del 3er nivel (coworking.json)."
     hasAnchor: 0
     anchorX: 0
     anchorZ: 0
-    hasLook: 0
-    lookX: 0
-    lookZ: 0
-    lookY: 0
+    hasLook: 1
+    lookX: 25
+    lookZ: 6.9
+    lookY: 4.8

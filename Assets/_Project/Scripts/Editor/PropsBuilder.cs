@@ -40,6 +40,7 @@ namespace CentroInnovacion.Editor
             { "plinto", new Color32(0xF0, 0xF0, 0xEE, 255) }, { "cojin", new Color32(0xF0, 0x9A, 0x4E, 255) },
             { "atril", new Color32(0x8C, 0x62, 0x3A, 255) }, { "silla_panel", new Color32(0x3E, 0x56, 0x7A, 255) },
             { "vitrina", new Color32(0xF0, 0xF0, 0xEE, 255) }, { "muro_curvo", new Color32(0x4C, 0x6F, 0x8F, 255) },
+            { "muro_ideas", new Color32(0xF4, 0xF4, 0xF0, 255) }, { "mesa_mentoria", new Color32(0xC8, 0xA0, 0x6E, 255) }, { "muestrario", new Color32(0xC8, 0xA0, 0x6E, 255) },
         };
 
         /// <summary>Lee y valida props.json. Devuelve null si hay errores.</summary>
@@ -95,6 +96,15 @@ namespace CentroInnovacion.Editor
             AssetDatabase.SaveAssets();
             Debug.Log("[Centro Innovación] Utilería: " + file.props.Count + " objetos en " + groups.Count + " salas (" + withModel + " con modelo de Blender, "
                       + (file.props.Count - withModel) + " como caja).");
+        }
+
+        /// <summary>Colores sRGB de la paleta de Blender (utileria.json), para dar material a otros modelos (coworking).</summary>
+        internal static Dictionary<string, Color> LoadPalette()
+        {
+            var palette = new Dictionary<string, Color>();
+            if (!File.Exists(ModelsManifest)) return palette;
+            foreach (var c in JsonUtility.FromJson<ModelFile>(File.ReadAllText(ModelsManifest)).palette) palette[c.name] = new Color(c.r, c.g, c.b);
+            return palette;
         }
 
         /// <summary>utileria.json, comprobando que cada entrada siga correspondiendo al mismo objeto de props.json.</summary>
@@ -154,7 +164,7 @@ namespace CentroInnovacion.Editor
         }
 
         /// <summary>Material URP del proyecto con el nombre y color que trae el FBX (Madera_clara, Metal, Pantalla...).</summary>
-        static Material PropMaterial(Material imported, Dictionary<string, Material> cache, Dictionary<string, Color> palette)
+        internal static Material PropMaterial(Material imported, Dictionary<string, Material> cache, Dictionary<string, Color> palette)
         {
             string name = imported != null ? imported.name : "Gris";
             if (name.StartsWith("Vidrio")) return GreyboxBuilder.GlassMat();   // vitrinas: vidrio de verdad, no un color opaco

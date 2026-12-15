@@ -44,6 +44,7 @@ namespace CentroInnovacion.Editor
             PropsBuilder.Build(dto);
             AcabadosBuilder.Build(dto);      // texturas a escala real, zócalos, cielo raso y líneas de luz
             PantallasBuilder.Build(dto);     // pantallas de pared con cartelería digital y el conversatorio de la plaza
+            CoworkingBuilder.Build(dto);     // coworking del 3er nivel, visto desde el ágora por el patio de luz
             var interactions = ImmersiveBuilder.Build(dto);
             var people = PeopleBuilder.Build(dto);
 
