@@ -10,14 +10,6 @@
    "yaw": 0
   },
   {
-   "index": 1,
-   "kind": "banco",
-   "x": 0.6,
-   "z": 6.5,
-   "model": "banco_1.6x0.4x0.45",
-   "yaw": 90
-  },
-  {
    "index": 2,
    "kind": "pedestal_holo",
    "x": 11.2,
@@ -375,6 +367,14 @@
    "x": 47.55,
    "z": 6.7,
    "model": "gradas_3.2x0.84x0.3",
+   "yaw": -90
+  },
+  {
+   "index": 47,
+   "kind": "atril",
+   "x": 48.5,
+   "z": 6.7,
+   "model": "atril_0.5x0.5x1.1",
    "yaw": -90
   },
   {

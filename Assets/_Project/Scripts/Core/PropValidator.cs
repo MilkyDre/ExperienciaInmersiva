@@ -48,8 +48,9 @@ namespace CentroInnovacion.Core
                 bool inside = room.rects.Any(q => box[0] >= q.x0 + WallMargin && box[1] <= q.x1 - WallMargin && box[2] >= q.z0 + WallMargin && box[3] <= q.z1 - WallMargin);
                 if (!inside) err("P01", name + " no cabe dentro de la sala (margen " + WallMargin.ToString("0.00") + " m).");
 
-                // P08: no llega al techo.
-                if (p.h > d.shell.clearHeight - 0.3f) err("P08", name + " mide " + p.h.ToString("0.0") + " m y casi toca el techo.");
+                // P08: no llega al techo (lo que cuelga del techo o va sobre una mesa, solo no lo atraviesa).
+                if (p.y <= 0f && p.h > d.shell.clearHeight - 0.3f) err("P08", name + " mide " + p.h.ToString("0.0") + " m y casi toca el techo.");
+                if (p.y > 0f && p.y + p.h > d.shell.clearHeight + 0.001f) err("P08", name + " atraviesa el techo (llega a " + (p.y + p.h).ToString("0.00") + " m).");
 
                 // P02: lejos de la trayectoria de la cámara (que también es el camino de los visitantes).
                 float near = float.MaxValue;
@@ -75,7 +76,11 @@ namespace CentroInnovacion.Core
                 {
                     var q = file.props[j];
                     if (q.room != p.room) continue;
+                    if (p.y >= q.y + q.h - 0.01f || q.y >= p.y + p.h - 0.01f) continue;   // uno encima del otro (sobre la mesa, colgando)
                     var b2 = Aabb(q);
+                    // Apoyado sobre la cubierta del otro (notas sobre una mesa más baja que sus sillas): cabe dentro de su planta.
+                    if ((p.y > 0f && box[0] >= b2[0] && box[1] <= b2[1] && box[2] >= b2[2] && box[3] <= b2[3])
+                        || (q.y > 0f && b2[0] >= box[0] && b2[1] <= box[1] && b2[2] >= box[2] && b2[3] <= box[3])) continue;
                     if (box[0] < b2[1] + 0.05f && box[1] > b2[0] - 0.05f && box[2] < b2[3] + 0.05f && box[3] > b2[2] - 0.05f)
                         err("P05", name + " se superpone con '" + q.kind + "' en (" + q.x.ToString("0.0") + "; " + q.z.ToString("0.0") + ").");
                 }

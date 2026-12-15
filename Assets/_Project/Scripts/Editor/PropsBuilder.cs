@@ -71,13 +71,14 @@ namespace CentroInnovacion.Editor
             var mats = new Dictionary<string, Material>();
             Dictionary<string, Color> palette;
             var models = LoadModels(file, out palette);
-            int withModel = 0;
+            int withModel = 0, withPrefab = 0;
 
             for (int i = 0; i < file.props.Count; i++)
             {
                 var p = file.props[i];
                 Transform g;
                 if (!groups.TryGetValue(p.room, out g)) { g = new GameObject("Sala " + p.room).transform; g.SetParent(root, false); groups[p.room] = g; }
+                if (!string.IsNullOrEmpty(p.prefab) && MakePrefab(p, g)) { withPrefab++; continue; }
                 Material m;
                 if (!mats.TryGetValue(p.kind, out m))
                 {
@@ -95,7 +96,7 @@ namespace CentroInnovacion.Editor
             BuildLights(dto);
             AssetDatabase.SaveAssets();
             Debug.Log("[Centro Innovación] Utilería: " + file.props.Count + " objetos en " + groups.Count + " salas (" + withModel + " con modelo de Blender, "
-                      + (file.props.Count - withModel) + " como caja).");
+                      + withPrefab + " realistas de Poly Haven, " + (file.props.Count - withModel - withPrefab) + " como caja).");
         }
 
         /// <summary>Colores sRGB de la paleta de Blender (utileria.json), para dar material a otros modelos (coworking).</summary>
@@ -161,6 +162,33 @@ namespace CentroInnovacion.Editor
                 GameObjectUtility.SetStaticEditorFlags(r.gameObject, StaticEditorFlags.ContributeGI);
             }
             foreach (var c in inst.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+        }
+
+        /// <summary>
+        /// Modelo realista de Poly Haven (prefab de PropsRealistasBuilder, pivote en el piso y escala real) en (x, z) a la altura y.
+        /// La raíz lleva el BoxCollider de w×h×d y el PropTag, igual que los otros objetos. Sin el prefab, el objeto sigue con Blender o caja.
+        /// </summary>
+        static bool MakePrefab(PropDto p, Transform parent)
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<GameObject>(PropsRealistasBuilder.PrefabsDir + "/" + p.prefab + ".prefab");
+            if (asset == null)
+            {
+                Debug.LogWarning("[Utilería] Falta el prefab '" + p.prefab + "' (menú 20 Preparar props realistas); '" + p.kind + "' queda con el modelo de Blender o como caja.");
+                return false;
+            }
+            var go = new GameObject(p.kind);
+            go.transform.SetParent(parent, false);
+            go.transform.position = LayoutSpace.ToWorld(p.x, p.z, p.y);
+            go.transform.rotation = Quaternion.Euler(0f, -p.rot, 0f);
+            var col = go.AddComponent<BoxCollider>();
+            col.center = new Vector3(0f, p.h / 2f, 0f);
+            col.size = new Vector3(p.w, p.h, p.d);
+            go.AddComponent<PropTag>().kind = p.kind;
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(asset);
+            inst.name = p.prefab;
+            inst.transform.SetParent(go.transform, false);
+            foreach (var c in inst.GetComponentsInChildren<Collider>()) c.enabled = false;   // el de la raíz es el que vale
+            return true;
         }
 
         /// <summary>Material URP del proyecto con el nombre y color que trae el FBX (Madera_clara, Metal, Pantalla...).</summary>

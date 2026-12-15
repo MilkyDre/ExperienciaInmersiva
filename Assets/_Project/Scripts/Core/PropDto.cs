@@ -12,6 +12,8 @@ namespace CentroInnovacion.Core
         public float x, z;       // centro, en planta
         public float w, d, h;    // tamaño: w a lo largo de X y d a lo largo de Z (antes de girar), alto en Y
         public float rot;        // giro en grados sobre la vertical
+        public float y;          // altura de la base (0 = en el piso; sobre una mesa, la altura de la cubierta; lámparas colgantes)
+        public string prefab;    // modelo realista de Poly Haven (Assets/Prefabs/PropsRealistas/<prefab>.prefab) en vez del de Blender
         public string note;
     }
 

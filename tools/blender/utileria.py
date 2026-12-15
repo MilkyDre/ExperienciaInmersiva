@@ -593,6 +593,21 @@ def mesa_mentoria(w, d, h):
             seg((bx + sgn * px * 0.17, by + sgn * py * 0.17, 0.46), (bx + sgn * px * 0.17, by + sgn * py * 0.17, h - 0.08), 0.012, "Metal", n=6)
 
 
+def atril(w, d, h):
+    """Atril del expositor del conversatorio: pie de metal, columna de madera y cubierta inclinada hacia el orador."""
+    cyl(0, 0, min(w, d) * 0.42, 0.0, 0.03, "Metal_oscuro", seg=24)                                 # base
+    box(-w * 0.28, w * 0.28, -d * 0.18, d * 0.18, 0.03, h - 0.14, "Madera_clara")                 # columna
+    box(-w * 0.3, w * 0.3, -d * 0.2, d * 0.2, h - 0.5, h - 0.48, "Metal_oscuro")                  # repisa interior
+    # Cubierta inclinada: más alta al frente (hacia el público, -y en Blender = frente del modelo) que atrás.
+    box(-w / 2, w / 2, -d / 2, d / 2, h - 0.14, h - 0.11, "Madera_oscura")
+    t = _parts[-1]
+    for v in t.data.vertices:
+        v.co.z += (-v.co.y / d) * 0.10                                                              # frente +5 cm, atrás -5 cm
+    box(-w * 0.32, w * 0.32, -d / 2 - 0.004, -d / 2, h - 0.62, h - 0.2, "Naranja")              # franja con el logo al público
+    cyl(0.12, d * 0.25, 0.008, h - 0.08, h + 0.12, "Metal_oscuro", seg=8)                        # micrófono de cuello
+    cyl(0.12, d * 0.25 - 0.002, 0.018, h + 0.12, h + 0.16, "Grafito", seg=10)
+
+
 def muestrario(w, d, h):
     """Biblioteca de materiales del taller (estudio de casos, Cashmere): muestras de maderas, acrílicos, metales y filamentos."""
     t = 0.025
@@ -669,12 +684,12 @@ def cabina_telefonica(w, d, h):
 
 
 DIRECCIONALES = {"mostrador", "banco", "gradas", "estante", "cofre", "puesto_juego", "sofa", "soporte_rv", "banco_taller",
-                 "puesto_pc", "pantalla_clase", "mesa_robots", "cortadora_laser", "fresadora_cnc", "estacion_visores", "mesa_tablets", "vitrina", "muro_ideas", "muestrario"}
+                 "puesto_pc", "pantalla_clase", "mesa_robots", "cortadora_laser", "fresadora_cnc", "estacion_visores", "mesa_tablets", "vitrina", "muro_ideas", "muestrario", "atril"}
 CONSTRUCTORES = {k: v for k, v in globals().items() if callable(v) and k in {
     "mostrador", "banco", "pedestal_holo", "arenero", "gradas", "jardinera", "mesa", "estante", "barril", "cofre",
     "maqueta", "coral", "puesto_juego", "sofa", "soporte_rv", "banco_taller", "impresora_3d", "plinto", "cojin",
     "puesto_pc", "pantalla_clase", "mesa_robots", "cortadora_laser", "fresadora_cnc", "estacion_visores", "mesa_tablets",
-    "vitrina", "muro_curvo", "muro_ideas", "mesa_mentoria", "muestrario",
+    "vitrina", "muro_curvo", "muro_ideas", "mesa_mentoria", "muestrario", "atril",
     "escritorio_cowork", "cabina_telefonica"}}
 
 
@@ -760,6 +775,8 @@ def main():
     coral_n = 0
     for i, p in enumerate(props):
         kind = p["kind"]
+        if p.get("prefab"):                         # modelo realista de Poly Haven: lo pone Unity (PropsBuilder.MakePrefab)
+            continue
         if kind not in CONSTRUCTORES:
             print("[Utilería] sin modelo para", kind, "(queda la caja)")
             continue
