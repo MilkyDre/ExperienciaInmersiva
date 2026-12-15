@@ -23,6 +23,8 @@ namespace CentroInnovacion.Editor
         public const string ModelsDir = "Assets/Models/CentroCoquimbo";
         public const string TexturesDir = "Assets/Textures/CentroCoquimbo";
         public const string PrefabsDir = "Assets/Prefabs/PropsRealistas";
+        // Tamaño importado de las texturas (los archivos son 2K): 1K basta a la distancia del recorrido y deja el kiosco ~4 veces más liviano.
+        public const int MaxTexture = 1024;
 
         [System.Serializable] class Medida { public string id, grupo, nombre; public float[] mm; }
         [System.Serializable] class Medidas { public List<Medida> modelos = new List<Medida>(); }
@@ -173,8 +175,8 @@ namespace CentroInnovacion.Editor
                     bool normal = n.Contains("_nor_gl_"), color = n.Contains("_diff_") || n.Contains("_diffa_") || n.Contains("_emissive_");
                     var type = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
                     bool srgb = color, readable = !normal && !n.Contains("_ms_") && !n.Contains("_diffa_");
-                    if (ti.textureType == type && ti.sRGBTexture == srgb && ti.isReadable == readable && ti.maxTextureSize == 2048) continue;
-                    ti.textureType = type; ti.sRGBTexture = srgb; ti.isReadable = readable; ti.maxTextureSize = 2048;
+                    if (ti.textureType == type && ti.sRGBTexture == srgb && ti.isReadable == readable && ti.maxTextureSize == MaxTexture) continue;
+                    ti.textureType = type; ti.sRGBTexture = srgb; ti.isReadable = readable; ti.maxTextureSize = MaxTexture;
                     ti.mipmapEnabled = true;
                     ti.SaveAndReimport();
                 }
@@ -211,7 +213,7 @@ namespace CentroInnovacion.Editor
             AssetDatabase.ImportAsset(path);
             var ti = (TextureImporter)AssetImporter.GetAtPath(path);
             ti.sRGBTexture = srgb; ti.alphaSource = alpha ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None;
-            ti.alphaIsTransparency = alpha && srgb; ti.maxTextureSize = 2048; ti.isReadable = false;
+            ti.alphaIsTransparency = alpha && srgb; ti.maxTextureSize = MaxTexture; ti.isReadable = false;
             ti.SaveAndReimport();
             return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
