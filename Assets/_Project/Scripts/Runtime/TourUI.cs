@@ -22,7 +22,8 @@ namespace CentroInnovacion
         Label bannerText, freeRoom;
         MiniMap miniMap;
         RoomInfoPanel panel;
-        Button motionButton, calmButton;
+        Button motionButton, calmButton, mapToggle;
+        bool mapMinimized;
         bool reduceMotion, calmOn;
         VisualElement helm;
         Label toast;
@@ -95,10 +96,15 @@ namespace CentroInnovacion
             freeExit.AddToClassList("btn"); freeExit.AddToClassList("btn-secondary"); freeExit.AddToClassList("free-exit");
             var freeBottom = new VisualElement(); freeBottom.AddToClassList("free-bottom"); freeBottom.pickingMode = PickingMode.Ignore;
             var card = new VisualElement(); card.AddToClassList("minimap-card");
+            var cardHeader = new VisualElement(); cardHeader.AddToClassList("minimap-header");
             freeRoom = new Label("Toca una sala del plano para ir hasta ahí"); freeRoom.AddToClassList("minimap-room");
+            mapToggle = new Button(() => SetMapMinimized(!mapMinimized));
+            mapToggle.AddToClassList("btn"); mapToggle.AddToClassList("btn-small"); mapToggle.AddToClassList("btn-toggle");
+            cardHeader.Add(freeRoom); cardHeader.Add(mapToggle);
             miniMap = new MiniMap(layout, path, 1900f, 530f);
             miniMap.StopTapped += i => MiniMapStopTapped?.Invoke(i);
-            card.Add(freeRoom); card.Add(miniMap); freeBottom.Add(card);
+            card.Add(cardHeader); card.Add(miniMap); freeBottom.Add(card);
+            SetMapMinimized(false);
             free.Add(freeHint); free.Add(freeExit); free.Add(freeBottom);
             free.style.display = DisplayStyle.None;
             root.Add(free);
@@ -139,6 +145,16 @@ namespace CentroInnovacion
         public void ShowAttract(bool visible)
         {
             attract.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+            // Cada visitante parte con la ficha y el mapa abiertos.
+            if (visible) { panel.Minimized = false; SetMapMinimized(false); }
+        }
+
+        /// <summary>Mapa reducido a una pastilla con la sala actual y el botón para abrirlo de nuevo.</summary>
+        void SetMapMinimized(bool value)
+        {
+            mapMinimized = value;
+            miniMap.style.display = value ? DisplayStyle.None : DisplayStyle.Flex;
+            mapToggle.text = value ? "Ver mapa" : "Ocultar mapa";
         }
 
         /// <summary>Rueda del timón: a la izquierda de la ficha (recorrido guiado) o abajo a la derecha (exploración libre).</summary>

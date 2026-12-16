@@ -44,6 +44,13 @@
 .panel-nav { flex-direction: row; justify-content: center; margin-top: 24px; }
 .panel-nav .btn { min-width: 470px; }
 .panel-exit { align-items: center; }
+.panel-header { flex-direction: row; justify-content: space-between; align-items: center; }
+.btn-toggle { margin: 0; height: 100px; font-size: 34px; padding-left: 30px; padding-right: 30px; }
+/* Ficha minimizada: barra arriba a la derecha con la sala y la navegación */
+.panel-min { bottom: auto; width: 1100px; padding: 32px 40px; background-color: rgba(10, 26, 36, 0.86); }
+.panel-min .panel-title { font-size: 52px; }
+.panel-min .panel-nav { margin-top: 12px; }
+.panel-min .panel-nav .btn { min-width: 400px; height: 120px; font-size: 44px; }
 
 /* Accesibilidad */
 .access { position: absolute; left: 60px; bottom: 60px; flex-direction: row; }
@@ -57,7 +64,8 @@
 .free-exit { position: absolute; right: 60px; top: 60px; }
 .free-bottom { position: absolute; left: 0; right: 0; bottom: 60px; align-items: center; }
 .minimap-card { padding: 20px; background-color: rgba(10, 26, 36, 0.9); border-radius: 36px; align-items: center; }
-.minimap-room { font-size: 40px; -unity-font-style: bold; color: rgb(255, 255, 255); margin-bottom: 10px; }
+.minimap-room { font-size: 40px; -unity-font-style: bold; color: rgb(255, 255, 255); margin-right: 32px; }
+.minimap-header { flex-direction: row; align-items: center; justify-content: center; margin-bottom: 10px; }
 .minimap-label { position: absolute; width: 90px; height: 48px; font-size: 34px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(10, 24, 32); }
 .minimap-label-dark { color: rgb(255, 255, 255); }
 
