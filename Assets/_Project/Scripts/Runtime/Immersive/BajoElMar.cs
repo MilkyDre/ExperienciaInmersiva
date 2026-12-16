@@ -9,13 +9,14 @@ namespace CentroInnovacion
     /// </summary>
     public class BajoElMar : RoomInteraction
     {
-        public Material fishMaterial;   // Unlit
+        public Material fishMaterial;   // Unlit: cada especie hace una copia con su textura
         public int fishCount = 36;
         public int seed = 8;
 
         FishSchool school;
-        Transform[] fish;
-        MaterialPropertyBlock mpb;
+        Transform[] fish, tails;
+        float[] phase, freq;
+        static readonly int BaseMap = Shader.PropertyToID("_BaseMap");
         static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
 
         public override void Begin(Camera camera)
@@ -23,26 +24,51 @@ namespace CentroInnovacion
             base.Begin(camera);
             // El volumen donde nadan: la sala menos 0,6 m de cada muro; entre 0,3 y 2,4 m de altura.
             school = new FishSchool(fishCount, bounds.x + 0.6f, bounds.y - 0.6f, bounds.z + 0.6f, bounds.w - 0.6f, 0.3f, 2.4f, seed);
-            fish = new Transform[fishCount];
-            mpb = new MaterialPropertyBlock();
+            fish = new Transform[fishCount]; tails = new Transform[fishCount];
+            phase = new float[fishCount]; freq = new float[fishCount];
             var rnd = new System.Random(seed);
-            Color[] palette = { new Color(1f, 0.55f, 0.15f), new Color(0.35f, 0.8f, 1f), new Color(1f, 0.85f, 0.25f), new Color(0.9f, 0.4f, 0.7f), new Color(0.5f, 1f, 0.7f) };
+
+            // Una malla y un material por especie (cuerpo con aletas + cola aparte que se mueve al nadar).
+            int n = FishMesh.Todas.Length;
+            var bodies = new Mesh[n]; var tailMeshes = new Mesh[n]; var mats = new Material[n];
+            for (int k = 0; k < n; k++)
+            {
+                var e = FishMesh.Todas[k];
+                bodies[k] = FishMesh.Body(e); tailMeshes[k] = FishMesh.Tail(e);
+                mats[k] = new Material(fishMaterial) { name = "Pez_" + e };
+                mats[k].SetTexture(BaseMap, FishMesh.Texture(e));
+                mats[k].SetColor(BaseColor, Color.white);
+            }
+            // Cardúmenes: varias del mismo tipo juntas se ven más naturales que una mezcla al azar.
+            float[] largo = { 0.3f, 0.2f, 0.32f, 0.2f, 0.12f };   // metros, por especie
             for (int i = 0; i < fishCount; i++)
             {
-                var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                go.name = "Pez";
-                Destroy(go.GetComponent<Collider>());
+                int k = (i * n) / fishCount;
+                var go = new GameObject("Pez_" + FishMesh.Todas[k]);
                 go.transform.SetParent(transform, false);
-                float s = 0.8f + 0.5f * (float)rnd.NextDouble();
-                go.transform.localScale = new Vector3(0.05f, 0.09f, 0.22f) * s;
-                var r = go.GetComponent<Renderer>();
-                r.sharedMaterial = fishMaterial;
-                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                mpb.SetColor(BaseColor, palette[rnd.Next(palette.Length)]);
-                r.SetPropertyBlock(mpb);
-                fish[i] = go.transform;
+                go.AddComponent<MeshFilter>().sharedMesh = bodies[k];
+                Setup(go.AddComponent<MeshRenderer>(), mats[k]);
+                float s = largo[k] * (0.85f + 0.3f * (float)rnd.NextDouble());
+                go.transform.localScale = Vector3.one * s;
+
+                var tail = new GameObject("Cola");
+                tail.transform.SetParent(go.transform, false);
+                tail.transform.localPosition = new Vector3(0f, 0f, -0.5f);
+                tail.AddComponent<MeshFilter>().sharedMesh = tailMeshes[k];
+                Setup(tail.AddComponent<MeshRenderer>(), mats[k]);
+
+                fish[i] = go.transform; tails[i] = tail.transform;
+                phase[i] = (float)rnd.NextDouble() * Mathf.PI * 2f;
+                freq[i] = 2.2f + 1.2f * (float)rnd.NextDouble() + (k == 4 ? 1.5f : 0f);   // los chicos aletean más rápido
             }
-            Place();
+            Place(0f, 0f);
+        }
+
+        static void Setup(MeshRenderer r, Material m)
+        {
+            r.sharedMaterial = m;
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            r.receiveShadows = false;
         }
 
         public override bool OnTap(Ray ray)
@@ -59,17 +85,21 @@ namespace CentroInnovacion
         {
             if (school == null) return;
             school.Update(dt, calm);
-            Place();
+            Place(dt, calm);
         }
 
-        void Place()
+        void Place(float dt, float calm)
         {
+            // Aleteo: la cola oscila y el cuerpo responde un poco al revés (más lento en modo calma).
+            float slow = 1f - 0.5f * Mathf.Clamp01(calm);
             for (int i = 0; i < fish.Length; i++)
             {
+                phase[i] += dt * freq[i] * slow * Mathf.PI * 2f;
                 fish[i].position = LayoutSpace.ToWorld(school.X[i], school.Z[i], school.Y[i]);
                 float h = school.Heading[i] * Mathf.Deg2Rad;
                 var dir = new Vector3(Mathf.Cos(h), 0f, -Mathf.Sin(h));   // planta -> mundo: Z invertida
-                fish[i].rotation = Quaternion.LookRotation(dir);
+                fish[i].rotation = Quaternion.LookRotation(dir) * Quaternion.Euler(0f, -5f * Mathf.Sin(phase[i] - 0.7f), 0f);
+                tails[i].localRotation = Quaternion.Euler(0f, 26f * Mathf.Sin(phase[i]), 0f);
             }
         }
     }

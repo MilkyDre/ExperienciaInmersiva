@@ -40,12 +40,16 @@ namespace CentroInnovacion
             settings.agentSlope = 30f;
             filter = new NavMeshQueryFilter { agentTypeID = settings.agentTypeID, areaMask = NavMesh.AllAreas };
 
-            var surface = gameObject.AddComponent<NavMeshSurface>();
-            surface.agentTypeID = settings.agentTypeID;
-            surface.collectObjects = CollectObjects.All;
-            surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
-            surface.layerMask = ~0;
-            surface.BuildNavMesh();
+            // Se hornea con NavMeshBuilder y ESTE struct de ajustes. NavMeshSurface vuelve a leer los ajustes
+            // por agentTypeID y recibía los de fábrica (radio 0,5 m, alto 2 m): con eso los vanos de 1,8 m bajo
+            // dinteles a 2,1 m quedaban cerrados y no se podía salir de la sala caminando.
+            var sources = new System.Collections.Generic.List<NavMeshBuildSource>();
+            var worldBounds = new Bounds(Vector3.zero, new Vector3(1000f, 200f, 1000f));
+            NavMeshBuilder.CollectSources(worldBounds, ~0, NavMeshCollectGeometry.PhysicsColliders, 0,
+                new System.Collections.Generic.List<NavMeshBuildMarkup>(), sources);
+            var data = NavMeshBuilder.BuildNavMeshData(settings, sources, worldBounds, Vector3.zero, Quaternion.identity);
+            if (data != null) NavMesh.AddNavMeshData(data);
+            else Debug.LogError("[Centro Innovación] No se pudo hornear el NavMesh de la exploración libre.");
 
             var player = new GameObject("Jugador");
             player.transform.SetParent(transform, false);
