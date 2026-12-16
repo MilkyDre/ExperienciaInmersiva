@@ -62,9 +62,10 @@
 .free { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
 .free-hint { position: absolute; left: 60px; top: 60px; max-width: 1700px; font-size: 40px; color: rgb(255, 255, 255); white-space: normal; background-color: rgba(8, 20, 28, 0.7); padding: 18px 36px; border-radius: 28px; }
 .free-exit { position: absolute; right: 60px; top: 60px; }
-.free-bottom { position: absolute; left: 0; right: 0; bottom: 60px; align-items: center; }
+/* Mapa en la esquina inferior derecha: el centro queda libre para hacer clic en el piso */
+.free-bottom { position: absolute; right: 60px; bottom: 60px; align-items: flex-end; }
 .minimap-card { padding: 20px; background-color: rgba(10, 26, 36, 0.9); border-radius: 36px; align-items: center; }
-.minimap-room { font-size: 40px; -unity-font-style: bold; color: rgb(255, 255, 255); margin-right: 32px; }
+.minimap-room { font-size: 36px; -unity-font-style: bold; color: rgb(255, 255, 255); margin-right: 28px; max-width: 960px; white-space: normal; flex-shrink: 1; }
 .minimap-header { flex-direction: row; align-items: center; justify-content: center; margin-bottom: 10px; }
 .minimap-label { position: absolute; width: 90px; height: 48px; font-size: 34px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(10, 24, 32); }
 .minimap-label-dark { color: rgb(255, 255, 255); }
@@ -72,7 +73,7 @@
 /* Hito 4: timón de la sala del barco */
 .helm { position: absolute; bottom: 40px; width: 700px; align-items: center; padding: 20px; background-color: rgba(10, 26, 36, 0.55); border-radius: 44px; }
 .helm-left { left: 960px; }
-.helm-right { right: 60px; }
+.helm-right { right: 60px; bottom: 580px; }
 .helm-caption { font-size: 44px; -unity-font-style: bold; color: rgb(255, 255, 255); margin-bottom: 10px; }
 
 /* Hito 5: pista al entrar a una sala inmersiva */
@@ -81,3 +82,10 @@
 /* Hito 7: modo calma */
 .btn-calm { margin-right: 24px; }
 .btn-active { background-color: rgb(46, 125, 96); }
+
+/* Círculo que sigue al mouse (kiosco en PC): ayuda a no perder la flecha */
+.cursor-ring { position: absolute; width: 96px; height: 96px; margin-left: -48px; margin-top: -48px; border-radius: 48px; border-width: 7px; border-color: rgb(255, 199, 51); background-color: rgba(255, 199, 51, 0.16); }
+.cursor-ring-dot { position: absolute; left: 38px; top: 38px; width: 6px; height: 6px; border-radius: 3px; background-color: rgb(255, 199, 51); }
+.cursor-ring-ui { border-color: rgb(255, 255, 255); background-color: rgba(255, 255, 255, 0.12); }
+.cursor-ring-press { width: 76px; height: 76px; margin-left: -38px; margin-top: -38px; border-radius: 38px; background-color: rgba(255, 199, 51, 0.38); }
+.cursor-ring-press .cursor-ring-dot { left: 28px; top: 28px; }

@@ -21,7 +21,7 @@ namespace CentroInnovacion
         TourPath path;
         NavMeshAgent agent;
         NavMeshQueryFilter filter;
-        Transform marker;
+        Transform marker, hover;
         float yaw, pitch, fov;
         bool active;
 
@@ -67,12 +67,32 @@ namespace CentroInnovacion
             m.transform.SetParent(transform, false);
             marker = m.transform;
             marker.gameObject.SetActive(false);
+
+            // Vista previa con el mouse: un disco tenue en el piso donde caminaría el clic.
+            var h = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            h.name = "MarcadorHover";
+            Destroy(h.GetComponent<Collider>());
+            // Lit transparente (la misma variante que usa el vidrio, así que existe en el kiosco).
+            var hm = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            hm.SetColor("_BaseColor", new Color(1f, 0.85f, 0.4f, 0.5f));
+            hm.EnableKeyword("_EMISSION"); hm.SetColor("_EmissionColor", new Color(1f, 0.78f, 0.2f) * 0.8f);
+            hm.SetFloat("_Surface", 1f); hm.SetFloat("_Blend", 0f);
+            hm.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            hm.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            hm.SetInt("_ZWrite", 0);
+            hm.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            hm.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+            var hr = h.GetComponent<Renderer>(); hr.sharedMaterial = hm; hr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            h.transform.SetParent(transform, false);
+            h.transform.localScale = new Vector3(0.38f, 0.004f, 0.38f);
+            hover = h.transform;
+            hover.gameObject.SetActive(false);
         }
 
         public void SetActive(bool value)
         {
             active = value;
-            if (!value) { if (agent.enabled) agent.ResetPath(); agent.enabled = false; marker.gameObject.SetActive(false); }
+            if (!value) { if (agent.enabled) agent.ResetPath(); agent.enabled = false; marker.gameObject.SetActive(false); hover.gameObject.SetActive(false); }
         }
 
         /// <summary>Coloca al visitante en la parada de una sala, mirando en el sentido del recorrido.</summary>
@@ -119,6 +139,11 @@ namespace CentroInnovacion
 
             if (input.Tap && !tapConsumed) WalkTo(input.TapPosition);
 
+            Vector3 dest = Vector3.zero;
+            bool showHover = input.HoverValid && !lockLook && Destination(input.HoverPosition, out dest);
+            if (showHover) hover.position = dest + Vector3.up * 0.008f;
+            hover.gameObject.SetActive(showHover);
+
             if (marker.gameObject.activeSelf)
             {
                 float s = 0.5f + 0.08f * Mathf.Sin(Time.time * 6f);
@@ -134,16 +159,27 @@ namespace CentroInnovacion
 
         void WalkTo(Vector2 screenPos)
         {
-            RaycastHit rh;
-            if (!Physics.Raycast(cam.ScreenPointToRay(screenPos), out rh, 80f)) return;
-            NavMeshHit nh;
-            // Si se toca un muro, camina hasta el piso más cercano frente a él.
-            if (!NavMesh.SamplePosition(rh.point, out nh, 1.5f, filter)) return;
-            if (agent.SetDestination(nh.position))
+            Vector3 dest = Vector3.zero;
+            if (!Destination(screenPos, out dest)) return;
+            if (agent.SetDestination(dest))
             {
-                marker.position = nh.position + Vector3.up * 0.01f;
+                marker.position = dest + Vector3.up * 0.01f;
                 marker.gameObject.SetActive(true);
             }
+        }
+
+        /// <summary>Punto del NavMesh al que llevaría un toque en esa posición de pantalla.</summary>
+        bool Destination(Vector2 screenPos, out Vector3 dest)
+        {
+            dest = Vector3.zero;
+            RaycastHit rh;
+            // Sin triggers: los volúmenes de sala no deben frenar el rayo.
+            if (!Physics.Raycast(cam.ScreenPointToRay(screenPos), out rh, 80f, ~0, QueryTriggerInteraction.Ignore)) return false;
+            NavMeshHit nh;
+            // Si se toca un muro, camina hasta el piso más cercano frente a él.
+            if (!NavMesh.SamplePosition(rh.point, out nh, 1.5f, filter)) return false;
+            dest = nh.position;
+            return true;
         }
 
         void ApplyCamera(bool snap)

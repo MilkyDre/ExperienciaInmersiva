@@ -24,6 +24,12 @@ namespace CentroInnovacion
         RoomInfoPanel panel;
         Button motionButton, calmButton, mapToggle;
         bool mapMinimized;
+        VisualElement cursorRing;
+        Vector2 lastMouse;
+        float lastMouseMove = -100f;
+
+        /// <summary>Segundos sin mover el mouse tras los que se oculta el círculo (en pantalla táctil no aparece).</summary>
+        public float cursorHideSeconds = 10f;
         bool reduceMotion, calmOn;
         VisualElement helm;
         Label toast;
@@ -101,7 +107,7 @@ namespace CentroInnovacion
             mapToggle = new Button(() => SetMapMinimized(!mapMinimized));
             mapToggle.AddToClassList("btn"); mapToggle.AddToClassList("btn-small"); mapToggle.AddToClassList("btn-toggle");
             cardHeader.Add(freeRoom); cardHeader.Add(mapToggle);
-            miniMap = new MiniMap(layout, path, 1900f, 530f);
+            miniMap = new MiniMap(layout, path, 1300f, 363f);   // esquina inferior derecha
             miniMap.StopTapped += i => MiniMapStopTapped?.Invoke(i);
             card.Add(cardHeader); card.Add(miniMap); freeBottom.Add(card);
             SetMapMinimized(false);
@@ -139,7 +145,37 @@ namespace CentroInnovacion
             fade = new VisualElement(); fade.AddToClassList("fade"); fade.pickingMode = PickingMode.Ignore;
             root.Add(fade);
 
+            // Círculo que sigue al mouse (encima del fundido): en un PC la flecha se pierde en la escena.
+            cursorRing = new VisualElement(); cursorRing.AddToClassList("cursor-ring"); cursorRing.pickingMode = PickingMode.Ignore;
+            var dot = new VisualElement(); dot.AddToClassList("cursor-ring-dot"); dot.pickingMode = PickingMode.Ignore;
+            cursorRing.Add(dot);
+            cursorRing.style.display = DisplayStyle.None;
+            root.Add(cursorRing);
+
             ShowBanner(null);
+        }
+
+        void Update()
+        {
+            if (cursorRing == null || doc == null) return;
+            var mouse = UnityEngine.InputSystem.Mouse.current;
+            var panel = doc.rootVisualElement.panel;
+            bool touching = UnityEngine.InputSystem.Touchscreen.current != null && UnityEngine.InputSystem.Touchscreen.current.primaryTouch.press.isPressed;
+            if (mouse == null || panel == null || touching) { cursorRing.style.display = DisplayStyle.None; lastMouseMove = -100f; return; }
+
+            Vector2 mp = mouse.position.ReadValue();
+            bool pressed = mouse.leftButton.isPressed;
+            if ((mp - lastMouse).sqrMagnitude > 1f || pressed) lastMouseMove = Time.unscaledTime;
+            lastMouse = mp;
+            bool inside = mp.x >= 0 && mp.y >= 0 && mp.x <= Screen.width && mp.y <= Screen.height;
+            bool show = inside && Time.unscaledTime - lastMouseMove < cursorHideSeconds;
+            cursorRing.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!show) return;
+
+            var p = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(mp.x, Screen.height - mp.y));
+            cursorRing.style.left = p.x; cursorRing.style.top = p.y;
+            cursorRing.EnableInClassList("cursor-ring-press", pressed);
+            cursorRing.EnableInClassList("cursor-ring-ui", IsOverUI(mp));   // blanco sobre botones, ámbar sobre la escena
         }
 
         public void ShowAttract(bool visible)

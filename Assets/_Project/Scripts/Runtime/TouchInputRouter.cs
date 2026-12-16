@@ -30,7 +30,12 @@ namespace CentroInnovacion
         public bool PointerEnded { get; private set; }
         public Vector2 PointerPosition { get; private set; }
 
-        readonly GestureRecognizer recognizer = new GestureRecognizer { SlopPixels = 40f };
+        // Mouse sobre la escena (no sobre la interfaz) y sin botón apretado: para la vista previa de destino en el piso.
+        public bool HoverValid { get; private set; }
+        public Vector2 HoverPosition { get; private set; }
+
+        // 0,6 s: un clic de mouse sin apuro también cuenta como toque (antes 0,35 s y muchos clics no caminaban).
+        readonly GestureRecognizer recognizer = new GestureRecognizer { SlopPixels = 40f, TapMaxSeconds = 0.6f };
         readonly List<TouchSample> samples = new List<TouchSample>();
         readonly HashSet<int> blocked = new HashSet<int>();
         bool mouseBlocked;
@@ -58,9 +63,13 @@ namespace CentroInnovacion
             var mouse = Mouse.current;
             bool mouseUsable = mouse != null && Time.unscaledTime - lastTouchTime > 0.5f;
             float wheel = 0f;
+            HoverValid = false;
             if (mouseUsable)
             {
                 Vector2 mp = mouse.position.ReadValue();
+                HoverPosition = mp;
+                HoverValid = !mouse.leftButton.isPressed && mp.x >= 0 && mp.y >= 0 && mp.x <= Screen.width && mp.y <= Screen.height
+                             && !(IsOverUi != null && IsOverUi(mp));
                 bool down = mouse.leftButton.wasPressedThisFrame, up = mouse.leftButton.wasReleasedThisFrame, held = mouse.leftButton.isPressed;
                 if (down && IsOverUi != null && IsOverUi(mp)) mouseBlocked = true;
                 if (!mouseBlocked && (down || held || up)) samples.Add(new TouchSample(-1, mp.x, mp.y, down, up));
