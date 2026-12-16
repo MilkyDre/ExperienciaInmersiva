@@ -25,6 +25,11 @@ namespace CentroInnovacion
 
         public void Setup()
         {
+            var taskLights = GameObject.Find("IluminacionDeTrabajo");
+            if (taskLights != null)
+                foreach (var light in taskLights.GetComponentsInChildren<Light>())
+                    light.GetUniversalAdditionalLightData().additionalLightsShadowResolutionTier =
+                        UniversalAdditionalLightData.AdditionalLightsShadowResolutionTierMedium;
             if (postFx != null && postFx.profile != null)
             {
                 postFx.profile.TryGet(out color);

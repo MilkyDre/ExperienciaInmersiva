@@ -260,6 +260,25 @@ namespace CentroInnovacion.Core
     /// <summary>Dónde está cada persona en cada instante. Puro y determinista: el Runtime solo lo dibuja.</summary>
     public static class PeopleSim
     {
+        /// <summary>Avanza hasta una vuelta ya poblada, conservando los desfases seguros del plan.</summary>
+        public static float OccupiedStartTime(PeoplePlan plan, TourPath path, float offset)
+        {
+            if (plan.groups.Count == 0 || plan.Period <= 0f) return 0f;
+            float start = plan.groups.Max(g => g.startTime) + Math.Max(0f, offset);
+            float best = start;
+            int bestCount = -1;
+            for (float t = start; t < start + plan.Period; t += 1f)
+            {
+                int count = 0;
+                foreach (var g in plan.groups)
+                    for (int m = 0; m < g.members.Count; m++)
+                        if (Pose(plan, path, g.id, m, t).visible) count++;
+                if (count > bestCount) { bestCount = count; best = t; }
+                if (count == plan.groups.Sum(g => g.members.Count)) break;
+            }
+            return best;
+        }
+
         static float Smooth(float k) { k = Math.Max(0f, Math.Min(1f, k)); return k * k * (3f - 2f * k); }
 
         public static PersonPose Pose(PeoplePlan plan, TourPath path, int group, int member, float time)

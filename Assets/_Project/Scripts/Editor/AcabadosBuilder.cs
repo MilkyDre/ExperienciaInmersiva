@@ -165,7 +165,11 @@ namespace CentroInnovacion.Editor
         // ---- Materiales ---------------------------------------------------------------------------------------
 
         static Material WallMat() { return BarcoBuilder.LitMat("Acab_Pared", new Color(0.96f, 0.95f, 0.93f), 0.1f, 0f, WallTex()); }
-        static Material PillarMat() { return BarcoBuilder.LitMat("Acab_Pilar", new Color(0.62f, 0.64f, 0.66f), 0.12f, 0f, WallTex()); }
+        static Material PillarMat() { return Architectural("concrete_panels") ?? BarcoBuilder.LitMat("Acab_Pilar", new Color(0.62f, 0.64f, 0.66f), 0.12f, 0f, WallTex()); }
+        static Material Architectural(string set)
+        {
+            return AssetDatabase.LoadAssetAtPath<Material>("Assets/Textures/CentroCoquimbo/" + set + "/Mat_" + set + ".mat");
+        }
         static Material CeilingMat(string name, float v) { return BarcoBuilder.LitMat(name, new Color(v, v, v), 0.1f, 0f, CeilingTex()); }
         internal static Material WoodSlatsMat() { return BarcoBuilder.LitMat("Acab_Listones", Color.white, 0.25f, 0f, SlatsTex()); }
         internal static Material AcousticMat() { return BarcoBuilder.LitMat("Acab_Acustico", Color.white, 0.05f, 0f, AcousticTex()); }
@@ -181,7 +185,7 @@ namespace CentroInnovacion.Editor
                 case Lighting.Passage: return BarcoBuilder.LitMat("Acab_Piso_pasillo", new Color(0.78f, 0.90f, 0.80f), 0.35f, 0f, TileTex());
                 case "servicio": return BarcoBuilder.LitMat("Acab_Piso_servicio", new Color(0.86f, 0.79f, 0.66f), 0.3f, 0f, TileTex());
                 case "nucleo": return BarcoBuilder.LitMat("Acab_Piso_nucleo", new Color(0.89f, 0.83f, 0.69f), 0.3f, 0f, TileTex());
-                default: return BarcoBuilder.LitMat("Acab_Piso_claro", new Color(0.92f, 0.94f, 0.96f), 0.4f, 0f, TileTex());
+                default: return Architectural("large_grey_tiles") ?? BarcoBuilder.LitMat("Acab_Piso_claro", new Color(0.92f, 0.94f, 0.96f), 0.4f, 0f, TileTex());
             }
         }
 
@@ -382,6 +386,7 @@ namespace CentroInnovacion.Editor
                 if (v.Count > 60000) m.indexFormat = IndexFormat.UInt32;
                 m.SetVertices(v); m.SetNormals(n); m.SetUVs(0, uv); m.SetTriangles(t, 0);
                 m.RecalculateBounds();
+                m.RecalculateTangents();
                 return m;
             }
         }

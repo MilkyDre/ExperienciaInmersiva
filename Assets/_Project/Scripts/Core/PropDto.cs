@@ -30,5 +30,6 @@ namespace CentroInnovacion.Core
         public float x, z, y, range, intensity, spotAngle, floorRadius;
         public float panelW, panelD;
         public string lighting;
+        public float temperature = 4000f;
     }
 }

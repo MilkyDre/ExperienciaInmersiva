@@ -915,6 +915,23 @@
    "y": 0.74,
    "prefab": "binder_notebook_cerrada",
    "note": "carpeta sobre la mesa de mentoría (Poly Haven)"
-  }
+  },
+  {"room":0,"kind":"portatil","x":3.7,"z":7.95,"w":0.652,"d":0.486,"h":0.543,"rot":180,"y":1.1,"prefab":"classic_laptop","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":0,"kind":"bloc","x":4.4,"z":7.8,"w":0.211,"d":0.291,"h":0.011,"rot":8,"y":1.1,"prefab":"office_notepads_a4","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":0,"kind":"planta","x":5.25,"z":7.85,"w":0.168,"d":0.185,"h":0.268,"rot":0,"y":1.1,"prefab":"potted_plant_04","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":0,"kind":"mesa_auxiliar","x":1.7,"z":7.45,"w":0.301,"d":0.301,"h":0.418,"rot":0,"y":0,"prefab":"WoodenTable_02","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":1,"kind":"asiento","x":17.55,"z":8.3,"w":0.821,"d":0.987,"h":1.023,"rot":180,"y":0,"prefab":"modern_arm_chair_01","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":2,"kind":"planta","x":19.1,"z":5.3,"w":0.702,"d":0.658,"h":0.842,"rot":0,"y":0,"prefab":"potted_plant_02","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":3,"kind":"repisa","x":30.8,"z":8.15,"w":0.594,"d":0.503,"h":2.142,"rot":0,"y":0,"prefab":"steel_frame_shelves_02","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":10,"kind":"planta","x":19.7,"z":9.85,"w":0.702,"d":0.658,"h":0.842,"rot":0,"y":0,"prefab":"potted_plant_02","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":11,"kind":"repisa","x":30,"z":13.2,"w":0.594,"d":0.503,"h":2.142,"rot":0,"y":0,"prefab":"steel_frame_shelves_02","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":11,"kind":"bloc","x":27.05,"z":9.6,"w":0.224,"d":0.308,"h":0.011,"rot":0,"y":0.9,"prefab":"office_notepads_bloc_amarillo","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":12,"kind":"herramientas","x":32.4,"z":13.1,"w":0.401,"d":0.293,"h":0.348,"rot":0,"y":0.9,"prefab":"metal_toolbox","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":12,"kind":"carpeta","x":36.45,"z":13.12,"w":0.366,"d":0.2,"h":0.018,"rot":0,"y":0.9,"prefab":"binder_notebook_abierta","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":12,"kind":"taburete","x":36.7,"z":12.15,"w":0.484,"d":0.486,"h":0.751,"rot":0,"y":0,"prefab":"bar_chair_round_01","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":13,"kind":"carpeta","x":39.1,"z":2.65,"w":0.366,"d":0.2,"h":0.018,"rot":0,"y":0.39,"prefab":"binder_notebook_abierta","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":13,"kind":"planta","x":39.6,"z":2.6,"w":0.168,"d":0.185,"h":0.268,"rot":0,"y":0.39,"prefab":"potted_plant_04","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":14,"kind":"mesa_cafe","x":43.8,"z":13.1,"w":1.202,"d":0.601,"h":0.391,"rot":0,"y":0,"prefab":"modern_coffee_table_01","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"},
+  {"room":14,"kind":"planta","x":41,"z":4.2,"w":0.702,"d":0.658,"h":0.842,"rot":0,"y":0,"prefab":"potted_plant_02","note":"Ambientaci\u00F3n: equipamiento y detalles de uso cotidiano"}
  ]
 }

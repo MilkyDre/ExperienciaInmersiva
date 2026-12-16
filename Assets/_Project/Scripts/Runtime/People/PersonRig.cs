@@ -39,7 +39,30 @@ namespace CentroInnovacion
             head.localPosition = new Vector3(0f, leg + torso + 0.01f * h, 0f);
             var skin = PeoplePalette.Skin[look.skin % PeoplePalette.Skin.Length];
             var hair = PeoplePalette.Hair[look.hair % PeoplePalette.Hair.Length];
+            var shoe = new Color(0.10f, 0.12f, 0.14f);
+            foreach (var foot in new[] { legL, legR })
+                Part("Calzado", PrimitiveType.Cube, foot, new Vector3(0f, -leg + 0.025f * h, 0.025f * h),
+                    new Vector3(0.09f * h, 0.05f * h, 0.15f * h), shoe, baseMat);
+            foreach (var hand in new[] { armL, armR })
+                Part("Mano", PrimitiveType.Sphere, hand, new Vector3(0f, -arm, 0f),
+                    new Vector3(0.052f * h, 0.075f * h, 0.045f * h), skin, baseMat);
             Part("Cráneo", PrimitiveType.Sphere, head, new Vector3(0f, headD * 0.55f, 0f), new Vector3(headD * 0.9f, headD, headD), skin, baseMat);
+            Part("Nariz", PrimitiveType.Sphere, head, new Vector3(0f, headD * 0.53f, headD * 0.47f),
+                new Vector3(headD * 0.14f, headD * 0.20f, headD * 0.18f), skin, baseMat);
+            foreach (float side in new[] { -1f, 1f })
+            {
+                Part("Ojo", PrimitiveType.Sphere, head, new Vector3(side * headD * 0.19f, headD * 0.66f, headD * 0.44f),
+                    new Vector3(headD * 0.065f, headD * 0.065f, headD * 0.045f), shoe, baseMat);
+                Part("Oreja", PrimitiveType.Sphere, head, new Vector3(side * headD * 0.44f, headD * 0.53f, 0f),
+                    new Vector3(headD * 0.16f, headD * 0.25f, headD * 0.16f), skin, baseMat);
+            }
+            if (look.adult)
+            {
+                Part("Cordón credencial", PrimitiveType.Cube, body, new Vector3(0f, leg + torso * 0.72f, 0.075f * h),
+                    new Vector3(0.012f * h, 0.12f * h, 0.008f * h), new Color(0.12f, 0.48f, 0.52f), baseMat);
+                Part("Credencial", PrimitiveType.Cube, body, new Vector3(0f, leg + torso * 0.48f, 0.08f * h),
+                    new Vector3(0.055f * h, 0.075f * h, 0.008f * h), new Color(0.93f, 0.93f, 0.88f), baseMat);
+            }
             Part("Cuello", PrimitiveType.Cylinder, body, new Vector3(0f, leg + torso, 0f), new Vector3(0.05f * h, 0.02f * h, 0.05f * h), skin, baseMat);
             switch (look.hairStyle % 4)
             {
@@ -98,7 +121,8 @@ namespace CentroInnovacion
             legL.localRotation = Quaternion.Euler(Mathf.Sin(phase) * swing, 0f, 0f);
             legR.localRotation = Quaternion.Euler(-Mathf.Sin(phase) * swing, 0f, 0f);
             bob = Mathf.Abs(Mathf.Sin(phase)) * 0.02f * h * walk;
-            body.localPosition = new Vector3(0f, bob, 0f);
+            float breath = Mathf.Sin(time * 1.5f) * 0.002f * h * (1f - walk);
+            body.localPosition = new Vector3(0f, bob + breath, 0f);
 
             // Actividad: brazos y cabeza van hacia su meta con suavizado (nunca saltan).
             float aL = Mathf.Sin(phase) * armSwing, aR = -Mathf.Sin(phase) * armSwing, hd = 0f;
@@ -118,7 +142,7 @@ namespace CentroInnovacion
             armLNow = Mathf.Lerp(armLNow, armLTarget, k); armRNow = Mathf.Lerp(armRNow, armRTarget, k); headNow = Mathf.Lerp(headNow, headTarget, k);
             armL.localRotation = Quaternion.Euler(-armLNow, 0f, 4f);
             armR.localRotation = Quaternion.Euler(-armRNow, 0f, -4f);
-            head.localRotation = Quaternion.Euler(headNow, 0f, 0f);
+            head.localRotation = Quaternion.Euler(headNow, Mathf.Sin(time * 0.43f) * 7f * (1f - walk), 0f);
         }
     }
 }

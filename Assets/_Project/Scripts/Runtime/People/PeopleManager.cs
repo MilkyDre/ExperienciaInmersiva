@@ -28,9 +28,12 @@ namespace CentroInnovacion
 
         public void Setup(LayoutDto layout, TourPath tourPath, Camera camera)
         {
-            path = tourPath; cam = camera; time = startOffsetSeconds;
+            foreach (var rig in rigs) if (rig != null) Destroy(rig.gameObject);
+            rigs.Clear(); ids.Clear();
+            path = tourPath; cam = camera;
             var props = JsonUtility.FromJson<PropsFile>(propsJson.text);
             plan = PeoplePlanner.Plan(layout, path, props, groups);
+            time = PeopleSim.OccupiedStartTime(plan, path, startOffsetSeconds);
             foreach (var i in PeopleValidator.Validate(layout, path, props, plan))
                 if (i.Severity == Severity.Error) Debug.LogError("[Personas] " + i);
 
@@ -44,6 +47,7 @@ namespace CentroInnovacion
                     go.SetActive(false);
                     rigs.Add(rig); ids.Add(new[] { g.id, m });
                 }
+            Tick(0f, false);
         }
 
         public void Tick(float dt, bool reduceMotion)
@@ -63,7 +67,7 @@ namespace CentroInnovacion
                     if ((new Vector2(p.x, p.z) - new Vector2(cp.x, cp.z)).magnitude < hideNearCamera) show = false;
                 }
                 if (rigs[i].gameObject.activeSelf != show) rigs[i].gameObject.SetActive(show);
-                if (show) rigs[i].Apply(pose, sdt, time);
+                if (show) rigs[i].Apply(pose, sdt, time + ids[i][0] * 1.7f + ids[i][1] * 0.63f);
             }
         }
     }

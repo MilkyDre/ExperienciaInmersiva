@@ -30,6 +30,10 @@ namespace CentroInnovacion.Editor
             urp.supportsHDR = true;
             urp.msaaSampleCount = 1;                          // con SMAA no hace falta MSAA (y cuesta mucho en 4K)
             urp.shadowDistance = 30f;
+            var lighting = new SerializedObject(urp);
+            lighting.FindProperty("m_AdditionalLightShadowsSupported").boolValue = true;
+            lighting.FindProperty("m_SoftShadowsSupported").boolValue = true;
+            lighting.ApplyModifiedPropertiesWithoutUndo();   // el techo general sigue sin sombras
             EditorUtility.SetDirty(urp);
 
             GraphicsSettings.defaultRenderPipeline = urp;

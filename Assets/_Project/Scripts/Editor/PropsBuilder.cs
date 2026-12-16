@@ -94,6 +94,7 @@ namespace CentroInnovacion.Editor
             }
 
             BuildLights(dto);
+            BuildAccentLights(dto, file);
             AssetDatabase.SaveAssets();
             Debug.Log("[Centro Innovación] Utilería: " + file.props.Count + " objetos en " + groups.Count + " salas (" + withModel + " con modelo de Blender, "
                       + withPrefab + " realistas de Poly Haven, " + (file.props.Count - withModel - withPrefab) + " como caja).");
@@ -137,7 +138,7 @@ namespace CentroInnovacion.Editor
         {
             var go = new GameObject(p.kind);
             go.transform.SetParent(parent, false);
-            go.transform.position = LayoutSpace.ToWorld(p.x, p.z, p.h / 2f);
+            go.transform.position = LayoutSpace.ToWorld(p.x, p.z, p.y + p.h / 2f);
             go.transform.rotation = Quaternion.Euler(0f, -p.rot, 0f);
             go.transform.localScale = new Vector3(p.w, p.h, p.d);
             go.AddComponent<BoxCollider>();
@@ -257,7 +258,7 @@ namespace CentroInnovacion.Editor
             var go = GameObject.CreatePrimitive(type);
             go.name = p.kind;
             go.transform.SetParent(parent, false);
-            go.transform.position = LayoutSpace.ToWorld(p.x, p.z, p.h / 2f);
+            go.transform.position = LayoutSpace.ToWorld(p.x, p.z, p.y + p.h / 2f);
             go.transform.rotation = Quaternion.Euler(0f, -p.rot, 0f);
             // El cilindro de Unity mide 2 de alto: se escala a la mitad.
             go.transform.localScale = type == PrimitiveType.Cylinder ? new Vector3(p.w, p.h / 2f, p.d) : new Vector3(p.w, p.h, p.d);
@@ -303,10 +304,44 @@ namespace CentroInnovacion.Editor
                 Object.DestroyImmediate(panel.GetComponent<Collider>());
                 panel.transform.SetParent(go.transform, false);
                 panel.transform.position = LayoutSpace.ToWorld(s.x, s.z, panelY);
+                panel.transform.rotation = Quaternion.identity;
                 panel.transform.localScale = new Vector3(s.panelW, 0.03f, s.panelD);
                 var r = panel.GetComponent<Renderer>();
                 r.sharedMaterial = panelMat; r.shadowCastingMode = ShadowCastingMode.Off;
                 GameObjectUtility.SetStaticEditorFlags(panel, StaticEditorFlags.ContributeGI);
+            }
+        }
+
+        static void BuildAccentLights(LayoutDto dto, PropsFile file)
+        {
+            var old = GameObject.Find("IluminacionDeTrabajo");
+            if (old != null) Object.DestroyImmediate(old);
+            var root = new GameObject("IluminacionDeTrabajo").transform;
+            var lens = BarcoBuilder.EmissiveMat("Foco_Lente", new Color(1f, 0.91f, 0.77f), 1.2f);
+            foreach (var s in LightPlanner.Accents(dto, file))
+            {
+                var go = new GameObject("Luz de trabajo sala " + s.roomId);
+                go.transform.SetParent(root, false);
+                go.transform.position = LayoutSpace.ToWorld(s.x, s.z, s.y);
+                go.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+                var light = go.AddComponent<Light>();
+                light.type = LightType.Spot;
+                light.spotAngle = s.spotAngle;
+                light.innerSpotAngle = s.spotAngle * 0.55f;
+                light.range = s.range; light.intensity = s.intensity;
+                light.color = Color.white; light.useColorTemperature = true; light.colorTemperature = s.temperature;
+                light.shadows = LightShadows.Soft;
+                light.shadowBias = 0.025f; light.shadowNormalBias = 0.12f;
+                light.shadowResolution = LightShadowResolution.Medium;
+                light.lightmapBakeType = LightmapBakeType.Realtime;
+                if (s.panelW <= 0f) continue; // las colgantes ya tienen su modelo
+                var fixture = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                fixture.name = "Foco empotrado";
+                Object.DestroyImmediate(fixture.GetComponent<Collider>());
+                fixture.transform.SetParent(root, false);
+                fixture.transform.position = LayoutSpace.ToWorld(s.x, s.z, dto.shell.clearHeight - 0.025f);
+                fixture.transform.localScale = new Vector3(0.12f, 0.03f, 0.12f);
+                fixture.GetComponent<Renderer>().sharedMaterial = lens;
             }
         }
 

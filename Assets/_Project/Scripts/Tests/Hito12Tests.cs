@@ -29,6 +29,27 @@ namespace CentroInnovacion.Tests
         }
 
         [Test]
+        public void LucesDeTrabajo_ConosDentroDeLaSalaYSinIluminarSalasOscuras()
+        {
+            var d = Layout();
+            var lights = LightPlanner.Accents(d, Props());
+            Assert.IsNotEmpty(lights);
+            Assert.LessOrEqual(lights.Count, 8, "Mantener acotado el coste de sombras en el kiosco");
+            foreach (var light in lights)
+            {
+                var room = d.rooms.First(r => r.id == light.roomId);
+                Assert.AreNotEqual(Lighting.Dark, room.lighting);
+                Assert.AreNotEqual(Lighting.Natural, room.lighting);
+                Assert.IsTrue(room.rects.Any(r => light.x - light.floorRadius > r.x0 && light.x + light.floorRadius < r.x1
+                    && light.z - light.floorRadius > r.z0 && light.z + light.floorRadius < r.z1));
+                Assert.That(light.y, Is.InRange(0.1f, d.shell.clearHeight));
+                Assert.That(light.temperature, Is.InRange(3000f, 4500f));
+                float radius = light.y * Mathf.Tan(light.spotAngle * Mathf.Deg2Rad / 2f);
+                Assert.AreEqual(light.floorRadius, radius, 0.001f);
+            }
+        }
+
+        [Test]
         public void PropValidator_SobreLaMesaYColgandoSiPeroNoAtravesandoElTecho()
         {
             var d = Layout();

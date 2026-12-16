@@ -133,6 +133,34 @@ namespace CentroInnovacion.Core
         public const float Cell = 3.2f;
         public const float CeilingY = 3.0f;
 
+        /// <summary>Luz localizada bajo lámparas y sobre mesas; el cono queda dentro de la sala.</summary>
+        public static List<LightSpot> Accents(LayoutDto d, PropsFile props)
+        {
+            var result = new List<LightSpot>();
+            foreach (var p in props.props)
+            {
+                bool pendant = p.kind == "lampara_techo";
+                bool work = p.kind == "mesa_tablets" || p.kind == "mesa_robots";
+                if (!pendant && !work) continue;
+                var room = d.rooms.First(r => r.id == p.room);
+                if (room.lighting == Lighting.Dark || room.lighting == Lighting.Natural) continue;
+                var rect = room.rects.First(q => p.x >= q.x0 && p.x <= q.x1 && p.z >= q.z0 && p.z <= q.z1);
+                float y = pendant ? p.y - 0.04f : d.shell.clearHeight - 0.16f;
+                float wall = Math.Min(Math.Min(p.x - rect.x0, rect.x1 - p.x), Math.Min(p.z - rect.z0, rect.z1 - p.z));
+                float radius = Math.Min(1.3f, wall - 0.18f);
+                if (radius <= 0.1f || y <= 0f) continue;
+                result.Add(new LightSpot {
+                    roomId = p.room, x = p.x, z = p.z, y = y,
+                    floorRadius = radius, spotAngle = 2f * (float)(Math.Atan(radius / y) * 180 / Math.PI),
+                    range = (float)Math.Sqrt(y * y + radius * radius) + 0.15f,
+                    intensity = p.room == 0 ? 2.4f : 3.5f,
+                    temperature = p.room == 0 ? 3000f : 4200f,
+                    lighting = room.lighting, panelW = pendant ? 0f : 0.12f
+                });
+            }
+            return result;
+        }
+
         public static List<LightSpot> Plan(LayoutDto d)
         {
             var list = new List<LightSpot>();

@@ -42,6 +42,12 @@ static class Hito6Checks
         foreach (var i in issues) Console.WriteLine(i);
         Check(!issues.Any(i => i.Severity == Severity.Error), "personas: grupos completos, variados, sin atravesar muros ni utilería, sin saltos ni cruces");
         Check(plan.spots.Where(s => s.HasDwell).All(s => s.slots.Count >= 6), "personas: cada detención tiene lugar para guía y 5 niños");
+        float occupied = PeopleSim.OccupiedStartTime(plan, path, 70f);
+        Check(plan.groups.All(g => g.members.Select((m, i) => PeopleSim.Pose(plan, path, g.id, i, occupied)).All(p => p.visible)),
+              "centro habitado: todos los grupos están presentes desde el inicio");
+        var leaders = plan.groups.Select(g => PeopleSim.Pose(plan, path, g.id, 0, occupied)).ToList();
+        Check(leaders.Select(p => RoomLocator.RoomAt(layout, p.x, p.z)?.id ?? -1).Distinct().Count() > 1,
+              "centro habitado: visitantes distribuidos en diferentes salas");
 
         // Determinismo y progreso.
         var a = PeopleSim.Pose(plan, path, 0, 0, 40f); var b = PeopleSim.Pose(plan, path, 0, 0, 40f);

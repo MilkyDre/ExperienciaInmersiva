@@ -37,6 +37,10 @@ namespace CentroInnovacion
 
         void Start()
         {
+#if UNITY_EDITOR
+            // EditorOnly se elimina del build, pero Unity lo sigue dibujando en Play.
+            foreach (var guide in GameObject.FindGameObjectsWithTag("EditorOnly")) guide.SetActive(false);
+#endif
             layout = JsonUtility.FromJson<LayoutDto>(layoutJson.text);
             info = JsonUtility.FromJson<RoomInfoFile>(roomInfoJson.text);
             foreach (var r in layout.rooms) names[r.id] = r.name;

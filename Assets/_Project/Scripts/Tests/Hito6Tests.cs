@@ -34,6 +34,20 @@ namespace CentroInnovacion.Tests
         }
 
         [Test]
+        public void InicioHabitado_GruposVisiblesEnDiferentesSalas()
+        {
+            var d = Layout(); var path = TourPlanner.Build(d);
+            var plan = PeoplePlanner.Plan(d, path, Props());
+            float time = PeopleSim.OccupiedStartTime(plan, path, 70f);
+            foreach (var g in plan.groups)
+                for (int m = 0; m < g.members.Count; m++)
+                    Assert.IsTrue(PeopleSim.Pose(plan, path, g.id, m, time).visible);
+            var rooms = plan.groups.Select(g => PeopleSim.Pose(plan, path, g.id, 0, time))
+                .Select(p => RoomLocator.RoomAt(d, p.x, p.z)?.id ?? -1).Distinct();
+            Assert.Greater(rooms.Count(), 1);
+        }
+
+        [Test]
         public void Simulacion_EsDeterminista()
         {
             var d = Layout(); var path = TourPlanner.Build(d);
