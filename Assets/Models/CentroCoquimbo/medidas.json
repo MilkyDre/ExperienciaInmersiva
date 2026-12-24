@@ -1,0 +1,275 @@
+{
+ "nota": "Medidas reales de Poly Haven en mm (dimensions de la API), para verificar la escala de cada prefab.",
+ "modelos": [
+  {
+   "id": "modern_arm_chair_01",
+   "grupo": "mobiliario",
+   "nombre": "Modern Arm Chair 01",
+   "mm": [
+    820.3444182872772,
+    986.5616858005524,
+    1022.8520567470696
+   ]
+  },
+  {
+   "id": "SchoolChair_01",
+   "grupo": "mobiliario",
+   "nombre": "School Chair 01",
+   "mm": [
+    565.8532977104187,
+    675.2548813819885,
+    1006.035539903678
+   ]
+  },
+  {
+   "id": "bar_chair_round_01",
+   "grupo": "mobiliario",
+   "nombre": "Bar Chair Round 01",
+   "mm": [
+    483.1501990556717,
+    485.99570989608765,
+    750.5484623070515
+   ]
+  },
+  {
+   "id": "metal_office_desk",
+   "grupo": "mobiliario",
+   "nombre": "Metal Office Desk",
+   "mm": [
+    2000.0003576278687,
+    947.2135305404663,
+    787.5000089406967
+   ]
+  },
+  {
+   "id": "WoodenTable_02",
+   "grupo": "mobiliario",
+   "nombre": "Wooden Table 02",
+   "mm": [
+    300.67646503448486,
+    300.67646503448486,
+    417.6570537537643
+   ]
+  },
+  {
+   "id": "sofa_03",
+   "grupo": "mobiliario",
+   "nombre": "Sofa 03",
+   "mm": [
+    2731.17733001709,
+    925.0842034816742,
+    1118.2640366605483
+   ]
+  },
+  {
+   "id": "mid_century_lounge_chair",
+   "grupo": "mobiliario",
+   "nombre": "Mid Century Lounge Chair",
+   "mm": [
+    1008.6143612861633,
+    1190.310776233673,
+    1169.0847246776136
+   ]
+  },
+  {
+   "id": "modern_coffee_table_01",
+   "grupo": "mobiliario",
+   "nombre": "Modern Coffee Table 01",
+   "mm": [
+    1201.8300294876099,
+    600.0000834465027,
+    389.99998569488525
+   ]
+  },
+  {
+   "id": "round_wooden_table_01",
+   "grupo": "mobiliario",
+   "nombre": "Round Wooden Table 01",
+   "mm": [
+    1399.3489742279053,
+    1399.3489146232605,
+    1005.0213932991028
+   ]
+  },
+  {
+   "id": "outdoor_table_chair_set_01",
+   "grupo": "mobiliario",
+   "nombre": "Outdoor Table Chair Set 01",
+   "mm": [
+    776.0046124458313,
+    1831.0473561286926,
+    858.5816156119108
+   ]
+  },
+  {
+   "id": "classic_laptop",
+   "grupo": "tecnologia_taller",
+   "nombre": "Classic Laptop",
+   "mm": [
+    651.9346237182617,
+    485.9423041343689,
+    542.8108091000468
+   ]
+  },
+  {
+   "id": "desk_lamp_arm_01",
+   "grupo": "tecnologia_taller",
+   "nombre": "Desk Lamp Arm 01",
+   "mm": [
+    617.3093914985657,
+    408.02252292633057,
+    879.0190517902374
+   ]
+  },
+  {
+   "id": "steel_frame_shelves_02",
+   "grupo": "tecnologia_taller",
+   "nombre": "Steel Frame Shelves 02",
+   "mm": [
+    593.3027565479279,
+    502.37810611724854,
+    2141.6114285821095
+   ]
+  },
+  {
+   "id": "plastic_crate_01",
+   "grupo": "tecnologia_taller",
+   "nombre": "Plastic Crate 01",
+   "mm": [
+    298.00063371658325,
+    408.00413489341736,
+    264.1694247722626
+   ]
+  },
+  {
+   "id": "cardboard_box_01",
+   "grupo": "tecnologia_taller",
+   "nombre": "Cardboard Box 01",
+   "mm": [
+    387.02359795570374,
+    515.8704221248627,
+    341.7995423078537
+   ]
+  },
+  {
+   "id": "metal_toolbox",
+   "grupo": "tecnologia_taller",
+   "nombre": "Metal Toolbox",
+   "mm": [
+    400.0099003314972,
+    292.32875257730484,
+    347.10586071014404
+   ]
+  },
+  {
+   "id": "tool_cart",
+   "grupo": "tecnologia_taller",
+   "nombre": "Tool Cart",
+   "mm": [
+    1273.4254002571106,
+    753.6306381225586,
+    964.644730091095
+   ]
+  },
+  {
+   "id": "bench_vice_01",
+   "grupo": "tecnologia_taller",
+   "nombre": "Bench Vice 01",
+   "mm": [
+    200.48236846923828,
+    395.7868218421936,
+    271.6780751943588
+   ]
+  },
+  {
+   "id": "potted_plant_01",
+   "grupo": "decoracion",
+   "nombre": "Potted Plant 01",
+   "mm": [
+    588.9185070991516,
+    636.6117596626282,
+    1350.7787585258484
+   ]
+  },
+  {
+   "id": "potted_plant_02",
+   "grupo": "decoracion",
+   "nombre": "Potted Plant 02",
+   "mm": [
+    701.1570334434509,
+    657.3865860700607,
+    841.1787391305552
+   ]
+  },
+  {
+   "id": "potted_plant_04",
+   "grupo": "decoracion",
+   "nombre": "Potted Plant 04",
+   "mm": [
+    170.27407884597778,
+    185.9453096985817,
+    267.5964875961654
+   ]
+  },
+  {
+   "id": "pachira_aquatica_01",
+   "grupo": "decoracion",
+   "nombre": "Pachira Aquatica 01",
+   "mm": [
+    6869.021415710449,
+    997.0420598983765,
+    1904.0735084563494
+   ]
+  },
+  {
+   "id": "binder_notebook",
+   "grupo": "decoracion",
+   "nombre": "Binder Notebook",
+   "mm": [
+    584.0288400650024,
+    199.95832443237305,
+    25.289426557719707
+   ]
+  },
+  {
+   "id": "office_notepads",
+   "grupo": "decoracion",
+   "nombre": "Office Notepads",
+   "mm": [
+    1102.7901768684387,
+    659.8375737667084,
+    21.99999988079071
+   ]
+  },
+  {
+   "id": "modern_ceiling_lamp_01",
+   "grupo": "decoracion",
+   "nombre": "Modern Ceiling Lamp 01",
+   "mm": [
+    431.6493272781372,
+    431.6607564687729,
+    951.5514969825745
+   ]
+  },
+  {
+   "id": "hanging_industrial_lamp",
+   "grupo": "decoracion",
+   "nombre": "Hanging Industrial Lamp",
+   "mm": [
+    549.6065020561218,
+    549.606442451477,
+    1355.3501134738326
+   ]
+  },
+  {
+   "id": "metal_trash_can",
+   "grupo": "decoracion",
+   "nombre": "Metal Trash Can",
+   "mm": [
+    1846.9352722167969,
+    556.2898814678192,
+    906.1697272554738
+   ]
+  }
+ ]
+}

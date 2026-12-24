@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cc90b115b6f2b849b5a346b545976c4, type: 3}
+  m_Name: Route
+  m_EditorClassIdentifier: CentroInnovacion.Runtime::CentroInnovacion.RouteData
+  notes: "Fuente de verdad del centro. Medidas en metros. X: 0=Aldunate..49,8=Melgarejo; Z: 0=medianera norte..13,8=sur. Salas 0-14 seg\xFAn el brief; ajustes respecto de la tabla: sala 9 ampliada a Z 2,2-11,5 y colaci\xF3n recortada a 5,0-7,0 (+ 7,0-9,2 x 11,5-13,8). Las salas 10-12 llegan a Z=13,8 (eje del muro); el greybox las recorta al interior."
+  shell:
+    lengthX: 49.8
+    widthZ: 13.8
+    wallThickness: 0.15
+    clearHeight: 3.25
+    slabThickness: 0.25
+    doorHeight: 2.1
+  rooms:
+  - {fileID: 11400000, guid: c1576f90a2d00424aa32c8abaac6b237, type: 2}
+  - {fileID: 11400000, guid: 33b01ca997ab63c4d8a7e168310d2ec1, type: 2}
+  - {fileID: 11400000, guid: 432708b6fece2094dabae655c855c633, type: 2}
+  - {fileID: 11400000, guid: d8c2cb32bacf0a24d8f5e0694beafb3b, type: 2}
+  - {fileID: 11400000, guid: b0c6fd02443d2414e885068d623a9bb5, type: 2}
+  - {fileID: 11400000, guid: 4e34903d888f4ff479d407e8ac2f74b7, type: 2}
+  - {fileID: 11400000, guid: 13537ab616818f34b863babb2407eacb, type: 2}
+  - {fileID: 11400000, guid: 67aedb936b26330489476a168d061aba, type: 2}
+  - {fileID: 11400000, guid: bc3ac4f7dada83347b4b51786ed38e07, type: 2}
+  - {fileID: 11400000, guid: daf6e8d6bed089e4390bf39af04a650a, type: 2}
+  - {fileID: 11400000, guid: a32a6c300b71a2c43904aad7e27b6b71, type: 2}
+  - {fileID: 11400000, guid: cb204a972a4e3f044b2f24cee049312d, type: 2}
+  - {fileID: 11400000, guid: 89aef31e11c591249b2b5c5633ad712c, type: 2}
+  - {fileID: 11400000, guid: b540103f3dcb60a46b5f32453fe3dbb6, type: 2}
+  - {fileID: 11400000, guid: 4ce112d21de191c4eba1f475445a868f, type: 2}
+  - {fileID: 11400000, guid: 5fc4774a283a96d49996b9f16de16a3a, type: 2}
+  - {fileID: 11400000, guid: 2d3f1ff5e5cdcc24ab8eda2d4a59ea8b, type: 2}
+  - {fileID: 11400000, guid: 00ef66ab12ab47941b57018f6306b437, type: 2}
+  - {fileID: 11400000, guid: e634f49a4cedd6649bb45134fa53a507, type: 2}
+  - {fileID: 11400000, guid: ff89036e43556fd40b9588b63ba5df49, type: 2}
+  doors:
+  - {fileID: 11400000, guid: f29aaf8a04cab6545882002ee276c909, type: 2}
+  - {fileID: 11400000, guid: 7440b04e8b197f846a0325678fdf568e, type: 2}
+  - {fileID: 11400000, guid: d17c661a3bc3b004798558fff1211324, type: 2}
+  - {fileID: 11400000, guid: 85f59fd983132ad45bdae881b1e43ea0, type: 2}
+  - {fileID: 11400000, guid: 13deca2d3c87db244adbec2afc2fece4, type: 2}
+  - {fileID: 11400000, guid: b39f46de1dfaca7429b109bf8653b58a, type: 2}
+  - {fileID: 11400000, guid: 9f99b1bbafaf5554cb7f1ed333160ce0, type: 2}
+  - {fileID: 11400000, guid: 9511e65f13776154b899327092b58a82, type: 2}
+  - {fileID: 11400000, guid: d50a61fb416adf34bb5edb4b4958dacb, type: 2}
+  - {fileID: 11400000, guid: dff9ee40777188444836db4fcf5cdfcb, type: 2}
+  - {fileID: 11400000, guid: 9250070a03b76594dae2a7f50d8df598, type: 2}
+  - {fileID: 11400000, guid: fe3fb67f1360d054e846457080697fc7, type: 2}
+  - {fileID: 11400000, guid: e7c755bd8d3439a459b3d70aabda50bf, type: 2}
+  - {fileID: 11400000, guid: c3dc090575e9f7340b1776d7dfcdccdf, type: 2}
+  - {fileID: 11400000, guid: 71f651acf1a5965438d2844b15670d51, type: 2}
+  - {fileID: 11400000, guid: d74064a247dda8e4b99b783af00d1897, type: 2}
+  - {fileID: 11400000, guid: 2d4506af464be58428f4cbf43ffec0dd, type: 2}
+  - {fileID: 11400000, guid: b2118aefbe0309744b40f3693ca8d5d0, type: 2}
+  - {fileID: 11400000, guid: 91277710e4da7964b9af47dfd63c0868, type: 2}
+  - {fileID: 11400000, guid: 8536941cfd1450148817f5955c1c2705, type: 2}
+  - {fileID: 11400000, guid: 5e32076dfcff3904e921920f324309ca, type: 2}
+  windows:
+  - id: V01
+    a: 12
+    b: 14
+    axis: X
+    at: 40.2
+    center: 11.4
+    width: 3.6
+    sill: 0.9
+    head: 2.4
+    note: "Ventanal del taller de creaci\xF3n hacia la plaza Melgarejo (estudio de casos: laboratorio con pa\xF1os vidriados que muestran lo que se hace adentro). Evita el pilar (40,2; 8,9)."
+  route: 64000000000000000100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e00000065000000i
+  pillars:
+  - x: 9.7
+    z: 4.5
+  - x: 14.4
+    z: 4.5
+  - x: 19.2
+    z: 4.5
+  - x: 22.7
+    z: 4.5
+  - x: 25.8
+    z: 4.5
+  - x: 30.6
+    z: 4.5
+  - x: 35.4
+    z: 4.5
+  - x: 40.2
+    z: 4.5
+  - x: 45
+    z: 4.5
+  - x: 4.9
+    z: 8.9
+  - x: 9.7
+    z: 8.9
+  - x: 14.4
+    z: 8.9
+  - x: 19.2
+    z: 8.9
+  - x: 22.7
+    z: 8.9
+  - x: 25.8
+    z: 8.9
+  - x: 30.6
+    z: 8.9
+  - x: 35.4
+    z: 8.9
+  - x: 40.2
+    z: 8.9
+  - x: 45
+    z: 8.9
+  pillarSize: 0.35
+  pillarSource: "X: coinciden con el HTML y el plano (+-0,1 m). Z=4,5 y 8,9: medidos sobre el PDF raster (+-0,2 m; el HTML usaba 4,6 y 9,1). La fila norte no tiene pilar en X=4,9 (ah\xED est\xE1 la escalera). Reemplazar con el DWG cuando exista."

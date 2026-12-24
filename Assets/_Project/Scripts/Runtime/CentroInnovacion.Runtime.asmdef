@@ -1,0 +1,23 @@
+{
+  "name": "CentroInnovacion.Runtime",
+  "rootNamespace": "CentroInnovacion",
+  "references": [
+    "CentroInnovacion.Core",
+    "Unity.Cinemachine",
+    "Unity.Splines",
+    "Unity.Mathematics",
+    "Unity.InputSystem",
+    "Unity.AI.Navigation",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

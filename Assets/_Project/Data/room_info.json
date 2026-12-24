@@ -1,0 +1,195 @@
+{
+  "nota": "BORRADOR de contenido para revisar con el equipo del Centro de Innovación. Los resguardos son propuestas, no certificaciones. Los talleres de IA, robótica, impresión 3D, videojuegos, diseño audiovisual y emprendimiento vienen de la nota de prensa del 8-dic-2026 (Plan Campeones); equipamiento y horarios por confirmar.",
+  "salas": [
+    {
+      "id": 0,
+      "titulo": "Recepción, baños y hall",
+      "queSeHace": "Llegan los grupos, se registran con su apoderado, pasan al baño y dejan las mochilas. Una ola proyectada en el piso marca el inicio del camino y una vitrina adelanta los proyectos que se exhiben al final, en el muelle.",
+      "tecnologia": "Mesón de registro, lockers, proyección en el piso, vitrina de proyectos y una mampara curva que separa el hall del carril de regreso.",
+      "resguardos": [
+        "Registro de entrada y salida; apoderado para menores de 18 años",
+        "Credencial o pulsera por grupo y aforo visible",
+        "Baños accesibles, visibles desde el mesón",
+        "Vitrina cerrada con vidrio templado y mampara anclada al piso"
+      ],
+      "edad": "12 a 25 años"
+    },
+    {
+      "id": 1,
+      "titulo": "Galería holográfica y arenero RA",
+      "queSeHace": "Hologramas que despiertan al tocar su pedestal: el corsario Francis Drake, una guía del centro y el galeón Golden Hind. En el arenero, la bahía cambia mientras los jóvenes mueven la arena.",
+      "tecnologia": "Pedestales y pantallas holográficas interactivas; arenero de realidad aumentada con proyector y sensor.",
+      "resguardos": [
+        "Pantallas de ventilador sobre 2,2 m y tras protección acrílica",
+        "Arena cinética sin polvo, con bordes redondeados a altura cómoda",
+        "Pedestales anclados al piso"
+      ],
+      "edad": "12 a 25 años"
+    },
+    {
+      "id": 2,
+      "titulo": "Ágora y patio de luz",
+      "queSeHace": "Espacio abierto con gradas frente al patio de luz para conversatorios, charlas y encuentros con familias, mentores y otros municipios. Mirando hacia arriba por el patio de luz se ve el coworking del 3er nivel: mesas compartidas, cabinas para llamadas y emprendedores trabajando.",
+      "tecnologia": "Pantalla, audio y micrófonos inalámbricos; patio de luz con lucarna que conecta con el coworking del 3er nivel.",
+      "resguardos": [
+        "Gradas con contrahuella cerrada, nariz antideslizante y pasamanos",
+        "Peldaños de altura cómoda",
+        "Vidrio laminado templado en el patio de luz",
+        "Baranda de vidrio de 1,1 m con pasamanos alrededor del vacío del 3er nivel"
+      ],
+      "edad": "12 a 25 años"
+    },
+    {
+      "id": 3,
+      "titulo": "Club de aprendizaje",
+      "queSeHace": "Aula flexible para talleres gratuitos de programación, inteligencia artificial y robótica educativa, además de historia local, con docentes en convenio.",
+      "tecnologia": "Computadores para las clases de inteligencia artificial y programación, pantalla interactiva y robots móviles programables.",
+      "resguardos": [
+        "Mesas con freno y esquinas redondeadas",
+        "Enchufes con protección",
+        "Vidrio hacia el ágora para supervisión"
+      ],
+      "edad": "12 a 25 años"
+    },
+    {
+      "id": 4,
+      "titulo": "Navega en barco",
+      "queSeHace": "Los jóvenes suben a una cubierta de madera y toman el timón: al girarlo, el horizonte se mueve en una pantalla que los rodea. Navegan de noche, con barcos de vela, un faro en la costa y el cielo lleno de estrellas.",
+      "tecnologia": "Proyección envolvente de unos 250°, piso con agua animada y espuma, timón táctil y audio envolvente.",
+      "resguardos": [
+        "Cubierta de madera fija: el piso nunca se mueve",
+        "Un grupo por vez",
+        "Sin destellos rápidos y con volumen limitado",
+        "Salida de emergencia señalizada"
+      ],
+      "edad": "12 a 25 años"
+    },
+    {
+      "id": 5,
+      "titulo": "Bahía pirata",
+      "queSeHace": "De noche, en la costa: los muros responden al tacto. Hay barriles que sueltan monedas, olas que se mueven y un cofre del que sale el corsario Francis Drake en holograma.",
+      "tecnologia": "Muros táctiles proyectados y holograma tipo Pepper's ghost en el cofre.",
+      "resguardos": [
+        "Sala oscura con luz guía en el zócalo",
+        "Volumen limitado y sin destellos",
+        "Salida de emergencia señalizada"
+      ],
+      "edad": "12 a 25 años"
+    },
+    {
+      "id": 6,
+      "titulo": "Maqueta viva de la bahía",
+      "queSeHace": "Una maqueta blanca de la bahía de Coquimbo cobra vida: sube y baja la marea, se encienden las luces de la noche y navegan barcos.",
+      "tecnologia": "Proyección sobre maqueta física, con luces y animaciones.",
+      "resguardos": [
+        "Maqueta anclada y de bordes redondeados",
+        "Luz tenue con guía en el zócalo",
+        "Salida de emergencia señalizada"
+      ],
+      "edad": "12 a 25 años"
+    },
+    {
+      "id": 7,
+      "titulo": "Cielo de Elqui",
+      "queSeHace": "Los jóvenes se recuestan, al menos con la imaginación, bajo el cielo del valle. Al tocar las estrellas se dibujan constelaciones como la Cruz del Sur y Orión.",
+      "tecnologia": "Cielo estrellado proyectado y estrellas táctiles.",
+      "resguardos": [
+        "Sala oscura con luz guía en el zócalo",
+        "Movimiento lento y sin destellos",
+        "Salida de emergencia señalizada"
+      ],
+      "edad": "12 a 25 años"
+    },
+    {
+      "id": 8,
+      "titulo": "Bajo el mar",
+      "queSeHace": "El piso es el fondo del mar. Al tocarlo, los peces se apartan y vuelven a nadar a su alrededor.",
+      "tecnologia": "Piso interactivo con proyección y detección táctil.",
+      "resguardos": [
+        "Piso antideslizante y sin desniveles",
+        "Luz guía en el zócalo",
+        "Salida de emergencia señalizada"
+      ],
+      "edad": "12 a 25 años"
+    },
+    {
+      "id": 9,
+      "titulo": "Paso por el hall",
+      "queSeHace": "Un pasillo de tránsito: el grupo vuelve por el hall hacia la franja sur. Al fondo, una pantalla muestra en vivo el taller de creación, para ver cómo se trabaja antes de llegar.",
+      "tecnologia": "Pantalla con una cámara fija del taller (solo imagen, sin sonido); luz guía en el piso.",
+      "resguardos": [
+        "Carril señalizado y separado del flujo de llegada por una mampara curva",
+        "Un monitor acompaña al grupo",
+        "La cámara no graba: solo muestra la imagen en la pantalla"
+      ],
+      "edad": "12 a 25 años"
+    },
+    {
+      "id": 10,
+      "titulo": "Sala de videojuegos",
+      "queSeHace": "Para jugar en equipo y aprender a programar y crear videojuegos propios sobre lo que acaban de recorrer.",
+      "tecnologia": "Estaciones de juego cooperativo, computadores para crear juegos y pantalla para torneos.",
+      "resguardos": [
+        "Juegos según la clasificación por edad",
+        "Turnos con tiempo definido y pausas",
+        "Volumen limitado y vidrio acústico",
+        "Cables canalizados y sillas regulables"
+      ],
+      "edad": "12 a 25 años"
+    },
+    {
+      "id": 11,
+      "titulo": "Sala de realidad aumentada y virtual",
+      "queSeHace": "Realidad aumentada con tablets y realidad virtual para quienes cumplen la edad mínima del visor.",
+      "tecnologia": "Tablets con RA, visores de realidad virtual y mixta en cubículos separados por mamparas curvas de fieltro, y una estación de carga para los visores.",
+      "resguardos": [
+        "Visores solo desde la edad mínima que indica el fabricante",
+        "Sesiones cortas con pausa",
+        "Un monitor por zona y área libre de obstáculos con borde marcado",
+        "Cada visor en su cubículo: nadie choca con otro jugador"
+      ],
+      "edad": "12 a 25 años; RV según la edad mínima del visor"
+    },
+    {
+      "id": 12,
+      "titulo": "Taller de creación",
+      "queSeHace": "Se imprimen piezas en 3D, se cortan y graban diseños con láser, se fresan prototipos y se arman circuitos de electrónica. Un muestrario de materiales deja tocar maderas, acrílicos, metales y filamentos antes de elegir con qué crear. Un ventanal hacia la plaza Melgarejo deja ver desde afuera lo que se está creando.",
+      "tecnologia": "Impresoras 3D cerradas, cortadora láser, fresadora CNC de escritorio, escáner 3D, kits de electrónica y una biblioteca de materiales.",
+      "resguardos": [
+        "Impresoras con puerta cerrada que pausan al abrirse",
+        "Cortadora láser y fresadora cerradas, con parada de emergencia",
+        "Soldadura solo con monitor y extractor de humo",
+        "Lavaojos, botiquín y extintor a la vista",
+        "Acceso solo con monitor",
+        "Ventanal fijo de vidrio laminado, con antepecho a 0,9 m",
+        "Muestras de materiales con cantos pulidos, sin piezas sueltas pequeñas"
+      ],
+      "edad": "12 a 25 años, con monitor"
+    },
+    {
+      "id": 13,
+      "titulo": "Muelle de exhibición",
+      "queSeHace": "Aquí se muestran los proyectos que crearon las y los jóvenes, como en un muelle donde llegan las obras. También es el lugar para practicar cómo presentar una idea o un emprendimiento.",
+      "tecnologia": "Vitrinas y pantallas con los proyectos del taller.",
+      "resguardos": [
+        "Vitrinas cerradas y a altura cómoda",
+        "Espacio despejado y bien iluminado"
+      ],
+      "edad": "12 a 25 años"
+    },
+    {
+      "id": 14,
+      "titulo": "Plaza abierta Melgarejo y rincón de calma",
+      "queSeHace": "Fin del recorrido. Un conversatorio con gradas, atril y una pantalla grande para charlas abiertas; un rincón de mentoría con mesa redonda y un muro de ideas donde cada visitante pega la suya; y un rincón de calma para descansar antes de salir por calle Melgarejo.",
+      "tecnologia": "Pantalla grande en el muro de Melgarejo, atril y sillas para panelistas; muro de ideas táctil; ventanal hacia el taller de creación; luz natural; en el rincón de calma, luz tenue regulable y paneles acústicos.",
+      "resguardos": [
+        "Gradas bajas con borde marcado y espacio despejado, sin cámaras oscuras",
+        "Mentorías siempre en la plaza abierta, a la vista de todos",
+        "Rincón de calma siempre visible para un adulto",
+        "Salida señalizada y visible desde toda la plaza",
+        "Registro de salida; menores de 18 años salen con su apoderado"
+      ],
+      "edad": "12 a 25 años"
+    }
+  ]
+}

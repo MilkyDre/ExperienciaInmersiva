@@ -1,0 +1,542 @@
+{
+  "version": 1,
+  "notes": "Fuente de verdad del centro. Medidas en metros. X: 0=Aldunate..49,8=Melgarejo; Z: 0=medianera norte..13,8=sur. Salas 0-14 según el brief; ajustes respecto de la tabla: sala 9 ampliada a Z 2,2-11,5 y colación recortada a 5,0-7,0 (+ 7,0-9,2 x 11,5-13,8). Las salas 10-12 llegan a Z=13,8 (eje del muro); el greybox las recorta al interior.",
+  "shell": {
+    "lengthX": 49.8,
+    "widthZ": 13.8,
+    "wallThickness": 0.15,
+    "clearHeight": 3.25,
+    "slabThickness": 0.25,
+    "doorHeight": 2.1
+  },
+  "rooms": [
+    {
+      "id": 100,
+      "name": "Núcleo escalera Aldunate (entrada)",
+      "kind": "entry",
+      "lighting": "iluminada",
+      "rects": [{"x0": 0.15, "x1": 9.2, "z0": 0.15, "z1": 2.2}],
+      "note": "Escalera existente en la esquina noroeste del plano. Se sube desde calle Aldunate."
+    },
+    {
+      "id": 0,
+      "name": "Recepción, baños y hall",
+      "kind": "route",
+      "lighting": "iluminada",
+      "rects": [{"x0": 0.15, "x1": 9.2, "z0": 2.2, "z1": 9.2}],
+      "hallOverlaps": [9],
+      "note": "El hall se cruza dos veces: al entrar (0->1) y en el carril 8->9->10 (sala 9)."
+    },
+    {
+      "id": 1,
+      "name": "Galería holográfica y arenero RA",
+      "kind": "route",
+      "lighting": "semioscura",
+      "rects": [{"x0": 9.2, "x1": 18.4, "z0": 4.6, "z1": 9.2}],
+      "hasLook": true,
+      "lookX": 11.7,
+      "lookZ": 8.5,
+      "lookY": 1.2,
+      "note": "Al detenerse, la cámara mira los tres pedestales de hologramas."
+    },
+    {
+      "id": 2,
+      "name": "Ágora y patio de luz",
+      "kind": "route",
+      "lighting": "iluminada",
+      "rects": [{"x0": 18.4, "x1": 26.0, "z0": 4.6, "z1": 9.2}],
+      "hasLook": true,
+      "lookX": 25.0,
+      "lookZ": 6.9,
+      "lookY": 4.8,
+      "note": "Al detenerse, la cámara mira hacia arriba por el patio de luz: el coworking del 3er nivel (coworking.json)."
+    },
+    {
+      "id": 3,
+      "name": "Club de aprendizaje",
+      "kind": "route",
+      "lighting": "iluminada",
+      "rects": [{"x0": 26.0, "x1": 31.4, "z0": 4.6, "z1": 9.2}]
+    },
+    {
+      "id": 4,
+      "name": "Navega en barco",
+      "kind": "route",
+      "lighting": "oscura",
+      "rects": [{"x0": 31.4, "x1": 37.2, "z0": 0.15, "z1": 9.2}],
+      "hasAnchor": true,
+      "anchorX": 32.9,
+      "anchorZ": 4.5,
+      "hasLook": true,
+      "lookX": 36.2,
+      "lookZ": 4.5,
+      "note": "Cubierta fija con el timón; pantalla envolvente en U (norte, este y sur) con hueco para la salida de emergencia E04. El pilar (35,4; 4,5) hace de palo mayor."
+    },
+    {
+      "id": 5,
+      "name": "Bahía pirata",
+      "kind": "route",
+      "lighting": "oscura",
+      "rects": [{"x0": 26.0, "x1": 31.4, "z0": 0.15, "z1": 4.6}],
+      "hasLook": true,
+      "lookX": 26.0,
+      "lookZ": 2.8,
+      "lookY": 1.0,
+      "note": "Toca los muros (ondas), los barriles (monedas) y el cofre (fantasma holográfico)."
+    },
+    {
+      "id": 6,
+      "name": "Maqueta viva de la bahía",
+      "kind": "route",
+      "lighting": "oscura",
+      "rects": [{"x0": 20.6, "x1": 26.0, "z0": 0.15, "z1": 4.6}],
+      "hasAnchor": true,
+      "anchorX": 24.6,
+      "anchorZ": 3.4,
+      "hasLook": true,
+      "lookX": 23.0,
+      "lookZ": 1.5,
+      "lookY": 0.85,
+      "note": "Maqueta al norte de la sala; el recorrido pasa por el sur (entre los pilares y la maqueta)."
+    },
+    {
+      "id": 7,
+      "name": "Cielo de Elqui",
+      "kind": "route",
+      "lighting": "oscura",
+      "rects": [{"x0": 15.0, "x1": 20.6, "z0": 0.15, "z1": 4.6}],
+      "hasLook": true,
+      "lookX": 16.0,
+      "lookZ": 1.4,
+      "lookY": 3.1,
+      "note": "Mira hacia el cielorraso: ahí se trazan las constelaciones."
+    },
+    {
+      "id": 8,
+      "name": "Bajo el mar",
+      "kind": "route",
+      "lighting": "oscura",
+      "rects": [{"x0": 9.2, "x1": 15.0, "z0": 0.15, "z1": 4.6}],
+      "hasLook": true,
+      "lookX": 11.0,
+      "lookZ": 2.4,
+      "lookY": 0.4,
+      "note": "El piso es el fondo del mar: tócalo y los peces se apartan."
+    },
+    {
+      "id": 9,
+      "name": "Paso por el hall hacia la franja sur",
+      "kind": "route",
+      "lighting": "pasillo",
+      "rects": [{"x0": 7.0, "x1": 9.2, "z0": 2.2, "z1": 11.5}],
+      "hasAnchor": true,
+      "anchorX": 8.1,
+      "anchorZ": 10.2,
+      "note": "Carril de 2,2 m: llega desde la sala 8 (Z 2,4-4,4), cruza el hall y sigue por un pasillo que recorta la colación (Z 9,2-11,5) hasta la sala 10. Requiere cordón guía o mampara para no mezclarse con el flujo 0->1."
+    },
+    {
+      "id": 10,
+      "name": "Sala de videojuegos",
+      "kind": "route",
+      "lighting": "semioscura",
+      "rects": [{"x0": 9.2, "x1": 21.0, "z0": 9.2, "z1": 13.8}]
+    },
+    {
+      "id": 11,
+      "name": "Sala de realidad aumentada y virtual",
+      "kind": "route",
+      "lighting": "semioscura",
+      "rects": [{"x0": 21.0, "x1": 30.6, "z0": 9.2, "z1": 13.8}]
+    },
+    {
+      "id": 12,
+      "name": "Taller de creación (impresión 3D, electrónica)",
+      "kind": "route",
+      "lighting": "iluminada",
+      "rects": [{"x0": 30.6, "x1": 40.2, "z0": 9.2, "z1": 13.8}]
+    },
+    {
+      "id": 13,
+      "name": "Muelle de exhibición",
+      "kind": "route",
+      "lighting": "iluminada",
+      "rects": [{"x0": 37.2, "x1": 40.2, "z0": 2.1, "z1": 9.2}]
+    },
+    {
+      "id": 14,
+      "name": "Plaza abierta Melgarejo + rincón de calma",
+      "kind": "route",
+      "lighting": "natural",
+      "rects": [{"x0": 40.2, "x1": 49.65, "z0": 2.1, "z1": 13.65}],
+      "zones": [{"name": "Rincón de calma", "rect": {"x0": 46.0, "x1": 49.65, "z0": 10.0, "z1": 13.65}}]
+    },
+    {
+      "id": 101,
+      "name": "Núcleo noreste (salida a Melgarejo)",
+      "kind": "exit",
+      "lighting": "natural",
+      "rects": [{"x0": 37.2, "x1": 45.0, "z0": 0.15, "z1": 2.1}],
+      "note": "Hueco con diagonales en el plano (escala/rampa). Salida cerca de X=43."
+    },
+    {
+      "id": 200,
+      "name": "Colación (servicio)",
+      "kind": "service",
+      "lighting": "iluminada",
+      "rects": [{"x0": 5.0, "x1": 7.0, "z0": 9.2, "z1": 13.8}, {"x0": 7.0, "x1": 9.2, "z0": 11.5, "z1": 13.8}],
+      "note": "Recortada respecto de la tabla original (5,0-9,2) para abrir el pasillo de la sala 9."
+    },
+    {
+      "id": 201,
+      "name": "Enfermería (servicio)",
+      "kind": "service",
+      "lighting": "iluminada",
+      "rects": [{"x0": 1.6, "x1": 5.0, "z0": 9.2, "z1": 11.5}]
+    },
+    {
+      "id": 202,
+      "name": "Núcleos existentes SO",
+      "kind": "existing",
+      "lighting": "iluminada",
+      "rects": [{"x0": 0.15, "x1": 1.6, "z0": 9.2, "z1": 11.5}, {"x0": 0.15, "x1": 5.0, "z0": 11.5, "z1": 13.8}],
+      "note": "Cajas de escalera existentes en la esquina suroeste (plano). Sin uso."
+    }
+  ],
+  "doors": [
+    {
+      "id": "P00",
+      "a": 100,
+      "b": 0,
+      "axis": "Z",
+      "at": 2.2,
+      "center": 1.0,
+      "width": 1.7,
+      "emergency": false,
+      "note": "Abertura de la escalera al hall. Posición según el HTML; confirmar con levantamiento."
+    },
+    {
+      "id": "P01",
+      "a": 0,
+      "b": 1,
+      "axis": "X",
+      "at": 9.2,
+      "center": 7.0,
+      "width": 1.8,
+      "emergency": false
+    },
+    {
+      "id": "P02",
+      "a": 1,
+      "b": 2,
+      "axis": "X",
+      "at": 18.4,
+      "center": 7.0,
+      "width": 1.8,
+      "emergency": false
+    },
+    {
+      "id": "P03",
+      "a": 2,
+      "b": 3,
+      "axis": "X",
+      "at": 26.0,
+      "center": 7.0,
+      "width": 1.8,
+      "emergency": false
+    },
+    {
+      "id": "P04",
+      "a": 3,
+      "b": 4,
+      "axis": "X",
+      "at": 31.4,
+      "center": 7.0,
+      "width": 1.8,
+      "emergency": false,
+      "note": "Club -> barco, X=31,4."
+    },
+    {
+      "id": "P05",
+      "a": 4,
+      "b": 5,
+      "axis": "X",
+      "at": 31.4,
+      "center": 3.825,
+      "width": 1.25,
+      "emergency": false,
+      "note": "Barco -> bahía pirata, Z 3,2-4,45."
+    },
+    {
+      "id": "P06",
+      "a": 5,
+      "b": 6,
+      "axis": "X",
+      "at": 26.0,
+      "center": 0.85,
+      "width": 1.1,
+      "emergency": false
+    },
+    {
+      "id": "P07",
+      "a": 6,
+      "b": 7,
+      "axis": "X",
+      "at": 20.6,
+      "center": 3.825,
+      "width": 1.25,
+      "emergency": false
+    },
+    {
+      "id": "P08",
+      "a": 7,
+      "b": 8,
+      "axis": "X",
+      "at": 15.0,
+      "center": 0.85,
+      "width": 1.1,
+      "emergency": false
+    },
+    {
+      "id": "P09",
+      "a": 8,
+      "b": 9,
+      "axis": "X",
+      "at": 9.2,
+      "center": 3.4,
+      "width": 2.0,
+      "emergency": false
+    },
+    {
+      "id": "P10",
+      "a": 9,
+      "b": 10,
+      "axis": "X",
+      "at": 9.2,
+      "center": 10.35,
+      "width": 1.9,
+      "emergency": false,
+      "note": "Pasillo que recorta la colación."
+    },
+    {
+      "id": "P11",
+      "a": 10,
+      "b": 11,
+      "axis": "X",
+      "at": 21.0,
+      "center": 11.5,
+      "width": 1.8,
+      "emergency": false
+    },
+    {
+      "id": "P12",
+      "a": 11,
+      "b": 12,
+      "axis": "X",
+      "at": 30.6,
+      "center": 11.5,
+      "width": 1.8,
+      "emergency": false
+    },
+    {
+      "id": "P13",
+      "a": 12,
+      "b": 13,
+      "axis": "Z",
+      "at": 9.2,
+      "center": 38.8,
+      "width": 1.6,
+      "emergency": false,
+      "note": "Taller -> muelle."
+    },
+    {
+      "id": "P14",
+      "a": 13,
+      "b": 14,
+      "axis": "X",
+      "at": 40.2,
+      "center": 6.0,
+      "width": 1.8,
+      "emergency": false,
+      "note": "Muelle -> plaza."
+    },
+    {
+      "id": "P15",
+      "a": 14,
+      "b": 101,
+      "axis": "Z",
+      "at": 2.1,
+      "center": 43.1,
+      "width": 1.0,
+      "emergency": false,
+      "note": "Plaza -> núcleo noreste (X 42,6-43,6)."
+    },
+    {
+      "id": "E04",
+      "a": 4,
+      "b": 12,
+      "axis": "Z",
+      "at": 9.2,
+      "center": 34.0,
+      "width": 1.2,
+      "emergency": true,
+      "note": "Emergencia barco -> taller"
+    },
+    {
+      "id": "E05",
+      "a": 5,
+      "b": 3,
+      "axis": "Z",
+      "at": 4.6,
+      "center": 29.0,
+      "width": 1.2,
+      "emergency": true,
+      "note": "Emergencia bahía pirata -> club"
+    },
+    {
+      "id": "E06",
+      "a": 6,
+      "b": 2,
+      "axis": "Z",
+      "at": 4.6,
+      "center": 23.8,
+      "width": 1.2,
+      "emergency": true,
+      "note": "Emergencia maqueta -> ágora"
+    },
+    {
+      "id": "E07",
+      "a": 7,
+      "b": 1,
+      "axis": "Z",
+      "at": 4.6,
+      "center": 16.7,
+      "width": 1.2,
+      "emergency": true,
+      "note": "Emergencia cielo de Elqui -> galería"
+    },
+    {
+      "id": "E08",
+      "a": 8,
+      "b": 1,
+      "axis": "Z",
+      "at": 4.6,
+      "center": 11.8,
+      "width": 1.2,
+      "emergency": true,
+      "note": "Emergencia bajo el mar -> galería"
+    }
+  ],
+  "windows": [
+    {
+      "id": "V01",
+      "a": 12,
+      "b": 14,
+      "axis": "X",
+      "at": 40.2,
+      "center": 11.4,
+      "width": 3.6,
+      "sill": 0.9,
+      "head": 2.4,
+      "note": "Ventanal del taller de creación hacia la plaza Melgarejo (estudio de casos: laboratorio con paños vidriados que muestran lo que se hace adentro). Evita el pilar (40,2; 8,9)."
+    }
+  ],
+  "route": [
+    100,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    101
+  ],
+  "pillars": [
+    {
+      "x": 9.7,
+      "z": 4.5
+    },
+    {
+      "x": 14.4,
+      "z": 4.5
+    },
+    {
+      "x": 19.2,
+      "z": 4.5
+    },
+    {
+      "x": 22.7,
+      "z": 4.5
+    },
+    {
+      "x": 25.8,
+      "z": 4.5
+    },
+    {
+      "x": 30.6,
+      "z": 4.5
+    },
+    {
+      "x": 35.4,
+      "z": 4.5
+    },
+    {
+      "x": 40.2,
+      "z": 4.5
+    },
+    {
+      "x": 45.0,
+      "z": 4.5
+    },
+    {
+      "x": 4.9,
+      "z": 8.9
+    },
+    {
+      "x": 9.7,
+      "z": 8.9
+    },
+    {
+      "x": 14.4,
+      "z": 8.9
+    },
+    {
+      "x": 19.2,
+      "z": 8.9
+    },
+    {
+      "x": 22.7,
+      "z": 8.9
+    },
+    {
+      "x": 25.8,
+      "z": 8.9
+    },
+    {
+      "x": 30.6,
+      "z": 8.9
+    },
+    {
+      "x": 35.4,
+      "z": 8.9
+    },
+    {
+      "x": 40.2,
+      "z": 8.9
+    },
+    {
+      "x": 45.0,
+      "z": 8.9
+    }
+  ],
+  "pillarSize": 0.35,
+  "pillarSource": "X: coinciden con el HTML y el plano (+-0,1 m). Z=4,5 y 8,9: medidos sobre el PDF raster (+-0,2 m; el HTML usaba 4,6 y 9,1). La fila norte no tiene pilar en X=4,9 (ahí está la escalera). Reemplazar con el DWG cuando exista."
+}
