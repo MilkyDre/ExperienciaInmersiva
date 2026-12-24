@@ -1,0 +1,45 @@
+{
+  "evaluated_deformation_checks": {
+    "jawOpen": {
+      "Rostro_continuo": {
+        "max_displacement_m": 0.028277
+      },
+      "Labio_inferior": {
+        "max_displacement_m": 0.023157
+      },
+      "Barba_anatomica": {
+        "max_displacement_m": 0.028108
+      }
+    },
+    "viseme_O": {
+      "Labio_superior": {
+        "max_displacement_m": 0.008796
+      },
+      "Labio_inferior": {
+        "max_displacement_m": 0.014515
+      }
+    },
+    "viseme_U": {
+      "Labio_superior": {
+        "max_displacement_m": 0.011119
+      }
+    },
+    "BlinkLeft": {
+      "Parpado_L": {
+        "max_displacement_m": 0.012223
+      }
+    },
+    "BlinkRight": {
+      "Parpado_R": {
+        "max_displacement_m": 0.012223
+      }
+    }
+  },
+  "passed": true,
+  "limits": [
+    "M is the neutral closed-mouth pose, not an independent deformation.",
+    "No automatic audio synchronization.",
+    "Not validated in Unity Play or native 4K.",
+    "Visual realism remains a work in progress."
+  ]
+}
