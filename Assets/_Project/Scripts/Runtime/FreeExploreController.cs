@@ -28,6 +28,8 @@ namespace CentroInnovacion
         public bool Active { get { return active; } }
         public float YawDegrees { get { return yaw; } }
         public Vector2 PlanPosition { get { return LayoutSpace.ToPlan(agent.transform.position); } }
+        /// <summary>Altura de los pies del visitante (para saber en qué piso está).</summary>
+        public float GroundY { get { return agent.transform.position.y; } }
 
         public void Setup(Camera camera, TourPath tourPath)
         {
@@ -103,7 +105,7 @@ namespace CentroInnovacion
         public void PlaceAtStop(int stopIndex)
         {
             var stop = path.stops[stopIndex];
-            Vector3 want = LayoutSpace.ToWorld(stop.x, stop.z);
+            Vector3 want = LayoutSpace.ToWorld(stop.x, stop.z, stop.y);
             NavMeshHit hit;
             Vector3 pos = NavMesh.SamplePosition(want, out hit, 2f, filter) ? hit.position : want;
 
@@ -177,8 +179,9 @@ namespace CentroInnovacion
         {
             dest = Vector3.zero;
             RaycastHit rh;
-            // Sin triggers: los volúmenes de sala no deben frenar el rayo.
-            if (!Physics.Raycast(cam.ScreenPointToRay(screenPos), out rh, 80f, ~0, QueryTriggerInteraction.Ignore)) return false;
+            // Sin triggers: los volúmenes de sala no deben frenar el rayo. Sin la capa 2 (Ignore Raycast): las mamparas de vidrio
+            // detienen al visitante, pero se puede tocar el piso que se ve a través de ellas.
+            if (!Physics.Raycast(cam.ScreenPointToRay(screenPos), out rh, 80f, ~(1 << 2), QueryTriggerInteraction.Ignore)) return false;
             NavMeshHit nh;
             // Si se toca un muro, camina hasta el piso más cercano frente a él.
             if (!NavMesh.SamplePosition(rh.point, out nh, 1.5f, filter)) return false;

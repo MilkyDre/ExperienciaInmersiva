@@ -59,6 +59,7 @@ namespace CentroInnovacion
             for (int i = 0; i < holos.Length; i++)
             {
                 if (holos[i] == null) continue;
+                if (active) holos[i].Present(Top(i));
                 holos[i].Tick(dt, calm, cam);
                 any |= holos[i].Visible;
                 float glowA = holos[i].Visible ? 0.9f : 0.35f + 0.15f * Mathf.Sin(pulse * 1.2f + i);

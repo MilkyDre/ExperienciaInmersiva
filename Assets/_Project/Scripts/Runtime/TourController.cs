@@ -77,6 +77,7 @@ namespace CentroInnovacion
             {
                 interactions.Setup(rig.cam);
                 interactions.Toast += t => ui.ShowToast(t);
+                interactions.RoomLeft += ui.HideToast;
             }
 
             if (barco != null)
@@ -130,7 +131,7 @@ namespace CentroInnovacion
             lastMode = flow.Mode;
             if (polish == null) return;
             Vector2 p = LayoutSpace.ToPlan(rig.cam.transform.position);
-            var room = RoomLocator.RoomAt(layout, p.x, p.y);
+            var room = RoomLocator.RoomAt(layout, p.x, p.y, layout.FloorAt(rig.cam.transform.position.y - rig.eyeHeight));
             polish.Tick(Time.deltaTime, room != null ? room.id : -1);
         }
 
@@ -196,11 +197,12 @@ namespace CentroInnovacion
             if (!free.Active) return;
 
             Vector2 p = free.PlanPosition;
-            var room = RoomLocator.RoomAt(layout, p.x, p.y);
+            int floor = layout.FloorAt(free.GroundY);
+            var room = RoomLocator.RoomAt(layout, p.x, p.y, floor);
             freeRoomId = room != null ? room.id : -1;
             RunInteractions(freeRoomId);
             free.Tick(input, interactions != null && interactions.TapConsumed, interactions != null && interactions.LockLook);
-            ui.SetFreeState(p.x, p.y, free.YawDegrees, room != null ? room.id : -1, room != null ? room.name : null);
+            ui.SetFreeState(p.x, p.y, free.YawDegrees, room != null ? room.id : -1, room != null ? room.name : null, floor);
         }
 
         /// <summary>Cualquier toque, clic o tecla reinicia el contador de inactividad (lo llama KioskManager).</summary>

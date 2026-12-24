@@ -125,8 +125,8 @@ namespace CentroInnovacion.Editor
                 if (s.content == "bienvenida")
                 {
                     var brand = Text("Marca", content, new Vector3(0f, s.h / 2f + 0.3f + 0.24f, 0f), font);
-                    brand.text = "CREA COQUIMBO";
-                    brand.fontSize = 64; brand.characterSize = 0.26f / 6.4f;
+                    brand.text = "CENTRO DE INNOVACIÓN";
+                    brand.fontSize = 64; brand.characterSize = 0.18f / 6.4f;
                     brand.color = AccentColors[0];
                 }
             }

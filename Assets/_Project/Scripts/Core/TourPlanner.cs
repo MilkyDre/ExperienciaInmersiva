@@ -11,12 +11,17 @@ namespace CentroInnovacion.Core
         public float x, z;       // posición de planta del punto de parada
         public bool hasLook;     // la cámara mira hacia (lookX, lookZ) mientras se detiene
         public float lookX, lookZ, lookY;   // lookY = 0: a la altura de los ojos
+        public float y;          // altura del suelo en la parada
+        public int floor;        // 0 = centro de un solo piso
     }
 
     /// <summary>Trayectoria de la cámara guiada (polilínea suave en coordenadas de planta).</summary>
     public class TourPath
     {
         public float[] xs, zs, cum;
+        public float[] ys;       // altura del suelo por punto; null = todo a nivel 0
+        public int[] floors;     // piso por punto; null = un solo piso
+        public int[] legs;       // tramo caminable por punto; null = todo es un solo tramo
         public List<TourStop> stops = new List<TourStop>();
 
         public float Length { get { return cum[cum.Length - 1]; } }
@@ -30,6 +35,28 @@ namespace CentroInnovacion.Core
             x = xs[i] + (xs[i + 1] - xs[i]) * t;
             z = zs[i] + (zs[i + 1] - zs[i]) * t;
         }
+
+        /// <summary>Altura del suelo a la distancia d.</summary>
+        public float SampleY(float d)
+        {
+            if (ys == null) return 0f;
+            d = Math.Max(0f, Math.Min(Length, d));
+            int i = Segment(d);
+            float seg = cum[i + 1] - cum[i];
+            float t = seg > 1e-6f ? (d - cum[i]) / seg : 0f;
+            return ys[i] + (ys[i + 1] - ys[i]) * t;
+        }
+
+        int LegAt(float d)
+        {
+            if (legs == null) return 0;
+            d = Math.Max(0f, Math.Min(Length, d));
+            int i = Segment(d);
+            return d >= cum[i + 1] - 1e-4f ? legs[i + 1] : legs[i];
+        }
+
+        /// <summary>false si entre ambas distancias hay una losa o un muro sin paso: la cámara no vuela, corta con un fundido.</summary>
+        public bool SameLeg(float a, float b) { return LegAt(a) == LegAt(b); }
 
         /// <summary>
         /// Distancia sobre la trayectoria del punto más cercano a (x, z), buscando solo desde 'from' en adelante
@@ -76,8 +103,41 @@ namespace CentroInnovacion.Core
 
         class P { public float x, z; public int stopRoom = -1; }
 
+        /// <summary>Separación artificial entre tramos: obliga a la cámara a cortar en vez de atravesar la losa o el muro.</summary>
+        public const float LegGap = 5f;
+
+        /// <summary>Trayectoria ya calculada (centro de varios pisos): solo mide distancias y ubica las paradas.</summary>
+        static TourPath BuildFixed(LayoutDto d)
+        {
+            var rooms = d.rooms.ToDictionary(r => r.id);
+            var pts = d.path;
+            var path = new TourPath
+            {
+                xs = pts.Select(p => p.x).ToArray(), zs = pts.Select(p => p.z).ToArray(),
+                ys = pts.Select(p => p.y).ToArray(), floors = pts.Select(p => p.floor).ToArray(), legs = pts.Select(p => p.leg).ToArray(),
+                cum = new float[pts.Count]
+            };
+            for (int i = 0; i < pts.Count; i++)
+            {
+                if (i > 0)
+                {
+                    float dx = path.xs[i] - path.xs[i - 1], dz = path.zs[i] - path.zs[i - 1];
+                    path.cum[i] = path.cum[i - 1] + (pts[i].leg != pts[i - 1].leg ? LegGap : (float)Math.Sqrt(dx * dx + dz * dz));
+                }
+                if (pts[i].stop < 0) continue;
+                var r = rooms[pts[i].stop];
+                path.stops.Add(new TourStop
+                {
+                    roomId = r.id, x = pts[i].x, z = pts[i].z, y = pts[i].y, floor = pts[i].floor, distance = path.cum[i],
+                    hasLook = r.hasLook, lookX = r.lookX, lookZ = r.lookZ, lookY = r.lookY
+                });
+            }
+            return path;
+        }
+
         public static TourPath Build(LayoutDto d)
         {
+            if (d.path != null && d.path.Count > 1) return BuildFixed(d);
             var rooms = d.rooms.ToDictionary(r => r.id);
             var pts = new List<P>();
             var order = d.route;

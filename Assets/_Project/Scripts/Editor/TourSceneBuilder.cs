@@ -47,6 +47,7 @@ namespace CentroInnovacion.Editor
             PantallasBuilder.Build(dto);     // pantallas de pared con cartelería digital y el conversatorio de la plaza
             CoworkingBuilder.Build(dto);     // coworking del 3er nivel, visto desde el ágora por el patio de luz
             var interactions = ImmersiveBuilder.Build(dto);
+            ReferenceRoomsBuilder.Build(dto);
             var people = PeopleBuilder.Build(dto);
 
             var camGo = new GameObject("Main Camera");

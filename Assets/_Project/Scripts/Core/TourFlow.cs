@@ -175,7 +175,7 @@ namespace CentroInnovacion.Core
 
         void MoveTo(float distance, int stop, After after)
         {
-            if (ReduceMotion) { FadeJump(distance, stop, after); return; }
+            if (ReduceMotion || !path.SameLeg(Distance, distance)) { FadeJump(distance, stop, after); return; }
             phase = Phase.Traveling; target = distance; targetStop = stop; targetAfter = after;
             StopIndex = stop;
         }

@@ -31,6 +31,7 @@ namespace CentroInnovacion
         public void Setup(TourPath tourPath)
         {
             path = tourPath;
+            if (path.floors != null) useCinemachine = false;   // varios pisos: el dolly mediría el salto entre losas como camino
             lookTarget = new GameObject("TourLookTarget").transform;
             lookTarget.SetParent(transform, false);
 
@@ -41,7 +42,7 @@ namespace CentroInnovacion
             var spline = new Spline();
             for (int i = 0; i < path.xs.Length; i++)
             {
-                Vector3 w = LayoutSpace.ToWorld(path.xs[i], path.zs[i]);
+                Vector3 w = LayoutSpace.ToWorld(path.xs[i], path.zs[i], path.ys != null ? path.ys[i] : 0f);
                 spline.Add(new BezierKnot(new float3(w.x, w.y, w.z)), TangentMode.Linear);
             }
             Container.Spline = spline;
@@ -81,9 +82,13 @@ namespace CentroInnovacion
             if (cut) vel = 0f;
 
             float lookD = Mathf.Clamp(shown + flow.Direction * lookAhead, 0f, path.Length);
+            // No mirar hacia un tramo al que no se camina (otro piso): se queda en el último punto de este.
+            while (!path.SameLeg(shown, lookD) && Mathf.Abs(lookD - shown) > 0.05f) lookD = Mathf.MoveTowards(lookD, shown, 0.1f);
             float lx, lz;
             path.Sample(lookD, out lx, out lz);
-            Vector3 pathLook = LayoutSpace.ToWorld(lx, lz, eyeHeight - 0.05f);
+            Vector3 pathLook = LayoutSpace.ToWorld(lx, lz, path.SampleY(lookD) + eyeHeight - 0.05f);
+            Vector3 ahead = pathLook - cam.transform.position;
+            if (path.floors != null && ahead.x * ahead.x + ahead.z * ahead.z < 0.6f) pathLook = cam.transform.position + cam.transform.forward * lookAhead;
 
             // En salas con punto de mira (hasLook) la cámara gira hacia él al detenerse y vuelve a la trayectoria al partir.
             var stop = flow.AtStop && flow.StopIndex >= 0 ? path.stops[flow.StopIndex] : null;
@@ -92,7 +97,7 @@ namespace CentroInnovacion
             if (stop != null && stop.hasLook && lookBlend > 0f)
             {
                 float k = lookBlend * lookBlend * (3f - 2f * lookBlend);
-                lookTarget.position = Vector3.Lerp(pathLook, LayoutSpace.ToWorld(stop.lookX, stop.lookZ, stop.lookY > 0f ? stop.lookY : eyeHeight - 0.05f), k);
+                lookTarget.position = Vector3.Lerp(pathLook, LayoutSpace.ToWorld(stop.lookX, stop.lookZ, stop.y + (stop.lookY > 0f ? stop.lookY : eyeHeight - 0.05f)), k);
             }
             else lookTarget.position = pathLook;
 
@@ -105,9 +110,10 @@ namespace CentroInnovacion
             {
                 float px, pz;
                 path.Sample(shown, out px, out pz);
-                var pos = LayoutSpace.ToWorld(px, pz, eyeHeight);
+                var pos = LayoutSpace.ToWorld(px, pz, path.SampleY(shown) + eyeHeight);
                 var rot = Quaternion.LookRotation(lookTarget.position - pos, Vector3.up);
                 cam.transform.position = pos;
+                cam.fieldOfView = 65f;
                 cam.transform.rotation = cut ? rot : Quaternion.Slerp(cam.transform.rotation, rot, 1f - Mathf.Exp(-6f * Time.deltaTime));
             }
         }

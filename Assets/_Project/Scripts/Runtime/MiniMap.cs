@@ -18,6 +18,11 @@ namespace CentroInnovacion
         readonly MiniMapView view;
         float playerX, playerZ, playerYaw;
         int currentRoom = -1;
+        int playerFloor, shownFloor;
+        readonly System.Collections.Generic.Dictionary<Label, int> labelFloor = new System.Collections.Generic.Dictionary<Label, int>();
+
+        /// <summary>Piso dibujado (0 = centro de un solo piso).</summary>
+        public int Floor { get { return shownFloor; } }
 
         public MiniMap(LayoutDto layout, TourPath path, float width, float height)
         {
@@ -36,20 +41,32 @@ namespace CentroInnovacion
                 label.pickingMode = PickingMode.Ignore;
                 label.style.left = view.PxX(s.x) - 45f;
                 label.style.top = view.PxY(s.z) - 24f;
+                labelFloor[label] = s.floor;
                 Add(label);
             }
+            if (layout.MultiFloor) ShowFloor(layout.floors[0].id);
         }
 
         /// <summary>yawDegrees: giro de la cámara en el mundo de Unity.</summary>
-        public void SetPlayer(float planX, float planZ, float yawDegrees, int roomId)
+        public void SetPlayer(float planX, float planZ, float yawDegrees, int roomId, int floor = 0)
         {
+            if (floor != playerFloor) { playerFloor = floor; ShowFloor(floor); }   // al cambiar de piso, el mapa lo sigue
             playerX = planX; playerZ = planZ; playerYaw = yawDegrees; currentRoom = roomId;
             MarkDirtyRepaint();
         }
 
+        public void ShowFloor(int floor)
+        {
+            shownFloor = floor;
+            foreach (var kv in labelFloor) kv.Key.style.display = kv.Value == 0 || kv.Value == floor ? DisplayStyle.Flex : DisplayStyle.None;
+            MarkDirtyRepaint();
+        }
+
+        bool Shown(int floor) { return shownFloor == 0 || floor == 0 || floor == shownFloor; }
+
         void OnPointerDown(PointerDownEvent e)
         {
-            int stop = view.StopAt(layoutData, path, e.localPosition.x, e.localPosition.y);
+            int stop = view.StopAt(layoutData, path, e.localPosition.x, e.localPosition.y, shownFloor);
             if (stop >= 0 && StopTapped != null) StopTapped(stop);
             e.StopPropagation();
         }
@@ -82,7 +99,7 @@ namespace CentroInnovacion
             var p = mgc.painter2D;
 
             foreach (var r in layoutData.rooms)
-                foreach (var q in r.rects)
+                if (Shown(r.floor)) foreach (var q in r.rects)
                 {
                     Rect(p, q); p.fillColor = Fill(r); p.Fill();
                     p.strokeColor = new Color32(20, 30, 36, 255); p.lineWidth = 2f; p.Stroke();
@@ -91,20 +108,25 @@ namespace CentroInnovacion
             // Recorrido.
             p.strokeColor = new Color32(224, 168, 28, 200); p.lineWidth = 4f;
             p.BeginPath();
-            for (int i = 0; i < path.xs.Length; i += 2)
+            bool pen = false;
+            for (int i = 0; i < path.xs.Length; i += path.floors == null ? 2 : 1)
             {
+                if (path.floors != null && !Shown(path.floors[i])) { pen = false; continue; }
                 var pt = new Vector2(view.PxX(path.xs[i]), view.PxY(path.zs[i]));
-                if (i == 0) p.MoveTo(pt); else p.LineTo(pt);
+                if (!pen || (path.legs != null && path.legs[i] != path.legs[i - 1])) p.MoveTo(pt); else p.LineTo(pt);
+                pen = true;
             }
             p.Stroke();
 
             // Sala actual.
             var cur = layoutData.rooms.Find(r => r.id == currentRoom);
-            if (cur != null)
+            if (cur != null && Shown(cur.floor))
                 foreach (var q in cur.rects)
                 {
                     Rect(p, q); p.strokeColor = new Color32(255, 255, 255, 255); p.lineWidth = 6f; p.Stroke();
                 }
+
+            if (!Shown(playerFloor)) return;   // se está hojeando el otro piso
 
             // Visitante: círculo y cuña de dirección. Z_planta = -Z_mundo, así que la dirección en pantalla es (sen, -cos).
             var c = new Vector2(view.PxX(playerX), view.PxY(playerZ));

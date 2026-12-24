@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/Centro_Tour.unity
+    guid: c460c8dc9d910b04bb9fd86dacddca83
+  - enabled: 1
     path: Assets/_Project/Scenes/Tour.unity
     guid: 2c8599a26caecff4a9f17d3bef33a759
   m_configObjects: {}

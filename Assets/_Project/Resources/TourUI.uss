@@ -25,7 +25,7 @@
 .btn-big { height: 170px; min-width: 900px; font-size: 64px; }
 
 /* Nombre de la sala (modo atracción) */
-.banner { position: absolute; left: 0; right: 0; bottom: 120px; align-items: center; }
+.banner { position: absolute; left: 0; right: 0; bottom: 420px; align-items: center; }
 .banner-text { font-size: 72px; -unity-font-style: bold; color: rgb(255, 255, 255); background-color: rgba(8, 20, 28, 0.68); padding: 20px 64px; border-radius: 32px; }
 
 /* Ficha de sala (recorrido guiado) */
@@ -73,11 +73,11 @@
 /* Hito 4: timón de la sala del barco */
 .helm { position: absolute; bottom: 40px; width: 700px; align-items: center; padding: 20px; background-color: rgba(10, 26, 36, 0.55); border-radius: 44px; }
 .helm-left { left: 960px; }
-.helm-right { right: 60px; bottom: 580px; }
+.helm-right { right: 60px; bottom: 770px; }
 .helm-caption { font-size: 44px; -unity-font-style: bold; color: rgb(255, 255, 255); margin-bottom: 10px; }
 
 /* Hito 5: pista al entrar a una sala inmersiva */
-.toast { position: absolute; top: 60px; left: 480px; right: 480px; font-size: 44px; -unity-font-style: bold; -unity-text-align: middle-center; white-space: normal; color: rgb(255, 255, 255); background-color: rgba(8, 20, 28, 0.82); padding: 24px 48px; border-radius: 36px; }
+.toast { position: absolute; top: 190px; left: 60px; right: 1400px; font-size: 44px; -unity-font-style: bold; -unity-text-align: middle-center; white-space: normal; color: rgb(255, 255, 255); background-color: rgba(8, 20, 28, 0.82); padding: 24px 48px; border-radius: 36px; }
 
 /* Hito 7: modo calma */
 .btn-calm { margin-right: 24px; }
@@ -89,3 +89,7 @@
 .cursor-ring-ui { border-color: rgb(255, 255, 255); background-color: rgba(255, 255, 255, 0.12); }
 .cursor-ring-press { width: 76px; height: 76px; margin-left: -38px; margin-top: -38px; border-radius: 38px; background-color: rgba(255, 199, 51, 0.38); }
 .cursor-ring-press .cursor-ring-dot { left: 28px; top: 28px; }
+
+/* Centro de dos pisos: selector de piso del mapa */
+.minimap-floors { flex-direction: row; justify-content: center; margin-bottom: 12px; }
+.btn-floor { height: 96px; min-width: 300px; margin-left: 10px; margin-right: 10px; }

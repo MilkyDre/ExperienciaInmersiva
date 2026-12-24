@@ -48,7 +48,7 @@ namespace CentroInnovacion.Core
         static readonly Dictionary<string, ScreenSlide[]> Slides = new Dictionary<string, ScreenSlide[]>
         {
             { "bienvenida", new[] {
-                S("CREA Coquimbo", "Centro municipal, gratuito y de tecnología e innovación", 0),
+                S("Centro de Innovación", "Espacio municipal y gratuito de tecnología", 0),
                 S("Para jóvenes de 12 a 25 años", "Talleres gratuitos y abiertos a la comunidad", 1),
                 S("Plan Campeones", "Cultura · Deporte · Oportunidades · Innovación", 2) } },
             { "talleres", new[] {

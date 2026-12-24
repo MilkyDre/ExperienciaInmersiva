@@ -94,13 +94,15 @@ namespace CentroInnovacion.Editor
         [MenuItem("Tools/Centro Innovación/13 Compilar kiosco (Windows 4K)")]
         public static void BuildKiosk()
         {
-            if (!File.Exists(TourSceneBuilder.TourScene))
+            // El kiosco muestra el centro de dos pisos; si esa escena no existe, el recorrido anterior.
+            string scene = File.Exists(CentroTourBuilder.ScenePath) ? CentroTourBuilder.ScenePath : TourSceneBuilder.TourScene;
+            if (!File.Exists(scene))
             {
                 Debug.LogError("[Centro Innovación] Falta " + TourSceneBuilder.TourScene + ". Ejecuta primero '4 Generar escena del recorrido (Tour)'.");
                 return;
             }
             PlayerSettings.companyName = "Municipalidad de Coquimbo";
-            PlayerSettings.productName = "CREA Coquimbo";
+            PlayerSettings.productName = "Centro de Innovación";
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
             PlayerSettings.defaultScreenWidth = 3840;
             PlayerSettings.defaultScreenHeight = 2160;
@@ -113,7 +115,7 @@ namespace CentroInnovacion.Editor
             Directory.CreateDirectory(BuildDir);
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
-                scenes = new[] { TourSceneBuilder.TourScene },
+                scenes = new[] { scene },
                 locationPathName = BuildDir + "/CentroInnovacion.exe",
                 target = BuildTarget.StandaloneWindows64,
                 options = BuildOptions.None

@@ -16,7 +16,9 @@ namespace CentroInnovacion.Core
             Action<string, string> err = (c, m) => issues.Add(new ValidationIssue { Severity = Severity.Error, Code = c, Message = m });
 
             var rooms = d.rooms.ToDictionary(r => r.id);
-            var walls = WallPlanner.Plan(d).Where(b => b.kind == "wall").ToList();
+            // Con trayectoria ya calculada (edificio IFC) los muros no salen de las puertas del layout: esos puntos los garantiza el NavMesh.
+            bool fixedPath = d.path != null && d.path.Count > 1;
+            var walls = fixedPath ? new List<WallBox>() : WallPlanner.Plan(d).Where(b => b.kind == "wall").ToList();
 
             // T01: ningún tramo atraviesa un muro (con margen de cámara).
             int hits = 0;
@@ -54,7 +56,7 @@ namespace CentroInnovacion.Core
 
             // T05: pasa por el centro de cada puerta del recorrido, en orden.
             float last = -1;
-            for (int i = 1; i < d.route.Count; i++)
+            for (int i = 1; i < d.route.Count && !fixedPath; i++)
             {
                 int a = d.route[i - 1], b = d.route[i];
                 var door = d.doors.First(x => !x.emergency && ((x.a == a && x.b == b) || (x.a == b && x.b == a)));

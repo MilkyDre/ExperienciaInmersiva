@@ -84,6 +84,11 @@ namespace CentroInnovacion.Editor
                 int mapped = 0; var missing = new List<string>();
                 foreach (var sm in srcMats)
                 {
+                    if (med.id == "classic_laptop" && sm == "classic_laptop_screen")
+                    {
+                        importer.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), sm), LaptopScreen());
+                        mapped++; continue;
+                    }
                     string b = MatchBase(sm, bases, med.id);
                     if (b == null) { missing.Add(sm); continue; }
                     var mat = BuildMaterial(dir + "/textures", b, b, 1f);
@@ -152,6 +157,18 @@ namespace CentroInnovacion.Editor
             if (rs.Length == 0) return new Bounds(go.transform.position, Vector3.zero);
             var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
             return b;
+        }
+
+        public static Material LaptopScreen()
+        {
+            const string path = ModelsDir + "/classic_laptop/textures/classic_laptop_screen.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null) { mat = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(mat, path); }
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Art/Textures/Acabados/PantallaFondo_v1.png");
+            mat.SetTexture("_BaseMap", texture); mat.SetColor("_BaseColor", new Color(.2f,.45f,.65f));
+            mat.SetTexture("_EmissionMap", texture); mat.SetColor("_EmissionColor", new Color(.12f,.35f,.55f));
+            mat.EnableKeyword("_EMISSION"); mat.SetFloat("_Smoothness", .3f);
+            EditorUtility.SetDirty(mat); return mat;
         }
 
         static string MatchBase(string mat, List<string> bases, string id)

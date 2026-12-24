@@ -79,7 +79,8 @@ namespace CentroInnovacion.Core
         // Hacia dónde mira la cámara guiada mientras se detiene en esta sala (si no se indica, sigue la trayectoria).
         public bool hasLook;
         public float lookX, lookZ;
-        public float lookY;   // altura del punto de mira en metros; 0 = a la altura de los ojos
+        public float lookY;   // altura del punto de mira en metros sobre el piso de la sala; 0 = a la altura de los ojos
+        public int floor;     // piso (ver LayoutDto.floors); 0 = centro de un solo piso
 
         public bool IsDark { get { return lighting == Lighting.Dark; } }
         public bool InRoute
@@ -128,6 +129,25 @@ namespace CentroInnovacion.Core
         public float doorHeight = 2.1f;
     }
 
+    /// <summary>Un piso del centro: y es la altura de su nivel principal en metros.</summary>
+    [Serializable]
+    public class FloorDto
+    {
+        public int id;
+        public string name;
+        public float y;
+    }
+
+    /// <summary>Punto de una trayectoria ya calculada (centros de varios pisos). stop: id de la sala si el punto es su parada, o -1.</summary>
+    [Serializable]
+    public class PathPointDto
+    {
+        public float x, z, y;
+        public int floor;
+        public int stop = -1;
+        public int leg;          // tramo: entre tramos distintos no se puede caminar (otro piso o un muro sin puerta)
+    }
+
     [Serializable]
     public class LayoutDto
     {
@@ -141,5 +161,19 @@ namespace CentroInnovacion.Core
         public List<PointDto> pillars = new List<PointDto>();
         public float pillarSize = 0.35f;
         public string pillarSource;
+        // Solo en centros de varios pisos: los niveles y la trayectoria calculada sobre el edificio.
+        public List<FloorDto> floors = new List<FloorDto>();
+        public List<PathPointDto> path = new List<PathPointDto>();
+
+        public bool MultiFloor { get { return floors != null && floors.Count > 1; } }
+
+        /// <summary>Piso que corresponde a una altura del mundo (los pies del visitante); 0 si el centro tiene un solo piso.</summary>
+        public int FloorAt(float y)
+        {
+            if (!MultiFloor) return 0;
+            FloorDto best = floors[0];
+            foreach (var f in floors) if (Math.Abs(f.y - y) < Math.Abs(best.y - y)) best = f;
+            return best.id;
+        }
     }
 }

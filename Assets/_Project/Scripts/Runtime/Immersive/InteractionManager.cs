@@ -11,6 +11,7 @@ namespace CentroInnovacion
     public class InteractionManager : MonoBehaviour
     {
         public event Action<string> Toast;
+        public event Action RoomLeft;   // cambió la sala: el aviso anterior ya no corresponde
 
         RoomInteraction[] rooms;
         Camera cam;
@@ -42,6 +43,7 @@ namespace CentroInnovacion
             if (roomNow != lastRoom)
             {
                 lastRoom = roomNow;
+                if (RoomLeft != null) RoomLeft();
                 active = null;
                 foreach (var r in rooms) if (r.roomId == roomNow) active = r;
                 if (active != null && !string.IsNullOrEmpty(active.hint) && Toast != null) Toast(active.hint);

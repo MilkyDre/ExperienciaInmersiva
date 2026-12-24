@@ -24,6 +24,8 @@ namespace CentroInnovacion
         RoomInfoPanel panel;
         Button motionButton, calmButton, mapToggle;
         bool mapMinimized;
+        VisualElement floorRow;
+        readonly System.Collections.Generic.List<Button> floorButtons = new System.Collections.Generic.List<Button>();
         VisualElement cursorRing;
         Vector2 lastMouse;
         float lastMouseMove = -100f;
@@ -72,8 +74,8 @@ namespace CentroInnovacion
             // Pantalla de inicio (modo atracción).
             attract = new VisualElement(); attract.AddToClassList("attract"); attract.pickingMode = PickingMode.Ignore;
             var top = new VisualElement(); top.AddToClassList("attract-top"); top.pickingMode = PickingMode.Ignore;
-            var title = new Label("CREA Coquimbo"); title.AddToClassList("attract-title");
-            var sub = new Label("Centro municipal, gratuito y de tecnología e innovación para jóvenes de 12 a 25 años · Recorre el centro antes de que exista"); sub.AddToClassList("attract-sub");
+            var title = new Label("Centro de Innovación"); title.AddToClassList("attract-title");
+            var sub = new Label("Espacio municipal y gratuito de tecnología para jóvenes de 12 a 25 años · Recorre el centro antes de que exista"); sub.AddToClassList("attract-sub");
             top.Add(title); top.Add(sub); attract.Add(top);
             var bottom = new VisualElement(); bottom.AddToClassList("attract-bottom"); bottom.pickingMode = PickingMode.Ignore;
             var hint = new Label("Elige cómo quieres recorrer el centro"); hint.AddToClassList("attract-hint"); hint.pickingMode = PickingMode.Ignore;
@@ -109,7 +111,21 @@ namespace CentroInnovacion
             cardHeader.Add(freeRoom); cardHeader.Add(mapToggle);
             miniMap = new MiniMap(layout, path, 1300f, 363f);   // esquina inferior derecha
             miniMap.StopTapped += i => MiniMapStopTapped?.Invoke(i);
-            card.Add(cardHeader); card.Add(miniMap); freeBottom.Add(card);
+            card.Add(cardHeader);
+            // Centro de varios pisos: un botón por piso; el mapa sigue al visitante y se puede hojear el otro piso para saltar a él.
+            if (layout.MultiFloor)
+            {
+                floorRow = new VisualElement(); floorRow.AddToClassList("minimap-floors");
+                foreach (var f in layout.floors)
+                {
+                    int id = f.id;
+                    var b = new Button(() => { miniMap.ShowFloor(id); RefreshFloorButtons(); }) { text = f.name, userData = id };
+                    b.AddToClassList("btn"); b.AddToClassList("btn-small"); b.AddToClassList("btn-floor");
+                    floorButtons.Add(b); floorRow.Add(b);
+                }
+                card.Add(floorRow);
+            }
+            card.Add(miniMap); freeBottom.Add(card);
             SetMapMinimized(false);
             free.Add(freeHint); free.Add(freeExit); free.Add(freeBottom);
             free.style.display = DisplayStyle.None;
@@ -190,6 +206,7 @@ namespace CentroInnovacion
         {
             mapMinimized = value;
             miniMap.style.display = value ? DisplayStyle.None : DisplayStyle.Flex;
+            if (floorRow != null) floorRow.style.display = miniMap.style.display;
             mapToggle.text = value ? "Ver mapa" : "Ocultar mapa";
         }
 
@@ -208,9 +225,15 @@ namespace CentroInnovacion
             free.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        public void SetFreeState(float planX, float planZ, float yawDegrees, int roomId, string roomName)
+        void RefreshFloorButtons()
         {
-            miniMap.SetPlayer(planX, planZ, yawDegrees, roomId);
+            foreach (var b in floorButtons) b.EnableInClassList("btn-active", (int)b.userData == miniMap.Floor);
+        }
+
+        public void SetFreeState(float planX, float planZ, float yawDegrees, int roomId, string roomName, int floor = 0)
+        {
+            miniMap.SetPlayer(planX, planZ, yawDegrees, roomId, floor);
+            RefreshFloorButtons();
             freeRoom.text = string.IsNullOrEmpty(roomName) ? "Toca una sala del plano para ir hasta ahí" : "Estás en: " + roomName;
         }
 
@@ -249,6 +272,8 @@ namespace CentroInnovacion
             toastTimer = toast.schedule.Execute(() => toast.style.display = DisplayStyle.None);
             toastTimer.ExecuteLater((long)(seconds * 1000f));
         }
+
+        public void HideToast() { if (toastTimer != null) toastTimer.Pause(); toast.style.display = DisplayStyle.None; }
 
         public void SetFade(float alpha) { fade.style.opacity = alpha; }
 

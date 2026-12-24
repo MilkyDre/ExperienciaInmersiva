@@ -48,6 +48,14 @@ namespace CentroInnovacion
 
         public void Hide() { t = -1f; root.gameObject.SetActive(false); }
 
+        // Keep the exhibit visible while a visitor is in its room, without restarting its fade every frame.
+        public void Present(Vector3 position)
+        {
+            basePos = position;
+            if (!Visible) Show(position);
+            if (t > ImmersiveSafety.HologramFadeSeconds) t = ImmersiveSafety.HologramFadeSeconds;
+        }
+
         public void Tick(float dt, float calm, Camera cam)
         {
             if (t < 0f) return;

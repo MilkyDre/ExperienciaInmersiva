@@ -128,9 +128,12 @@ Shader "CentroInnovacion/Barco/Horizonte"
                     float3 seaNear = float3(0.004, 0.022, 0.040);
                     col = lerp(seaFar, seaNear, saturate(depth / 14.0));
                     // Olas en perspectiva: más finas hacia el horizonte; avanzan hacia el espectador.
-                    float qx = az / depth * 0.9;
+                    // El azimut salta de 360 a 0: ahí se usa el azimut con signo (salta en 180) y se mezclan lejos de ambos saltos.
+                    float azs = WrapDelta(az, 0.0);
+                    float qx = azs / depth * 0.9, qx2 = az / depth * 0.9;
                     float qy = 4.0 / depth + _Phase * 0.55;
-                    float w = sin(qx * 1.7 + sin(qy * 1.3)) * sin(qy * 2.1 + qx * 0.4);
+                    float w = lerp(sin(qx * 1.7 + sin(qy * 1.3)) * sin(qy * 2.1 + qx * 0.4),
+                                   sin(qx2 * 1.7 + sin(qy * 1.3)) * sin(qy * 2.1 + qx2 * 0.4), smoothstep(60.0, 120.0, abs(azs)));
                     col += float3(0.05, 0.11, 0.17) * saturate(w) * saturate(1.2 - depth / 16.0);
                     // Reflejo de la luna: columna que se ensancha hacia abajo y brilla con las olas.
                     float dm = WrapDelta(az, 35.0);

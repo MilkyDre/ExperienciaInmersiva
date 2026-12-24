@@ -12,6 +12,7 @@ namespace CentroInnovacion
         public Material fishMaterial;   // Unlit: cada especie hace una copia con su textura
         public int fishCount = 36;
         public int seed = 8;
+        public float floorY;
 
         FishSchool school;
         Transform[] fish, tails;
@@ -95,7 +96,7 @@ namespace CentroInnovacion
             for (int i = 0; i < fish.Length; i++)
             {
                 phase[i] += dt * freq[i] * slow * Mathf.PI * 2f;
-                fish[i].position = LayoutSpace.ToWorld(school.X[i], school.Z[i], school.Y[i]);
+                fish[i].position = LayoutSpace.ToWorld(school.X[i], school.Z[i], floorY + school.Y[i]);
                 float h = school.Heading[i] * Mathf.Deg2Rad;
                 var dir = new Vector3(Mathf.Cos(h), 0f, -Mathf.Sin(h));   // planta -> mundo: Z invertida
                 fish[i].rotation = Quaternion.LookRotation(dir) * Quaternion.Euler(0f, -5f * Mathf.Sin(phase[i] - 0.7f), 0f);
