@@ -1,0 +1,18 @@
+[
+{"id":"00_fachada","titulo":"","texto":"Hola, bienvenidos al Centro de Innovación. Soy su guía, y hoy vamos a recorrer juntos sus dos pisos."},
+{"id":"01_piso1","titulo":"Piso 1 · Melgarejo|Experiencias inmersivas","texto":"Comenzamos en el piso uno, en el nivel Melgarejo, donde están las experiencias inmersivas."},
+{"id":"02_galeria","titulo":"Galería holográfica","texto":"En la galería holográfica aparecen el corsario Francis Drake y su galeón. Al lado, en el arenero, la bahía cambia cuando movemos la arena."},
+{"id":"03_astronomia","titulo":"Cielo de Elqui","texto":"Este es el Cielo de Elqui. Al tocar las estrellas se dibujan constelaciones, como Orión y la Cruz del Sur."},
+{"id":"04_oceano","titulo":"Bajo el mar","texto":"Bajo el mar, el piso es el fondo marino. Al tocarlo, los peces se apartan y vuelven a nadar a nuestro alrededor."},
+{"id":"05_maqueta","titulo":"Maqueta viva de la bahía","texto":"La maqueta viva muestra la bahía de Coquimbo, con su marea y sus barcos navegando."},
+{"id":"06_bahia","titulo":"Bahía pirata","texto":"En la bahía pirata es de noche. Hay barriles, monedas, y un cofre del que aparece Drake."},
+{"id":"07_navegacion","titulo":"Navega en barco","texto":"Y aquí tomamos el timón. Navegamos de noche, con el horizonte alrededor y el cielo lleno de estrellas."},
+{"id":"08_piso2","titulo":"Piso 2|Salas de innovación","texto":"Ahora subimos al piso dos, el de innovación. Espacios para aprender, crear y encontrarse."},
+{"id":"09_agora","titulo":"Ágora","texto":"En el ágora se hacen conversatorios, charlas y encuentros con familias y mentores."},
+{"id":"10_innovacion","titulo":"Innovación y aprendizaje","texto":"En la sala de aprendizaje hay talleres de programación, inteligencia artificial y robótica."},
+{"id":"11_cowork","titulo":"Cowork","texto":"El cowork, tras los ventanales, tiene mesas compartidas para trabajar y desarrollar proyectos."},
+{"id":"12_videojuegos","titulo":"Videojuegos","texto":"En la sala de videojuegos se juega en equipo, y también se aprende a crear juegos propios."},
+{"id":"13_rv","titulo":"Realidad aumentada y virtual","texto":"En realidad virtual, cada persona tiene su propia estación, siempre con un monitor acompañando."},
+{"id":"14_taller","titulo":"Taller de creación","texto":"Y en el taller, las ideas se vuelven prototipos, con impresión tres D, corte láser y electrónica."},
+{"id":"15_cierre","titulo":"","texto":"Este es el Centro de Innovación. Un lugar para explorar, aprender y crear. ¡Los esperamos!"}
+]

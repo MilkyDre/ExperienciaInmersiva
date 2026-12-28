@@ -1,0 +1,95 @@
+/* Referencia: 3840 x 2160 (4K). Botones >= 120 px de alto y texto >= 32 px. */
+.tour-root { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+
+.fade { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgb(0, 0, 0); opacity: 0; }
+
+.btn {
+    height: 130px; min-width: 520px; padding-left: 48px; padding-right: 48px;
+    font-size: 48px; -unity-font-style: bold; color: rgb(255, 255, 255);
+    background-color: rgb(217, 80, 31); border-width: 0; border-radius: 28px;
+    margin-left: 16px; margin-right: 16px; margin-top: 8px; margin-bottom: 8px;
+}
+.btn:hover { background-color: rgb(235, 100, 50); }
+.btn:active { background-color: rgb(170, 60, 20); }
+.btn:disabled { background-color: rgb(90, 100, 106); color: rgb(190, 200, 205); }
+.btn-secondary { background-color: rgb(40, 62, 74); }
+.btn-secondary:hover { background-color: rgb(55, 82, 98); }
+
+/* Pantalla de inicio (modo atracción) */
+.attract { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: space-between; }
+.attract-top { align-items: center; margin-top: 90px; padding: 28px 70px; background-color: rgba(8, 20, 28, 0.62); border-radius: 36px; }
+.attract-title { font-size: 92px; -unity-font-style: bold; color: rgb(255, 255, 255); }
+.attract-sub { font-size: 44px; color: rgb(205, 225, 232); margin-top: 8px; }
+.attract-bottom { align-items: center; margin-bottom: 150px; }
+.attract-hint { font-size: 38px; color: rgb(255, 255, 255); margin-bottom: 14px; background-color: rgba(8, 20, 28, 0.62); padding: 8px 30px; border-radius: 20px; }
+.btn-big { height: 170px; min-width: 900px; font-size: 64px; }
+
+/* Nombre de la sala (modo atracción) */
+.banner { position: absolute; left: 0; right: 0; bottom: 420px; align-items: center; }
+.banner-text { font-size: 72px; -unity-font-style: bold; color: rgb(255, 255, 255); background-color: rgba(8, 20, 28, 0.68); padding: 20px 64px; border-radius: 32px; }
+
+/* Ficha de sala (recorrido guiado) */
+.panel {
+    position: absolute; right: 60px; top: 60px; bottom: 60px; width: 1260px;
+    padding: 56px; background-color: rgba(10, 26, 36, 0.92); border-radius: 44px;
+}
+.panel-step { font-size: 38px; color: rgb(150, 205, 225); -unity-font-style: bold; }
+.panel-title { font-size: 76px; -unity-font-style: bold; color: rgb(255, 255, 255); white-space: normal; margin-top: 8px; }
+.progress-track { height: 20px; background-color: rgb(40, 62, 74); border-radius: 10px; margin-top: 24px; margin-bottom: 28px; }
+.progress-fill { height: 20px; background-color: rgb(224, 168, 28); border-radius: 10px; width: 0; }
+.panel-caption { font-size: 34px; color: rgb(224, 168, 28); -unity-font-style: bold; margin-top: 24px; }
+.panel-body { font-size: 40px; color: rgb(235, 245, 248); white-space: normal; margin-top: 6px; }
+.panel-item { font-size: 38px; color: rgb(220, 235, 240); white-space: normal; margin-top: 6px; }
+.panel-age { font-size: 36px; color: rgb(150, 205, 225); margin-top: 24px; white-space: normal; }
+.panel-nav { flex-direction: row; justify-content: center; margin-top: 24px; }
+.panel-nav .btn { min-width: 470px; }
+.panel-exit { align-items: center; }
+.panel-header { flex-direction: row; justify-content: space-between; align-items: center; }
+.btn-toggle { margin: 0; height: 100px; font-size: 34px; padding-left: 30px; padding-right: 30px; }
+/* Ficha minimizada: barra arriba a la derecha con la sala y la navegación */
+.panel-min { bottom: auto; width: 1100px; padding: 32px 40px; background-color: rgba(10, 26, 36, 0.86); }
+.panel-min .panel-title { font-size: 52px; }
+.panel-min .panel-nav { margin-top: 12px; }
+.panel-min .panel-nav .btn { min-width: 400px; height: 120px; font-size: 44px; }
+
+/* Accesibilidad */
+.access { position: absolute; left: 60px; bottom: 60px; flex-direction: row; }
+.btn-small { min-width: 0; height: 120px; font-size: 38px; padding-left: 36px; padding-right: 36px; background-color: rgba(40, 62, 74, 0.92); }
+
+/* Hito 3: exploración libre */
+.attract-buttons { flex-direction: row; justify-content: center; }
+.btn-big-alt { background-color: rgb(40, 62, 74); }
+.free { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.free-hint { position: absolute; left: 60px; top: 60px; max-width: 1700px; font-size: 40px; color: rgb(255, 255, 255); white-space: normal; background-color: rgba(8, 20, 28, 0.7); padding: 18px 36px; border-radius: 28px; }
+.free-exit { position: absolute; right: 60px; top: 60px; }
+/* Mapa en la esquina inferior derecha: el centro queda libre para hacer clic en el piso */
+.free-bottom { position: absolute; right: 60px; bottom: 60px; align-items: flex-end; }
+.minimap-card { padding: 20px; background-color: rgba(10, 26, 36, 0.9); border-radius: 36px; align-items: center; }
+.minimap-room { font-size: 36px; -unity-font-style: bold; color: rgb(255, 255, 255); margin-right: 28px; max-width: 960px; white-space: normal; flex-shrink: 1; }
+.minimap-header { flex-direction: row; align-items: center; justify-content: center; margin-bottom: 10px; }
+.minimap-label { position: absolute; width: 90px; height: 48px; font-size: 34px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(10, 24, 32); }
+.minimap-label-dark { color: rgb(255, 255, 255); }
+
+/* Hito 4: timón de la sala del barco */
+.helm { position: absolute; bottom: 40px; width: 700px; align-items: center; padding: 20px; background-color: rgba(10, 26, 36, 0.55); border-radius: 44px; }
+.helm-left { left: 960px; }
+.helm-right { right: 60px; bottom: 770px; }
+.helm-caption { font-size: 44px; -unity-font-style: bold; color: rgb(255, 255, 255); margin-bottom: 10px; }
+
+/* Hito 5: pista al entrar a una sala inmersiva */
+.toast { position: absolute; top: 190px; left: 60px; right: 1400px; font-size: 44px; -unity-font-style: bold; -unity-text-align: middle-center; white-space: normal; color: rgb(255, 255, 255); background-color: rgba(8, 20, 28, 0.82); padding: 24px 48px; border-radius: 36px; }
+
+/* Hito 7: modo calma */
+.btn-calm { margin-right: 24px; }
+.btn-active { background-color: rgb(46, 125, 96); }
+
+/* Círculo que sigue al mouse (kiosco en PC): ayuda a no perder la flecha */
+.cursor-ring { position: absolute; width: 96px; height: 96px; margin-left: -48px; margin-top: -48px; border-radius: 48px; border-width: 7px; border-color: rgb(255, 199, 51); background-color: rgba(255, 199, 51, 0.16); }
+.cursor-ring-dot { position: absolute; left: 38px; top: 38px; width: 6px; height: 6px; border-radius: 3px; background-color: rgb(255, 199, 51); }
+.cursor-ring-ui { border-color: rgb(255, 255, 255); background-color: rgba(255, 255, 255, 0.12); }
+.cursor-ring-press { width: 76px; height: 76px; margin-left: -38px; margin-top: -38px; border-radius: 38px; background-color: rgba(255, 199, 51, 0.38); }
+.cursor-ring-press .cursor-ring-dot { left: 28px; top: 28px; }
+
+/* Centro de dos pisos: selector de piso del mapa */
+.minimap-floors { flex-direction: row; justify-content: center; margin-bottom: 12px; }
+.btn-floor { height: 96px; min-width: 300px; margin-left: 10px; margin-right: 10px; }

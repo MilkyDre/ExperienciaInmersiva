@@ -1,0 +1,50 @@
+﻿# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vs/
+.idea/
+.vscode/
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+*.app
+crashlytics-build.properties
+/[Aa]ssets/[Aa]ssetStoreTools*
+/[Aa]ssets/Plugins/Editor/JetBrains*
+.consulo/
+InitTestScene*.unity*
+# Herramientas locales
+tools/**/bin/
+tools/**/obj/
+__pycache__/
+.DS_Store
+
+# El runner .NET de tools/ sÃ­ se versiona
+!tools/**/*.csproj
+
+# Configuración local de Unity-MCP (trae rutas y credenciales de cada PC)
+.mcp.json

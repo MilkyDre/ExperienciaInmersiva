@@ -1,0 +1,123 @@
+{
+ "nota": "Coworking del 3er nivel (estudio de casos: atrio que conecta los niveles, UC y Scion). El kiosco no sube: se ve desde el ágora por el patio de luz. Coordenadas de planta; yaw = giro en Unity.",
+ "room": 2,
+ "vacio": {
+  "x0": 22.8,
+  "x1": 25.4,
+  "z0": 5.2,
+  "z1": 8.6
+ },
+ "nivel": {
+  "x0": 17.0,
+  "x1": 30.6,
+  "z0": 3.2,
+  "z1": 11.0
+ },
+ "alto": 3.0,
+ "baranda": 1.1,
+ "items": [
+  {
+   "kind": "escritorio_cowork",
+   "x": 26.6,
+   "z": 6.9,
+   "w": 2.4,
+   "d": 1.6,
+   "h": 1.1,
+   "yaw": -90,
+   "note": "mesa compartida con lámparas y notebooks"
+  },
+  {
+   "kind": "escritorio_cowork",
+   "x": 28.4,
+   "z": 6.9,
+   "w": 2.4,
+   "d": 1.6,
+   "h": 1.1,
+   "yaw": -90,
+   "note": "mesa compartida"
+  },
+  {
+   "kind": "cabina_telefonica",
+   "x": 23.4,
+   "z": 10.2,
+   "w": 1.1,
+   "d": 1.1,
+   "h": 2.3,
+   "yaw": 0,
+   "note": "cabina para llamadas"
+  },
+  {
+   "kind": "cabina_telefonica",
+   "x": 24.7,
+   "z": 10.2,
+   "w": 1.1,
+   "d": 1.1,
+   "h": 2.3,
+   "yaw": 0,
+   "note": "cabina para llamadas"
+  },
+  {
+   "kind": "jardinera",
+   "x": 26.6,
+   "z": 10.2,
+   "w": 1.2,
+   "d": 1.2,
+   "h": 0.6,
+   "yaw": 0,
+   "note": ""
+  },
+  {
+   "kind": "sofa",
+   "x": 23.2,
+   "z": 3.9,
+   "w": 0.9,
+   "d": 0.9,
+   "h": 0.6,
+   "yaw": 180,
+   "note": "rincón informal"
+  },
+  {
+   "kind": "sofa",
+   "x": 24.4,
+   "z": 3.9,
+   "w": 0.9,
+   "d": 0.9,
+   "h": 0.6,
+   "yaw": 180,
+   "note": "rincón informal"
+  },
+  {
+   "kind": "jardinera",
+   "x": 26.9,
+   "z": 3.9,
+   "w": 1.2,
+   "d": 1.2,
+   "h": 0.6,
+   "yaw": 0,
+   "note": ""
+  }
+ ],
+ "personas": [
+  {
+   "x": 25.75,
+   "z": 6.4,
+   "rumbo": 180,
+   "actividad": "Idle",
+   "note": "apoyada en la baranda: saluda al grupo cuando se detiene en el ágora"
+  },
+  {
+   "x": 27.25,
+   "z": 7.4,
+   "rumbo": 180,
+   "actividad": "Tinker",
+   "note": "trabajando en la mesa compartida"
+  },
+  {
+   "x": 25.1,
+   "z": 9.05,
+   "rumbo": 270,
+   "actividad": "Idle",
+   "note": "saliendo de la cabina"
+  }
+ ]
+}

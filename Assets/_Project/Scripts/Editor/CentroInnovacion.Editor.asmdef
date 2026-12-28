@@ -1,0 +1,21 @@
+{
+  "name": "CentroInnovacion.Editor",
+  "rootNamespace": "CentroInnovacion.Editor",
+  "references": [
+    "CentroInnovacion.Core",
+    "CentroInnovacion.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.InputSystem",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [ "Editor" ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
