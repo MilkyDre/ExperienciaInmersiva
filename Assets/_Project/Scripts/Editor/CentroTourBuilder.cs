@@ -26,6 +26,8 @@ namespace CentroInnovacion.Editor
     public static class CentroTourBuilder
     {
         public const string ScenePath = "Assets/_Project/Scenes/Centro_Tour.unity";
+        /// <summary>Distribución según los planos 2026; la genera tools/planos/distribucion.py.</summary>
+        public const string PlanosScenePath = "Assets/_Project/Scenes/Centro_Planos.unity";
         const string Dir = "Assets/_Project/Art/Models/CentroIFC";
         const string LayoutPath = ProjectPaths.Root + "/Data/centro_layout.json";
         const string InfoPath = ProjectPaths.Root + "/Data/centro_info.json";

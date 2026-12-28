@@ -437,7 +437,7 @@ namespace CentroInnovacion.Editor
 
         static void Bake(float texels, int samples, int size)
         {
-            if (SceneManager.GetActiveScene().path != CentroTourBuilder.ScenePath) throw new InvalidOperationException("Abrir Centro_Tour.");
+            string abierta = SceneManager.GetActiveScene().path; if (abierta != CentroTourBuilder.ScenePath && abierta != CentroTourBuilder.PlanosScenePath) throw new InvalidOperationException("Abrir Centro_Planos o Centro_Tour.");
             string p = ProjectPaths.Root + "/Data/URP/Luz_Piso2.lighting"; var s = AssetDatabase.LoadAssetAtPath<LightingSettings>(p);
             if (s == null) { s = new LightingSettings(); AssetDatabase.CreateAsset(s, p); }
             s.bakedGI = true; s.realtimeGI = false; s.mixedBakeMode = MixedLightingMode.IndirectOnly; s.lightmapper = LightingSettings.Lightmapper.ProgressiveCPU; s.directionalityMode = LightmapsMode.NonDirectional;
