@@ -83,7 +83,7 @@ def builtin(i):
             for s in (-1, 1):
                 n = np.zeros(3); n[ax] = s; u = np.zeros(3); u[(ax + 1) % 3] = 1; w = np.cross(n, u); k = len(V)
                 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1)): V.append((n + a * u + b * w) / 2); N.append(n); U.append(((a + 1) / 2, (b + 1) / 2))
-                T += [[k, k + 2, k + 1], [k, k + 3, k + 2]]
+                T += [[k, k + 1, k + 2], [k, k + 2, k + 3]]
         return dict(name='Cube', v=np.array(V), n=np.array(N), uv=np.array(U), tri=np.array(T), sub=np.zeros(len(T), int))
     if i in (10206, 10207, 10208):   # cilindro, esfera, capsula
         m, nr = 32, {10206: 0, 10207: 16, 10208: 16}[i]; V, N, U, T = [], [], [], []

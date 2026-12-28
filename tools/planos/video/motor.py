@@ -78,7 +78,7 @@ class Motor:
         cel = np.floor(c3[:, 0] / 5).astype(int) + 10; o = np.lexsort((I, cel, M)); T, M, I, cel = T[o], M[o], I[o], cel[o]; cam = np.nonzero(np.concatenate([[True], (M[1:] != M[:-1]) | (I[1:] != I[:-1]) | (cel[1:] != cel[:-1])]))[0]; fin = np.append(cam[1:], len(T))
         X = P[T.reshape(-1), :3]; s.lo = np.minimum.reduceat(X, cam * 3); s.hi = np.maximum.reduceat(X, cam * 3); s.ini, s.num, s.rm = cam * 3, (fin - cam) * 3, M[cam]
         s.prog = c.program(vertex_shader=VS, fragment_shader=FS.replace('#version 430', '#version 430')); s.vb = c.buffer(VB.tobytes()); s.ib = c.buffer(T.astype('<u4').tobytes()); s.vao = c.vertex_array(s.prog, [(s.vb, '3f 4f1 2f 4f2', 'p', 'n', 'uv', 'gi')], s.ib)
-        print('render:', len(P), 'vertices', len(T), 'triangulos', len(cam), 'tramos', flush=True); s.tex = {}; s.din = []; s.fondo = (.0, .0, .0, 1) if min(a[4] for a in salas) < -1 else (.75, .88, 1.05, 1); s.fase = 0.
+        print('render:', len(P), 'vertices', len(T), 'triangulos', len(cam), 'tramos', flush=True); s.tex = {}; s.din = []; s.previa = False; s.fondo = (.0, .0, .0, 1) if min(a[4] for a in salas) < -1 else (.75, .88, 1.05, 1); s.fase = 0.
         s.blanco = c.texture((1, 1), 4, b'\xff' * 4)
         for m in s.mats:
             if m['nombre'] == 'Maqueta_Blanca': m['col'] = [.36, .33, .26, 1]      # sin esto se quema bajo su foco
@@ -161,9 +161,16 @@ class Motor:
     def _pasada(s, VP, ojo, simple, corte=(0, 0, 0, 1), solo=None):
         s.uni(VP=VP, M=np.eye(4), ojo=tuple(ojo), simple=simple, corte_y=corte, fase=s.fase, rumbo=s.rumbo, deck=(18.8, -2.43, 1.9, 1.3), hz=((-1.98 + 3.52) / (3.55 - .37 - .03), 48.))
         pl = np.array([VP[3] + VP[0], VP[3] - VP[0], VP[3] + VP[1], VP[3] - VP[1], VP[3] + VP[2]]); cen, ex = (s.lo + s.hi) / 2, (s.hi - s.lo) / 2; v = np.all(cen @ pl[:, :3].T + pl[:, 3] + ex @ np.abs(pl[:, :3]).T > 0, 1)
-        dist = np.linalg.norm(np.maximum(np.abs(cen - ojo) - ex, 0), axis=1); v &= (np.linalg.norm(ex, axis=1) / np.maximum(dist, .1) > (.004 if not simple else .012)) 
+        dist = np.linalg.norm(np.maximum(np.abs(cen - ojo) - ex, 0), axis=1); v &= (np.linalg.norm(ex, axis=1) / np.maximum(dist, .1) > (.004 if not simple else .025)) 
         if solo is not None: v &= solo
         c = s.c; c.enable(moderngl.DEPTH_TEST); c.enable_direct(0x3000); c.depth_func = '<='; c.disable(moderngl.BLEND); idx = np.nonzero(v)[0]; tr = []
+        if not simple and s.previa:      # solo profundidad primero: el shader caro corre una vez por pixel
+            if not hasattr(s, 'pz'): s.pz = c.program(vertex_shader='#version 430\nin vec3 p; uniform mat4 VP; uniform vec4 cy; void main(){gl_Position=VP*vec4(p,1.);}'.replace('uniform vec4 cy; ', ''), fragment_shader='#version 430\nvoid main(){}'); s.vz = c.vertex_array(s.pz, [(s.vb, '3f 4x1 2x4 4x2', 'p')], s.ib)
+            s.pz['VP'].write(VP.T.astype('<f4').tobytes()); c.disable_direct(0x3000); c.fbo.color_mask = False, False, False, False; op = np.array([not (m['transp'] or m['corte']) for m in s.mats])[s.rm]; cu = np.array([bool(m.get('doble') or m['modo'] in (1, 2, 3, 4, 5, 6)) for m in s.mats])[s.rm]
+            for dob in (False, True):
+                (c.disable if dob else c.enable)(moderngl.CULL_FACE); l = np.nonzero(v & op & (cu == dob))[0]; l = l[np.argsort(s.ini[l])]
+                if len(l): s._tramos(l, s.vz)
+            c.fbo.color_mask = True, True, True, True; c.enable_direct(0x3000)
         gm = {}
         for i in idx: gm.setdefault(int(s.rm[i]), []).append(i)
         for k in sorted(gm, key=lambda k: dist[gm[k]].min()):
@@ -176,12 +183,12 @@ class Motor:
         for v_, m, M, _ in s.din:
             if m.get('transp'): s.uni(M=M() if callable(M) else M); s._mat(m); v_.render()
         s.c.fbo.depth_mask = True; c.disable(moderngl.BLEND)
-    def _tramos(s, l):
+    def _tramos(s, l, vao=None):
         a, n = s.ini[l], s.num[l]; k = 0
         while k < len(l):
             q = k; 
             while q + 1 < len(l) and a[q] + n[q] == a[q + 1]: q += 1
-            s.vao.render(first=int(a[k]), vertices=int(a[q] + n[q] - a[k])); k = q + 1
+            (vao or s.vao).render(first=int(a[k]), vertices=int(a[q] + n[q] - a[k])); k = q + 1
     def _mat(s, m):
         co = m['col'](s.fase) if callable(m['col']) else m['col']; t = m.get('t'); e = m.get('e'); nn = m.get('n'); s.uni(col=tuple(co), modo=m['modo'], pbr=(m.get('metal', 0.), m.get('suave', .3), m.get('corte', 0.), 1. if m.get('transp') and m['modo'] == 0 else 0.), emi=tuple(m.get('emi', (0, 0, 0))[:3]), esc=tuple(m.get('esc', (1, 1, 0, 0))), usa=(1. if t else 0., 1. if e else 0., 1. if nn else 0., 1. if m.get('doble') or m.get('transp') else 0.), suelo=float(m.get('suelo', 0)), brillo=float(m.get('brillo', 1)), bri=tuple(m['bri'](s.fase) if callable(m.get('bri')) else m.get('bri', (1.6, 0, 4, 0))))
         (t or s.blanco).use(0); (e or s.blanco).use(1)

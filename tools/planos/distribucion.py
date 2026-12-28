@@ -32,7 +32,7 @@ def m(clave, x, t, mira=0, esc=1, mats=None, y=None, piso=None, choca=None):
 def caja(nombre, x0, x1, y0, y1, t0, t1, mat, choca=True, sombras=1, piso=None):
     if choca: ocupado.append((piso or PISO, x0, x1, t0, t1, y0, y1))
     return s.caja(nombre, x0, x1, y0, y1, t0, t1, mat, g, choca, sombras)
-def muro(eje, c, a, b, puertas=(), mat='Mod_Grafito', e=.14, y0=B, y1=-.30, alto=2.3, nombre='Tabique'):
+def muro(eje, c, a, b, puertas=(), mat='Panel_oscuro', e=.14, y0=B, y1=-.30, alto=2.3, nombre='Tabique'):
     """eje 't': muro a lo largo de x en t=c; eje 'x': a lo largo de t en x=c. puertas: [(desde, hasta)]"""
     def cj(n_, p, q, u, v, ch=True):
         if q - p > .01: caja(n_, *((p, q, u, v, c - e / 2, c + e / 2) if eje == 't' else (c - e / 2, c + e / 2, u, v, p, q)), mat, ch)
@@ -155,8 +155,7 @@ m('persona_visita1', 18.0, 12.75, 170); luz(18.5, 11.4, 2.2, 7, (.55, .65, 1)); 
 grupo('Piso -1 · Espacio 3 Galería holográfica')
 s.corre(1273015720, 4.75, .05); s.pon(1273015719, 'bounds', '{x: 14.5, y: 22.5, z: 4.7, w: 9.1}')
 s.coloca(18376386, -.2, None, None)
-listones(17.0, 20.15, 4.725, B, -.36, 1); listones(17.0, 22.48, 9.075, B, -.36, -1, 'Mod_Roble_oscuro_veta')
-piel('Muro cálido', 22.495, 4.73, 22.495, 9.07, B, -.36, 'Ref_MuroCalido', (-1, 0)); piel('Muro cálido', 14.485, 4.73, 14.485, 9.07, B, -.36, 'Ref_MuroCalido', (1, 0))
+piel('Fondo galería', 16.67, 4.725, 22.5, 4.725, B, -.36, 'Grafito_exposicion', (0, 1))      # material del fondo original
 piso('Tablas galería', 14.48, 22.5, 4.73, 9.07, B + .012, 'Mod_Tablas_oscuras')
 puffs((16.9, 6.6), (17.7, 6.75), (18.5, 6.6), (19.3, 6.75)); m('butaca', 21.7, 6.5, 300); m('butaca', 21.75, 7.8, 250); m('mesa_centro', 20.9, 7.2, 20, .8); plantas((22.0, 8.6, 1.4), (14.95, 5.1, 1.3))
 m('persona_publico2', 17.7, 6.75, 0); m('persona_publico5', 19.3, 6.75, 0); m('persona_visita1', 19.55, 5.75, 300); puffs((15.1, 8.3), (15.9, 8.45))
@@ -203,7 +202,6 @@ for x, t in ((13.85, .75), (13.85, 4.15), (13.85, 2.45)):
 for (x, t, h) in ((13.85, .75, .8), (13.85, 4.15, .8)): caja('Farol del muelle', x - .06, x + .06, B + .95, B + 1.13, t - .06, t + .06, 'Barco_Farol', False, 0)
 for tid, x, t in ((1097786086, 10.25, .85), (1196455551, 10.9, .8), (1816954095, 10.5, 1.45), (1806944943, 11.75, .85)): s.coloca(tid, x, None, t)
 s.pon(1665580992, 'bounds', '{x: 9.8, y: 13.8, z: 0.4, w: 4.55}')
-piel('Tablas del muelle', 9.80, 4.57, 9.80, 4.27, B, -.36, 'Mod_Tablas_oscuras', (1, 0)); piel('Tablas del muelle', 9.80, 2.13, 9.80, .32, B, -.36, 'Mod_Tablas_oscuras', (1, 0))
 puffs((12.6, .95), (13.15, 1.5), (11.0, 3.95), (11.75, 4.1), (12.5, 4.0), (13.2, 3.75)); cojines((12.4, 2.0), (12.6, 3.1))
 m('persona_visita2', 13.35, 3.1, 95); luz(11.6, 2.45, 2.6, 5, (1, .75, .48), -1.1); luz(18.6, 2.4, 1.6, 6, (.55, .7, 1), -.9); luz(21, 2.4, .8, 4, (.5, .65, 1), -1.4)
 texto('ESPACIO 4 · NAVEGA EN BARCO', 15.7, -1.02, 4.75, 180, .02)
@@ -211,8 +209,8 @@ texto('ESPACIO 4 · NAVEGA EN BARCO', 15.7, -1.02, 4.75, 180, .02)
 # --- Hall del Espacio Inmersivo (recepcion por Aldunate)
 grupo('Piso -1 · Recepción Espacio Inmersivo')
 piso('Tablas hall', 1.9, 9.64, 2.0, 8.92, B + .012, 'Mod_Tablas')
-listones(1.95, 9.6, 1.965, B, -.36, 1); listones(4.62, 8.15, 8.925, B, -.36, -1)
-listones(4.25, 5.85, 9.64, B, -.36, -1, eje='x'); listones(7.95, 8.9, 9.64, B, -.36, -1, eje='x')
+
+
 m('meson_recepcion', 3.35, 3.35, 180, mats=None); m('meson_recepcion', 5.15, 3.35, 180); m('panel_recepcion', 4.25, 2.05, 180, (1.0, 1.0, 1)); m('persona_recepcion', 3.5, 2.75, 180); m('silla_trabajo', 5.0, 2.7, 180)
 s.corre(218500621, 6.55 - 20.3, 5.55 - 3.4 - .0); s.corre(248011034, 6.55 - 20.3, 5.55 - 3.4)
 for f, v in (('bounds', '{x: 4.4, y: 8.8, z: 4.2, w: 7}'), ('boatCenter', '{x: 6.11, y: -2.6, z: -5.48}')): s.pon(218500622, f, v)
@@ -222,8 +220,8 @@ for t in (3.0, 5.5, 7.8): linea(2.4, 9.2, t - .03, t + .03)
 for x, t in ((3.4, 4.0), (6.6, 4.2), (4.0, 7.2), (7.6, 7.2)): luz(x, t, 2.6, 6)
 luz(1.0, 7, 1.6, 5); m('persona_visita1', 6.3, 6.75, 0); m('persona_visita2', 7.4, 6.8, 340)
 caja('Friso recepción', 1.95, 9.6, -.98, -.325, 2.12, 2.2, 'Mod_Muro_blanco', False)      # tapa la viga y el muro coplanares
-texto('ESPACIO INMERSIVO', 7.75, -1.15, 1.99 + .05, 180, .042, (255, 214, 150)); texto('BAÑOS', 8.85, -.98, 8.91, 0, .022); texto('BODEGA', 4.1, -.98, 8.91, 0, .022)
-texto('MAQUETA VIVA DE LA BAHÍA', 6.55, -.9, 8.86, 0, .024)
+texto('ESPACIO INMERSIVO', 7.75, -1.15, 1.99 + .05, 180, .042, (40, 44, 48)); texto('BAÑOS', 8.85, -.98, 8.91, 0, .022, (40, 44, 48)); texto('BODEGA', 4.1, -.98, 8.91, 0, .022, (40, 44, 48))
+texto('MAQUETA VIVA DE LA BAHÍA', 6.55, -.9, 8.86, 0, .024, (40, 44, 48))
 
 # --- Hub de Innovacion (Melgarejo)
 grupo('Piso -1 · Hub de Innovación')
@@ -231,7 +229,7 @@ piso('Tablas hub', 22.72, 49.45, 2.12, 9.1, B + .012, 'Mod_Tablas'); piso('Tabla
 piso('Alfombra reuniones', 35.35, 44.72, 9.2, 13.47, B + .012, 'Mod_Alfombra')
 caja('Escenario', 22.72, 25.75, B, B + .36, .34, 13.46, 'Mod_Roble_oscuro'); piso('Tablas escenario', 22.72, 25.75, .34, 13.46, B + .365, 'Mod_Tablas'); caja('Luz del escenario', 25.752, 25.765, B + .30, B + .325, .36, 13.44, 'Mod_Led', False, 0)
 for t in (4.2, 9.6): caja('Peldaño', 25.75, 26.1, B, B + .18, t - .8, t + .8, 'Mod_Roble_oscuro')
-listones(.34, 4.6, 22.70, B + .36, -.36, 1, eje='x'); listones(9.35, 13.46, 22.70, B + .36, -.36, 1, eje='x'); piel('Fondo escenario', 22.70, 4.6, 22.70, 9.35, B + .36, -.36, 'Mod_Fieltro_oscuro', (1, 0))
+
 for t in (5.3, 8.6): m('panel_pantalla', 22.72, t, 90, y=-1.75)
 for k, t in enumerate((5.0, 6.35, 7.7)): m('sillon_charla', 23.9, t, 90 + (6.35 - t) * -8, y=B + .365, piso=1); m(f'persona_panel{k + 1}', 23.95, t, 90 + (6.35 - t) * -8, y=B + .365 + .02)
 m('atril', 24.9, 9.0, 90, y=B + .365); m('mesa_auxiliar', 24.6, 5.7, y=B + .365); plantas(); m('potted_plant_02', 23.3, 1.2, 0, 1.6, y=B + .365); m('potted_plant_02', 23.3, 12.7, 90, 1.6, y=B + .365)
@@ -244,10 +242,9 @@ for c, x in enumerate((27.4, 28.4, 29.4, 30.4, 31.4)):
         if (c * 7 + r * 5) % 6 == 0: gente += 1; m(f'persona_publico{gente % 6 + 1}', x, t, 270)
 for t, mir in ((1.0, 180), (12.95, 0)): m('sofa_modular', 33.4, t, mir); m('butaca', 31.7, t + (.9 if t < 5 else -.9), 90); m('butaca', 35.0 if t < 5 else 34.6, t + (1.3 if t < 5 else -1.5), 240 if t < 5 else 290); m('mesa_centro', 33.3, t + (1.35 if t < 5 else -1.35), 0); m('alfombra_redonda', 33.3, t + (1.3 if t < 5 else -1.3), y=B + .028)
 puffs((32.2, 2.95), (34.4, 3.0), (29.9, 1.0), (29.2, 1.5), (30.0, 1.9), (32.4, 10.9), (34.3, 10.8), (28.0, 12.6), (28.8, 12.9), (29.5, 12.3), (28.4, 11.9)); m('mesa_centro', 29.2, 12.5, 40, .7)
-listones(26.6, 36.9, .33, B, -.36, 1); listones(26.2, 35.1, 13.465, B, -.36, -1)
+
 # bar y cocina
 caja('Barra', 37.0, 43.6, B, B + 1.05, 2.45, 2.95, 'Mod_Roble'); caja('Cubierta de la barra', 36.9, 43.7, B + 1.05, B + 1.10, 2.38, 3.05, 'Mod_Blanco_mesa', False); caja('Barra lateral', 36.95, 37.45, B, B + 1.05, 2.12, 2.45, 'Mod_Roble')
-piel('Muro cocina', 37.55, 2.10, 46.8, 2.10, B, -.36, 'Mod_Tapete_verde', (0, 1)); 
 for y in (B + 1.45, B + 1.85): caja('Repisa', 38.2, 43.2, y, y + .03, 2.10, 2.32, 'Mod_Roble', False)
 for k in range(22): x = 38.35 + k * .22; h = (.18, .24, .14, .21)[k % 4]; y = B + (1.48 if k % 3 else 1.88); caja('Frasco', x - .045, x + .045, y, y + h, 2.16, 2.26, ('Mod_Ceramica', 'Mod_Plastico_mostaza', 'Mod_Vidrio_ambar', 'Mod_Ceramica_terracota')[k % 4], False)
 for k in range(8): m('taburete_alto', 37.5 + k * .8, 3.45, 0)
@@ -267,12 +264,12 @@ for x0, x1, nm in ((35.45, 39.95, 'SALA DE REUNIONES 2'), (40.15, 44.7, 'SALA DE
     m('panel_pantalla_b', c, 13.46, 0, y=-1.85); texto(nm, c, -.62, 9.10, 0, .024); linea(x0 + .5, x1 - .5, 10.55, 10.61); linea(x0 + .5, x1 - .5, 12.3, 12.36); luz(c, 11.4, 2.6, 5.5)
 # recepcion Melgarejo
 m('meson_recepcion', 45.3, 3.7, 90); m('panel_recepcion', 46.0, 2.14, 180, (.6, 1, 1)); m('persona_recepcion', 44.6, 3.7, 90); m('sofa_modular', 48.75, 3.6, 270); puffs((47.6, 3.0), (47.5, 4.2)); plantas((49.0, 5.2, 1.5), (49.0, 2.6, 1.3), (45.3, 8.7, 1.3), (36.3, .8, 1.6), (26.6, 1.0, 1.7), (26.7, 12.8, 1.7), (35.0, 9.6, 1.2)); m('totem_directorio', 47.7, 8.7, 330)
-listones(46.35, 49.4, 9.14, B, -.36, -1)
+
 for t in (3.6, 5.15, 7.55, 8.8): linea(26.4, 48.8, t - .03, t + .03)
 for t in (1.4, 11.9): linea(26.4, 34.8, t - .03, t + .03)
 for x in (24.1,): linea(x - .03, x + .03, 1.2, 12.6)
 for x, t in ((24.2, 4.8), (24.2, 8.2), (28.5, 5), (28.5, 9), (32, 7), (33, 1.9), (33, 12), (28.5, 1.8), (28.8, 12), (37.5, 6.3), (41, 6.3), (44.5, 6.3), (47.6, 4), (47.6, 7.5)): luz(x, t, 2.6, 6.5)
-texto('HUB DE INNOVACIÓN', 22.76, -.72, 6.95, 90, .05, (255, 214, 150)); texto('BIENVENIDOS AL HUB', 46.0, -.75, 2.2, 180, .03, (255, 214, 150)); texto('CAFÉ', 40.7, -.8, 2.13, 180, .035, (255, 214, 150))
+texto('HUB DE INNOVACIÓN', 22.76, -.72, 6.95, 90, .05, (40, 44, 48)); texto('BIENVENIDOS AL HUB', 46.0, -.75, 2.2, 180, .03, (40, 44, 48)); texto('CAFÉ', 40.7, -.8, 2.13, 180, .035, (40, 44, 48))
 
 # ================================================================ PISO 1 (en Unity: "Piso 2")
 PISO = 2
@@ -284,12 +281,12 @@ m('persona_laptop2', 1.55, 4.08, 0); m('gabinete', 2.5, 2.42, 180); m('gabinete'
 grupo('Piso 1 · Recepción y recibidor')
 m('panel_recepcion', 6.6, 6.12, 180); m('meson_recepcion', 6.6, 7.35, 180); m('persona_recepcion', 6.9, 6.72, 180); m('totem_directorio', 5.55, 10.9, 90)
 piso('Tablas recibidor', 9.3, 14.2, 6.05, 9.05, .012, 'Mod_Tablas'); piso('Tablas recibidor', 4.95, 9.3, 6.05, 9.22, .012, 'Mod_Tablas')
-listones(9.95, 14.35, 6.05, 0, 2.85, 1); s.coloca(98717800, 12.2, None, 6.13, 180)
+s.coloca(98717800, 12.2, None, 6.13, 180)
 # los cuatro pilares con los visores (realidad aumentada y virtual)
 for k, x in enumerate((7.35, 9.4, 11.35, 13.35)):
     m('soporte_vr', x, 12.15, 0); piso('Aro', x - .75, x + .75, 11.4, 12.9, .016, 'Mod_Fieltro_oscuro'); caja('Aro de luz', x - .33, x + .33, .0, .035, 11.82, 12.48, 'Mod_Led_cian', False, 0)
     m('foco_cilindro', x, 12.15, y=3.38)
-listones(6.3, 14.2, 13.46, 0, 2.85, -1, 'Mod_Roble_oscuro_veta'); s.coloca(1017538948, 9.2 + .0, None, 13.38, 0); texto('REALIDAD AUMENTADA Y VIRTUAL', 12.35, 2.2, 13.40, 0, .03, (158, 238, 255))
+s.coloca(1017538948, 9.2 + .0, None, 13.38, 0); texto('REALIDAD AUMENTADA Y VIRTUAL', 12.35, 2.2, 13.40, 0, .03, (40, 44, 48))
 m('persona_visita1', 11.35, 11.35, 180); m('persona_guia', 10.3, 11.5, 150)
 m('alfombra_redonda', 10.6, 8.55, y=.02); m('sofa_modular', 10.6, 9.75, 0); m('butaca', 9.2, 8.6, 90); m('butaca', 12.0, 8.55, 270); m('mesa_centro', 10.6, 8.6, 15, .85); puffs((13.2, 7.4), (13.75, 8.1), (13.1, 9.3), (13.7, 9.8), (8.0, 9.6), (7.4, 10.0)); m('persona_publico2', 9.2, 8.6, 90)
 plantas((5.5, 13.0, 1.6), (13.85, 6.6, 1.4), (5.3, 9.5, 1.2), (8.2, 6.5, 1.2), (13.9, 11.0, 1.2)); m('estante_visores', 5.9, 13.2, 0)
@@ -315,7 +312,7 @@ texto('IMPRESIÓN 3D', 27.9, 2.5, .36, 180, .035, (255, 170, 90))
 grupo('Piso 1 · Cowork')
 for t in (10.55, 12.45): linea(15.2, 24.8, t - .03, t + .03, y=2.78)
 for x in (16.3, 20.0, 23.7): luz(x, 11.5, 3.6, 7, y=2.7)
-listones(15.4, 24.9, 13.44, .75, 2.55, -1)
+
 for i, x in enumerate((16.3, 20.0, 23.7)):
     for j, t in enumerate((10.55, 12.45)):
         y = y_alto(x); m(('mesa_equipo', 'mesa_equipo_b')[(i + j) % 2], x, t, 0, (.8, 1, .72))

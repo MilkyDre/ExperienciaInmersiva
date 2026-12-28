@@ -14,6 +14,8 @@ En los planos los pisos se llaman **Piso 1** y **Piso -1**. En los nombres inter
 
 Las experiencias (barco, peces, constelaciones, hologramas, maqueta, bahía pirata) son las mismas: se reubicaron y se agregaron puffs, cojines, sofás y visitantes. La pantalla del barco se adaptó a la sala del plano.
 
+Los muros usan los materiales de `Centro_Tour`: los exteriores van sin revestir, los tabiques nuevos usan `Panel_oscuro` o `Mod_Muro_blanco`, y el fondo de la galería usa `Grafito_exposicion`.
+
 ## Al abrir en Unity
 
 1. Abrir `Centro_Planos` y dejar que importe.
