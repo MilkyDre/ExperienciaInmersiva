@@ -7,14 +7,14 @@ FPS, FUN = 24, 14; AZ = os.path.join(motor.A, 'Fonts'); y = -1.95
 # toma: titulo, bajada, segundos, exposicion, fov, [(ojo, objetivo), ...] con (x, t del plano, altura)
 V = {
 1: dict(piso='alto', portada=('Piso 1 · Primera sección', 'Centro de Innovación · Coquimbo'), nombre='Video_1_Piso_1_recibidor', tomas=[
-    ('Recepción', 'Bienvenida y orientación', 6.5, 1.25, 66, [((12.9, 9.0, 1.65), (6.6, 7.2, 1.15)), ((10.4, 7.0, 1.62), (6.0, 7.3, 1.2))]),
-    ('Recibidor', 'Sofás, puffs y plantas para esperar y compartir', 7, 1.25, 66, [((7.6, 7.9, 1.6), (12.5, 10.2, 1.0)), ((8.6, 7.2, 1.6), (12.4, 11.2, 1.05))]),
-    ('Realidad aumentada y virtual', 'Cuatro pilares con visores Oculus', 8.5, 1.25, 62, [((6.0, 11.0, 1.62), (10.6, 12.3, 1.2)), ((8.6, 10.7, 1.6), (12.6, 12.3, 1.15))]),
-    ('', '', 6, 1.25, 52, [((13.9, 10.7, 1.55), (12.2, 12.6, 1.2)), ((12.6, 10.5, 1.5), (10.4, 12.6, 1.2))]),
-    ('Sala de aprendizaje', 'Clases y talleres con computadores', 8, 1.25, 66, [((15.0, 4.3, 1.75), (21.5, 1.6, 1.0)), ((16.7, 4.45, 1.8), (22.5, 1.8, 1.1))]),
+    ('Recepción', 'Bienvenida y orientación', 6.5, 1.15, 66, [((12.9, 9.0, 1.65), (6.6, 7.2, 1.15)), ((10.4, 7.0, 1.62), (6.0, 7.3, 1.2))]),
+    ('Recibidor', 'Sofás, puffs y plantas para esperar y compartir', 7, 1.15, 66, [((7.6, 7.9, 1.6), (12.5, 10.2, 1.0)), ((8.6, 7.2, 1.6), (12.4, 11.2, 1.05))]),
+    ('Realidad aumentada y virtual', 'Cuatro pilares con visores Oculus', 8.5, 1.15, 62, [((6.0, 11.0, 1.62), (10.6, 12.3, 1.2)), ((8.6, 10.7, 1.6), (12.6, 12.3, 1.15))]),
+    ('', '', 6, 1.15, 52, [((13.9, 10.7, 1.55), (12.2, 12.6, 1.2)), ((12.6, 10.5, 1.5), (10.4, 12.6, 1.2))]),
+    ('Sala de aprendizaje', 'Clases y talleres con computadores', 8, 1.15, 66, [((15.0, 4.3, 1.75), (21.5, 1.6, 1.0)), ((16.7, 4.45, 1.8), (22.5, 1.8, 1.1))]),
     ('Cowork', 'Mesas compartidas para equipos y proyectos', 8, 1.12, 66, [((14.7, 9.5, 1.85), (21, 11.9, 1.0)), ((17.8, 9.45, 1.95), (24, 12, 1.15))]),
     ('Corredor central', 'Conecta la primera sección con talleres y exposición', 6.5, 1.1, 64, [((13.6, 6.5, 1.7), (22, 6.9, 1.35)), ((17.0, 6.9, 1.7), (25, 6.9, 1.6))]),
-    ('Recibidor', 'El punto de encuentro del centro', 6.5, 1.25, 68, [((9.0, 6.9, 1.7), (12.6, 10.6, 1.05)), ((7.0, 9.2, 1.75), (12.0, 11.5, 1.05))])]),
+    ('Recibidor', 'El punto de encuentro del centro', 6.5, 1.15, 68, [((9.0, 6.9, 1.7), (12.6, 10.6, 1.05)), ((7.0, 9.2, 1.75), (12.0, 11.5, 1.05))])]),
 2: dict(piso='alto', portada=('Piso 1 · Crear y exponer', 'Taller de fabricación, sala de innovación y escenario'), nombre='Video_2_Taller_innovacion_exposicion', tomas=[
     ('Taller de fabricación', 'Impresión 3D, prototipos y herramientas', 8, 1.4, 66, [((26.3, 4.3, 2.3), (31.5, .9, 1.6)), ((28.4, 4.3, 2.25), (32.5, 1.0, 1.6))]),
     ('Impresoras 3D', 'De la idea a la pieza terminada', 7, 1.4, 52, [((30.1, 2.5, 2.05), (27.6, .8, 1.5)), ((28.9, 2.35, 1.95), (27.5, .8, 1.5))]),

@@ -284,7 +284,7 @@ piso('Tablas recibidor', 9.3, 14.2, 6.05, 9.05, .012, 'Mod_Tablas'); piso('Tabla
 s.coloca(98717800, 12.2, None, 6.13, 180)
 # los cuatro pilares con los visores (realidad aumentada y virtual)
 for k, x in enumerate((7.35, 9.4, 11.35, 13.35)):
-    m('soporte_vr', x, 12.15, 0); piso('Aro', x - .75, x + .75, 11.4, 12.9, .016, 'Mod_Fieltro_oscuro'); caja('Aro de luz', x - .33, x + .33, .0, .035, 11.82, 12.48, 'Mod_Led_cian', False, 0)
+    m('soporte_vr', x, 12.15, 0); piso('Aro', x - .75, x + .75, 11.4, 12.9, .016, 'Mod_Fieltro_oscuro'); [caja('Aro de luz', x + p, x + q, .0, .024, u, v, 'Mod_Led_cian', False, 0) for p, q, u, v in ((-.6, .6, 11.53, 11.55), (-.6, .6, 12.75, 12.77), (-.6, -.58, 11.55, 12.75), (.58, .6, 11.55, 12.75))]
     m('foco_cilindro', x, 12.15, y=3.38)
 s.coloca(1017538948, 9.2 + .0, None, 13.38, 0); texto('REALIDAD AUMENTADA Y VIRTUAL', 12.35, 2.2, 13.40, 0, .03, (40, 44, 48))
 m('persona_visita1', 11.35, 11.35, 180); m('persona_guia', 10.3, 11.5, 150)
