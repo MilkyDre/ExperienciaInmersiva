@@ -20,10 +20,12 @@ def texto(t):
 TX = [(texto('CENTRO DE'), L1), (texto('INNOVACIÓN'), L2)]; h, w = F[0].shape[:2]
 ff = subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s {w}x{h} -r 24 -i - -c:v libx264 -preset medium -crf 13 -pix_fmt yuv420p {sal}'.split(), stdin=subprocess.PIPE)
 for i, f in enumerate(F):
-    H = HS[i]; zona = np.zeros((h, w), np.uint8)
-    for _, q in TX: g = q + (q - q.mean(0)) * [.16, .22]; cv2.fillConvexPoly(zona, cv2.perspectiveTransform(g[None].astype(np.float32), H)[0].astype(int), 255)
-    x, y, a, b = cv2.boundingRect(zona); x0, y0, x1, y1 = max(0, x - 30), max(0, y - 30), min(w, x + a + 30), min(h, y + b + 30); R = f[y0:y1, x0:x1].copy(); Z = zona[y0:y1, x0:x1]
-    med = cv2.morphologyEx(cv2.cvtColor(R, cv2.COLOR_BGR2GRAY), cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8)); lum = cv2.cvtColor(R, cv2.COLOR_BGR2GRAY); M = ((lum < med * .55) & (Z > 0)).astype(np.uint8) * 255; M = cv2.dilate(M, np.ones((7, 7), np.uint8)); R = cv2.inpaint(R, M, 5, cv2.INPAINT_TELEA)
+    H = HS[i]; u = L2[1] - L2[0]; arr = L1[0] - L2[3]; e = np.array([L2[0] + (L1[0] - L2[0]) * [0, 1] - u * .11 + arr * .26, L2[1] + (L1[1] - L2[1]) * [0, 1] + u * .12 + arr * .26, L2[2] + u * .12 - arr * .05, L2[3] - u * .11 - arr * .05], np.float32)
+    g = cv2.perspectiveTransform(e[None], H)[0]; zona = np.zeros((h, w), np.uint8); cv2.fillConvexPoly(zona, np.round(g).astype(int), 255); x, y, a, b = cv2.boundingRect(zona); x0, y0, x1, y1 = max(0, x - 30), max(0, y - 30), min(w, x + a + 30), min(h, y + b + 30)
+    R = f[y0:y1, x0:x1].astype(np.float32); Z = zona[y0:y1, x0:x1] > 0; O = R.copy()
+    for cx in np.nonzero(Z.any(0))[0]:      # los listones son verticales: cada columna se interpola entre lo que hay encima y debajo del texto
+        r = np.nonzero(Z[:, cx])[0]; r0, r1 = r[0], r[-1]; ar, ab = R[max(0, r0 - 8):r0, cx].mean(0), R[r1 + 1:r1 + 7, cx].mean(0); k = ((r - r0) / max(1, r1 - r0))[:, None]; O[r, cx] = ar * (1 - k) + ab * k
+    m = cv2.GaussianBlur(Z.astype(np.float32), (5, 5), 0)[..., None]; R = R * (1 - m) + (O + np.random.default_rng(i).normal(0, 1.5, O.shape)) * m
     al = np.zeros(R.shape[:2], np.float32); T = np.array([[1, 0, -x0], [0, 1, -y0], [0, 0, 1.]])
     for t, q in TX: s = np.array([(0, 0), (t.shape[1], 0), (t.shape[1], t.shape[0]), (0, t.shape[0])], np.float32); G = T @ H @ cv2.getPerspectiveTransform(s, q.astype(np.float32)); al = np.maximum(al, cv2.warpPerspective(t, G, (R.shape[1], R.shape[0]), flags=cv2.INTER_AREA).astype(np.float32) / 255)
     al = cv2.GaussianBlur(al, (3, 3), 0)[..., None]; som = cv2.GaussianBlur(np.roll(al[..., 0], (3, 3), (0, 1)), (7, 7), 0)[..., None] * .35; R = R * (1 - som); R = R * (1 - al) + np.array([26, 28, 32.]) * al; f = f.copy(); f[y0:y1, x0:x1] = np.clip(R, 0, 255).astype(np.uint8); ff.stdin.write(f.tobytes())
