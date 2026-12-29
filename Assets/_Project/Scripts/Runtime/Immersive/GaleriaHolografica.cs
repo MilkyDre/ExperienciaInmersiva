@@ -83,7 +83,7 @@ namespace CentroInnovacion
         public override bool OnTap(Ray ray)
         {
             RaycastHit hit;
-            if (!Physics.Raycast(ray, out hit, 40f)) return false;
+            if (!Physics.Raycast(ray, out hit, 40f, ColisionRA.Recorrido)) return false;
             var tag = hit.collider.GetComponentInParent<PropTag>();
             if (tag == null || tag.kind != "pedestal_holo") return false;
             int i = System.Array.IndexOf(pedestals, tag.transform);

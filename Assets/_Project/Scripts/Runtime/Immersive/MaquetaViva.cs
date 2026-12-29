@@ -45,7 +45,7 @@ namespace CentroInnovacion
         public override bool OnTap(Ray ray)
         {
             RaycastHit hit;
-            if (!Physics.Raycast(ray, out hit, 40f)) return false;
+            if (!Physics.Raycast(ray, out hit, 40f, ColisionRA.Recorrido)) return false;
             var tag = hit.collider.GetComponentInParent<PropTag>();
             if (tag == null || tag.kind != "maqueta") return false;
             // Con una transición en curso el toque no hace nada: así nunca hay más de un cambio cada 4 s.

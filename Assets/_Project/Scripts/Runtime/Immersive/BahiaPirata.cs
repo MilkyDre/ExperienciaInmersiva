@@ -92,7 +92,7 @@ namespace CentroInnovacion
         public override bool OnTap(Ray ray)
         {
             RaycastHit hit;
-            if (!Physics.Raycast(ray, out hit, 40f)) return false;
+            if (!Physics.Raycast(ray, out hit, 40f, ColisionRA.Recorrido)) return false;
             var tag = hit.collider.GetComponentInParent<PropTag>();
             if (tag != null && tag.kind == "barril") { Burst(hit.collider.bounds.center + Vector3.up * hit.collider.bounds.extents.y); return true; }
             if (tag != null && tag.kind == "cofre") { WakeGhost(); return true; }

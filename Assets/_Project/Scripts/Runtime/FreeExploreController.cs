@@ -47,7 +47,7 @@ namespace CentroInnovacion
             // dinteles a 2,1 m quedaban cerrados y no se podía salir de la sala caminando.
             var sources = new System.Collections.Generic.List<NavMeshBuildSource>();
             var worldBounds = new Bounds(Vector3.zero, new Vector3(1000f, 200f, 1000f));
-            NavMeshBuilder.CollectSources(worldBounds, ~0, NavMeshCollectGeometry.PhysicsColliders, 0,
+            NavMeshBuilder.CollectSources(worldBounds, ~ColisionRA.Mascara, NavMeshCollectGeometry.PhysicsColliders, 0,
                 new System.Collections.Generic.List<NavMeshBuildMarkup>(), sources);
             var data = NavMeshBuilder.BuildNavMeshData(settings, sources, worldBounds, Vector3.zero, Quaternion.identity);
             if (data != null) NavMesh.AddNavMeshData(data);
@@ -181,7 +181,7 @@ namespace CentroInnovacion
             RaycastHit rh;
             // Sin triggers: los volúmenes de sala no deben frenar el rayo. Sin la capa 2 (Ignore Raycast): las mamparas de vidrio
             // detienen al visitante, pero se puede tocar el piso que se ve a través de ellas.
-            if (!Physics.Raycast(cam.ScreenPointToRay(screenPos), out rh, 80f, ~(1 << 2), QueryTriggerInteraction.Ignore)) return false;
+            if (!Physics.Raycast(cam.ScreenPointToRay(screenPos), out rh, 80f, ColisionRA.Recorrido, QueryTriggerInteraction.Ignore)) return false;
             NavMeshHit nh;
             // Si se toca un muro, camina hasta el piso más cercano frente a él.
             if (!NavMesh.SamplePosition(rh.point, out nh, 1.5f, filter)) return false;
