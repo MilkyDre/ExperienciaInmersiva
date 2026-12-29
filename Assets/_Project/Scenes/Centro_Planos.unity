@@ -70715,7 +70715,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1900000517}
   m_Layer: 0
-  m_Name: "Piso -1 \xB7 Espacio 2 Cielo de Elqui"
+  m_Name: "Piso -1 \xB7 Espacio 2 Sala de constelaciones"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -70774,7 +70774,7 @@ GameObject:
   - component: {fileID: 1900000520}
   - component: {fileID: 1900000521}
   m_Layer: 0
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -70864,7 +70864,7 @@ GameObject:
   - component: {fileID: 1900000524}
   - component: {fileID: 1900000525}
   m_Layer: 0
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -70954,7 +70954,7 @@ GameObject:
   - component: {fileID: 1900000528}
   - component: {fileID: 1900000529}
   m_Layer: 0
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -71044,7 +71044,7 @@ GameObject:
   - component: {fileID: 1900000532}
   - component: {fileID: 1900000533}
   m_Layer: 0
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -71134,7 +71134,7 @@ GameObject:
   - component: {fileID: 1900000536}
   - component: {fileID: 1900000537}
   m_Layer: 0
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -71224,7 +71224,7 @@ GameObject:
   - component: {fileID: 1900000540}
   - component: {fileID: 1900000541}
   m_Layer: 0
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -71314,7 +71314,7 @@ GameObject:
   - component: {fileID: 1900000544}
   - component: {fileID: 1900000545}
   m_Layer: 0
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -71404,7 +71404,7 @@ GameObject:
   - component: {fileID: 1900000548}
   - component: {fileID: 1900000549}
   m_Layer: 0
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -71584,7 +71584,7 @@ GameObject:
   - component: {fileID: 1900000556}
   - component: {fileID: 1900000557}
   m_Layer: 0
-  m_Name: Piso Elqui
+  m_Name: Piso constelaciones
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -73590,7 +73590,7 @@ GameObject:
   - component: {fileID: 1900000630}
   - component: {fileID: 1900000631}
   m_Layer: 0
-  m_Name: "ESPACIO 2 \xB7 CIELO DE ELQUI"
+  m_Name: "ESPACIO 2 \xB7 CONSTELACIONES"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -73668,7 +73668,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1900000628}
-  m_Text: "ESPACIO 2 \xB7 CIELO DE ELQUI"
+  m_Text: "ESPACIO 2 \xB7 CONSTELACIONES"
   m_OffsetZ: 0
   m_CharacterSize: 0.022
   m_LineSpacing: 1

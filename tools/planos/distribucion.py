@@ -142,14 +142,14 @@ luz(12.05, 6.9, 2.2, 6.5, (.35, .85, 1)); luz(12.05, 11, 2.2, 6.5, (.3, .75, 1))
 m('persona_publico3', 10.3, 8.35, 90); m('persona_visita2', 12.7, 7.0, 250); m('persona_publico1', 13.75, 8.3, 270)
 texto('ESPACIO 1 · BAJO EL MAR', 9.63, -1.02, 6.9, 270, .021); texto('ESPACIO 4 · NAVEGA EN BARCO', 9.63, -1.02, 3.2, 270, .02)
 
-# --- Espacio 2: Cielo de Elqui
-grupo('Piso -1 · Espacio 2 Cielo de Elqui')
-sala('Cielo de Elqui', 14.49, 22.49, 9.24, 13.46, 'Ref_Constelaciones', {'N': [(14.71, 16.69)], 'O': [(11.16, 13.14)]})
-piso('Cielo de estrellas', 14.48, 22.5, 9.23, 13.47, -.34, 'Ref_Constelaciones', True); piso('Piso Elqui', 14.48, 22.5, 9.23, 13.47, B + .012, 'Mod_Alfombra')
+# --- Espacio 2: Sala de constelaciones
+grupo('Piso -1 · Espacio 2 Sala de constelaciones')
+sala('Constelaciones', 14.49, 22.49, 9.24, 13.46, 'Ref_Constelaciones', {'N': [(14.71, 16.69)], 'O': [(11.16, 13.14)]})
+piso('Cielo de estrellas', 14.48, 22.5, 9.23, 13.47, -.34, 'Ref_Constelaciones', True); piso('Piso constelaciones', 14.48, 22.5, 9.23, 13.47, B + .012, 'Mod_Alfombra')
 s.corre(336986911, 1.1, 0)
 s.pon(1460324549, 'bounds', '{x: 14.5, y: 22.5, z: 9.2, w: 13.5}'); s.pon(1460324549, 'orionCenter', '{x: 17.2, y: 11.4}'); s.pon(1460324549, 'cruzCenter', '{x: 20.2, y: 11.4}')
 cojines((17.6, 10.3), (18.6, 10.25), (19.6, 10.3), (20.6, 10.25), (18.1, 11.4), (20.1, 11.45), (21.4, 11.2)); puffs((16.9, 11.5), (21.7, 10.1), (22.0, 12.3), (15.2, 10.0), (17.1, 9.75))
-m('persona_visita1', 18.0, 12.75, 170); luz(18.5, 11.4, 2.2, 7, (.55, .65, 1)); luz(15.6, 10.4, .8, 4, (.6, .7, 1)); texto('ESPACIO 2 · CIELO DE ELQUI', 15.7, -1.02, 9.05, 0, .022)
+m('persona_visita1', 18.0, 12.75, 170); luz(18.5, 11.4, 2.2, 7, (.55, .65, 1)); luz(15.6, 10.4, .8, 4, (.6, .7, 1)); texto('ESPACIO 2 · CONSTELACIONES', 15.7, -1.02, 9.05, 0, .022)
 
 # --- Espacio 3: Galeria holografica y arenero
 grupo('Piso -1 · Espacio 3 Galería holográfica')

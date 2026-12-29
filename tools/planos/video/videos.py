@@ -28,7 +28,7 @@ V = {
     ('Recepción inmersiva', 'Entrada por calle Aldunate', 7.5, 1.5, 68, [((2.3, 5.9, y), (8.5, 4.6, -2.3)), ((3.5, 5.6, y), (9.5, 5.6, -2.2))]),
     ('Maqueta viva de la bahía', 'Sofás y puffs para esperar y conversar', 6.5, 1.5, 62, [((3.0, 8.0, -1.9), (7.8, 4.6, -2.5)), ((5.0, 7.9, -1.9), (8.4, 4.9, -2.4))]),
     ('Espacio 1 · Bajo el mar', 'Peces y océano proyectados en muros y piso', 9, 1.5, 70, [((10.4, 5.5, y), (12.6, 11, -2.1)), ((11.0, 7.7, -1.9), (12.8, 13, -2.1))]),
-    ('Espacio 2 · Cielo de Elqui', 'Constelaciones del norte sobre cojines y puffs', 8, 2.0, 70, [((15.0, 9.8, -2.3), (20, 12.2, -1.1)), ((15.8, 10.9, -2.3), (21, 11.6, -.95))]),
+    ('Espacio 2 · Sala de constelaciones', 'Un cielo estrellado para mirar desde cojines y puffs', 8, 2.0, 70, [((15.0, 9.8, -2.3), (20, 12.2, -1.1)), ((15.8, 10.9, -2.3), (21, 11.6, -.95))]),
     ('Espacio 3 · Galería holográfica', 'Drake, el guía y el galeón cobran vida', 8, 1.5, 62, [((21.6, 8.3, -1.9), (17.0, 5.3, -2.15)), ((19.0, 8.3, -1.9), (17.1, 5.2, -2.1))]),
     ('Espacio 4 · Navega en barco', 'Muelle pirata y barco inmersivo', 9, 1.6, 72, [((10.6, 2.6, y), (18.5, 2.5, -2.1)), ((13.0, 2.0, -1.9), (19.5, 2.5, -2.05))]),
     ('Barco inmersivo', 'Timón, mástil y horizonte en movimiento', 9, 1.6, 72, [((15.6, 3.7, -1.9), (20.0, 2.2, -2.15)), ((16.2, 2.45, -1.8), (21.0, 2.4, -1.95))]),
@@ -70,12 +70,13 @@ if __name__ == '__main__':
     cola = {}; t0 = time.time(); hechos = 0; K = next((int(a[6:]) for a in sys.argv if a.startswith('desde=')), 1) - 1
     if K:      # reutiliza las tomas anteriores de un video ya terminado (previo=RUTA)
         ini0 = lim[K][0]; dec = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', next(a[7:] for a in sys.argv if a.startswith('previo=')), '-frames:v', str(ini0), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+        H = next((int(a[6:]) for a in sys.argv if a.startswith('hasta=')), len(lim))      # las tomas posteriores tambien se copian
         for _ in range(ini0): b_ = dec.stdout.read(1920 * 1080 * 3); assert len(b_) == 1920 * 1080 * 3; ff.stdin.write(b_)
         dec.wait()
     for i, (tm, (ini, k)) in enumerate(zip(v['tomas'], lim)):
         R = rotulo(tm, v['portada'] if i == 0 else None); R2 = rotulo(tm) if i == 0 else None; solo = {}; paso = 8
-        if i < K - 1: continue
-        for q in range(k - FUN if i == K - 1 else 0, k):
+        if i < K - 1 or i > (H if K else len(lim)): continue
+        for q in range(k - FUN if K and i == K - 1 else 0, FUN if K and i == H else k):
             b = q // paso
             if b not in solo: solo = {b: m.visibles([(*camara(tm, min(k - 1, b * paso + z), k), tm[4]) for z in (0, paso // 2, paso)], alt(camara(tm, q, k)[0]))}
             o, p = camara(tm, q, k); a = m.cuadro(o, p, tm[4], tm[3], plano=alt(o), fase=(ini + q) / FPS + 3, solo=solo[b]).astype(np.float32)
@@ -88,4 +89,8 @@ if __name__ == '__main__':
                 g = min(1, (f + 1) / 14, (total - f) / 20); ff.stdin.write(np.clip(a * g, 0, 255).astype('u1').tobytes())
             hechos += 1
         print(f'{n}: toma {i + 1}/{len(lim)} {hechos} cuadros {time.time() - t0:.0f} s', flush=True)
+    if K and H < len(lim):
+        s0 = lim[H][0] + FUN; dec = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', next(a[7:] for a in sys.argv if a.startswith('previo=')), '-vf', f"select='gte(n,{s0})'", '-vsync', '0', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+        for _ in range(total - s0): b_ = dec.stdout.read(1920 * 1080 * 3); assert len(b_) == 1920 * 1080 * 3; ff.stdin.write(b_)
+        dec.stdout.close(); dec.wait()
     ff.stdin.close(); ff.wait(); print('LISTO', final, total / FPS, 's', ff.returncode)

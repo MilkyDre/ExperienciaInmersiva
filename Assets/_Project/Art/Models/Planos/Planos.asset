@@ -2512,7 +2512,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   serializedVersion: 12
   m_SubMeshes:
   - serializedVersion: 2
@@ -2691,7 +2691,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   serializedVersion: 12
   m_SubMeshes:
   - serializedVersion: 2
@@ -2870,7 +2870,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   serializedVersion: 12
   m_SubMeshes:
   - serializedVersion: 2
@@ -3049,7 +3049,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   serializedVersion: 12
   m_SubMeshes:
   - serializedVersion: 2
@@ -3228,7 +3228,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   serializedVersion: 12
   m_SubMeshes:
   - serializedVersion: 2
@@ -3407,7 +3407,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   serializedVersion: 12
   m_SubMeshes:
   - serializedVersion: 2
@@ -3586,7 +3586,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   serializedVersion: 12
   m_SubMeshes:
   - serializedVersion: 2
@@ -3765,7 +3765,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: "Proyecci\xF3n Cielo de Elqui"
+  m_Name: "Proyecci\xF3n Constelaciones"
   serializedVersion: 12
   m_SubMeshes:
   - serializedVersion: 2
@@ -4123,7 +4123,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Piso Elqui
+  m_Name: Piso constelaciones
   serializedVersion: 12
   m_SubMeshes:
   - serializedVersion: 2

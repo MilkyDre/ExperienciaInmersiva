@@ -8,7 +8,7 @@ En los planos los pisos se llaman **Piso 1** y **Piso -1**. En los nombres inter
 
 | Piso | Espacios |
 |---|---|
-| Piso -1, lado Aldunate | Recepción inmersiva y maqueta viva · Espacio 1 Bajo el mar · Espacio 2 Cielo de Elqui · Espacio 3 Galería holográfica y arenero · Espacio 4 Muelle pirata y barco |
+| Piso -1, lado Aldunate | Recepción inmersiva y maqueta viva · Espacio 1 Bajo el mar · Espacio 2 Sala de constelaciones · Espacio 3 Galería holográfica y arenero · Espacio 4 Muelle pirata y barco |
 | Piso -1, lado Melgarejo | Hub de Innovación: escenario, auditorio, descanso, café, mesas de equipo, dos salas de reuniones y recepción |
 | Piso 1 | Administración, recepción, recibidor con cuatro pilares de visores, sala de aprendizaje, cowork, corredor, taller de fabricación, sala de innovación y escenario de exposición |
 
