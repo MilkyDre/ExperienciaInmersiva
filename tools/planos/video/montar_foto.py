@@ -3,7 +3,7 @@ Avisa en pantalla que es una visualizacion. AJ corrige el balance de blancos de 
 import sys, os, subprocess, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import videos as v; from tomas_sel import SEL
 from PIL import Image, ImageDraw, ImageFont
-AJ = {'v3_t1': (.95, 1.0, 1.08), 'v2_t1': (.97, 1.0, 1.05), 'v2_t2': (.96, 1.0, 1.07), 'v3_t8': (.94, 1.0, 1.1)}
+AJ = {'v3_t1': (.95, 1.0, 1.08), 'v2_t1': (.97, 1.0, 1.05), 'v2_t2': (.96, 1.0, 1.07), 'v3_t8': (.94, 1.0, 1.1), 'v2_t6': (.97, 1.0, 1.05), 'v1_t2': (.96, 1.0, 1.07)}
 TIT = {(1, 1): ('Recepción', 'Bienvenida y orientación'), (3, 7): ('Espacio 4 · Barco inmersivo', 'Timón, mástil y horizonte en movimiento')}
 n, C, sal = int(sys.argv[1]), sys.argv[2], sys.argv[3]; W, H, FP, FU = 2560, 1440, 24, 14; d = v.V[n]
 def rot(tm, portada=None): a = Image.fromarray((v.rotulo(tm, portada) * 255).astype('u1')).resize((W, H), Image.LANCZOS); return np.asarray(a).astype(np.float32) / 255
