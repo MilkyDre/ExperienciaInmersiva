@@ -24,6 +24,14 @@ Los muros usan los materiales de `Centro_Tour`: los exteriores van sin revestir,
 
 Esta escena se generó fuera del editor. Se revisaron las referencias del archivo, pero falta probarla en Play.
 
+## Ejecutable de Windows
+
+Con Unity cerrado, doble clic en `tools/kiosk/compilar_ejecutable.bat`. Hornea la luz si falta, compila `Builds/CentroInnovacion/CentroInnovacion.exe` y crea `Builds/CentroInnovacion.zip`. Si falla, revisar `Builds/compilacion.log`.
+
+Desde el editor: menú 31 y después **13 Compilar kiosco (Windows 4K)**, que ahora usa `Centro_Planos`.
+
+Para llevarlo a otro equipo hay que copiar la carpeta o el ZIP completos, no solo el `.exe`.
+
 ## Volver a generar
 
 ```bash

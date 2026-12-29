@@ -92,14 +92,33 @@ namespace CentroInnovacion.Editor
         }
 
         [MenuItem("Tools/Centro Innovación/13 Compilar kiosco (Windows 4K)")]
-        public static void BuildKiosk()
+        public static void BuildKiosk() { Compile(); }
+
+        /// <summary>Para tools/kiosk/compilar_ejecutable.bat (Unity -batchmode): hornea la luz si falta, compila y sale con 0 o 1.</summary>
+        public static void BuildFromCommandLine()
         {
-            // El kiosco muestra el centro de dos pisos; si esa escena no existe, el recorrido anterior.
-            string scene = File.Exists(CentroTourBuilder.ScenePath) ? CentroTourBuilder.ScenePath : TourSceneBuilder.TourScene;
+            bool ok = false;
+            try
+            {
+                if (File.Exists(CentroTourBuilder.PlanosScenePath))
+                {
+                    UnityEditor.SceneManagement.EditorSceneManager.OpenScene(CentroTourBuilder.PlanosScenePath);
+                    if (LightmapSettings.lightmaps.Length == 0) MobiliarioModernoBuilder.BakeNow();
+                }
+                ok = Compile();
+            }
+            catch (System.Exception e) { Debug.LogException(e); }
+            EditorApplication.Exit(ok ? 0 : 1);
+        }
+
+        static bool Compile()
+        {
+            // El kiosco muestra la distribución de los planos; si esa escena no existe, el centro anterior o el primer recorrido.
+            string scene = File.Exists(CentroTourBuilder.PlanosScenePath) ? CentroTourBuilder.PlanosScenePath : File.Exists(CentroTourBuilder.ScenePath) ? CentroTourBuilder.ScenePath : TourSceneBuilder.TourScene;
             if (!File.Exists(scene))
             {
                 Debug.LogError("[Centro Innovación] Falta " + TourSceneBuilder.TourScene + ". Ejecuta primero '4 Generar escena del recorrido (Tour)'.");
-                return;
+                return false;
             }
             PlayerSettings.companyName = "Municipalidad de Coquimbo";
             PlayerSettings.productName = "Centro de Innovación";
@@ -124,6 +143,7 @@ namespace CentroInnovacion.Editor
                 Debug.Log("<color=#3c3>[Centro Innovación] KIOSCO COMPILADO</color> en " + BuildDir + " (" + (report.summary.totalSize / (1024 * 1024)) + " MB). Ver docs/HITO7.md para instalarlo en el mini PC.");
             else
                 Debug.LogError("[Centro Innovación] La compilación falló: " + report.summary.result + " (" + report.summary.totalErrors + " errores). Revisa la Consola.");
+            return report.summary.result == BuildResult.Succeeded;
         }
     }
 }
