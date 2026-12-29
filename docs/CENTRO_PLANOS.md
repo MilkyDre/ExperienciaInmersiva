@@ -32,6 +32,11 @@ Desde el editor: menú 31 y después **13 Compilar kiosco (Windows 4K)**, que ah
 
 Para llevarlo a otro equipo hay que copiar la carpeta o el ZIP completos, no solo el `.exe`.
 
+### Si va lento
+
+- Abrir con `Abrir_rapido_1080p.bat` (queda junto al `.exe`) en vez del `.exe`, que usa la resolución nativa de la pantalla.
+- Plantas, sillas, mesas y personas se importan con Mesh LOD: a distancia usan menos triángulos. Al abrir el proyecto Unity reimporta esos modelos una vez.
+
 ## Volver a generar
 
 ```bash

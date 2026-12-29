@@ -26,6 +26,7 @@ if errorlevel 1 (
   echo   "%PROY%\Builds\compilacion.log"
   pause & exit /b 1
 )
+(echo @start "" "%%~dp0CentroInnovacion.exe" -screen-width 1920 -screen-height 1080 -screen-fullscreen 1)> "%PROY%\Builds\CentroInnovacion\Abrir_rapido_1080p.bat"
 echo Creando el ZIP...
 powershell -NoProfile -Command "Compress-Archive -Path '%PROY%\Builds\CentroInnovacion\*' -DestinationPath '%PROY%\Builds\CentroInnovacion.zip' -Force"
 echo.
