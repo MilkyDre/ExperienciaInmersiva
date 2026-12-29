@@ -2,7 +2,7 @@
 Cambia solo el audio del video: la imagen se copia sin recomprimir."""
 import sys, os, subprocess, wave, numpy as np
 SR = 48000; f = lambda m: 440 * 2 ** ((m - 69) / 12)
-BASE = {1: (120, [(57, 60, 64), (53, 57, 60), (48, 52, 55), (55, 59, 62)]), 2: (124, [(52, 55, 59), (48, 52, 55), (55, 59, 62), (50, 54, 57)]), 3: (116, [(50, 53, 57), (58, 62, 65), (53, 57, 60), (48, 52, 55)])}
+BASE = {1: (120, [(57, 60, 64), (53, 57, 60), (48, 52, 55), (55, 59, 62)]), 2: (124, [(52, 55, 59), (48, 52, 55), (55, 59, 62), (50, 54, 57)]), 3: (116, [(50, 53, 57), (58, 62, 65), (53, 57, 60), (48, 52, 55)]), 4: (122, [(53, 57, 60), (55, 59, 62), (57, 60, 64), (48, 52, 55)])}
 def paso(x, fc, alto=False):
     X = np.fft.rfft(x, axis=0); q = np.fft.rfftfreq(len(x), 1 / SR); g = 1 / np.sqrt(1 + (q / fc) ** 6); g = np.sqrt(np.maximum(1 - g * g, 0)) if alto else g; return np.fft.irfft(X * (g if x.ndim == 1 else g[:, None]), len(x), axis=0)
 def sierra(fr, t, n=14): return sum(np.sin(2 * np.pi * fr * k * t) / k for k in range(1, n) if fr * k < 9000)
