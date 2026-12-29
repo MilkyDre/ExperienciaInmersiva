@@ -67,10 +67,15 @@ if __name__ == '__main__':
         ims = [Image.fromarray(m.cuadro(*camara(tm, q, 3), tm[4], tm[3], plano=alt(camara(tm, q, 3)[0]), fase=3. + i * 7)).resize((640, 360), Image.LANCZOS) for i, tm in enumerate(v['tomas']) for q in range(3)]; S = Image.new('RGB', (1920, 360 * len(v['tomas']))); [S.paste(a, (640 * (i % 3), 360 * (i // 3))) for i, a in enumerate(ims)]; S.save(f'{OUT}/prueba_{n}.png'); sys.exit()
     musica(total / FPS, f'{OUT}/m{n}.wav', n); final = f'{OUT}/{v["nombre"]}.mp4'
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1920x1080', '-r', str(FPS), '-i', '-', '-i', f'{OUT}/m{n}.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', final], stdin=subprocess.PIPE)
-    cola = {}; t0 = time.time(); hechos = 0
+    cola = {}; t0 = time.time(); hechos = 0; K = next((int(a[6:]) for a in sys.argv if a.startswith('desde=')), 1) - 1
+    if K:      # reutiliza las tomas anteriores de un video ya terminado (previo=RUTA)
+        ini0 = lim[K][0]; dec = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', next(a[7:] for a in sys.argv if a.startswith('previo=')), '-frames:v', str(ini0), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+        for _ in range(ini0): b_ = dec.stdout.read(1920 * 1080 * 3); assert len(b_) == 1920 * 1080 * 3; ff.stdin.write(b_)
+        dec.wait()
     for i, (tm, (ini, k)) in enumerate(zip(v['tomas'], lim)):
         R = rotulo(tm, v['portada'] if i == 0 else None); R2 = rotulo(tm) if i == 0 else None; solo = {}; paso = 8
-        for q in range(k):
+        if i < K - 1: continue
+        for q in range(k - FUN if i == K - 1 else 0, k):
             b = q // paso
             if b not in solo: solo = {b: m.visibles([(*camara(tm, min(k - 1, b * paso + z), k), tm[4]) for z in (0, paso // 2, paso)], alt(camara(tm, q, k)[0]))}
             o, p = camara(tm, q, k); a = m.cuadro(o, p, tm[4], tm[3], plano=alt(o), fase=(ini + q) / FPS + 3, solo=solo[b]).astype(np.float32)

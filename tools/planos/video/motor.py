@@ -138,7 +138,7 @@ class Motor:
         if not hasattr(s, 'pid'):
             s.pid = c.program(vertex_shader='#version 430\nin vec3 p; uniform mat4 VP; uniform float cy; out float gl_ClipDistance[1]; void main(){gl_Position=VP*vec4(p,1.);gl_ClipDistance[0]=p.y-cy;}', fragment_shader='#version 430\nuniform float id; out float o; void main(){o=id;}')
             s.vid = c.vertex_array(s.pid, [(s.vb, '3f 4x1 2x4 4x2', 'p')], s.ib); s.fid = c.framebuffer([c.texture(tam, 1, dtype='f4')], c.depth_renderbuffer(tam))
-        op = np.array([not (m['transp'] or m['corte']) for m in s.mats])[s.rm]; sal = []
+        op = np.array([not (m['transp'] or m['corte']) for m in s.mats])[s.rm]; tr = np.array([bool(m['transp']) for m in s.mats])[s.rm]; co = ~op & ~tr; sal = []
         for esp in ([0, 1] if y is not None else [0]):
             vis = np.zeros(len(s.rm), bool)
             for ojo, obj, fov in camaras:
@@ -147,13 +147,9 @@ class Motor:
                 s.fid.use(); s.fid.clear(-1, 0, 0, 1); c.front_face = 'ccw' if esp else 'cw'; c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND); c.disable(moderngl.CULL_FACE); c.enable_direct(0x3000); s.pid['VP'].write(VP.T.astype('<f4').tobytes()); s.pid['cy'].value = y - .03 if esp else -99.
                 v = s._pir(VP); 
                 for i in np.nonzero(v & op)[0]: s.pid['id'].value = float(i); s.vid.render(first=int(s.ini[i]), vertices=int(s.num[i]))
-                d = c.query(samples=True); s.fid.depth_mask = False; c.fbo.color_mask = False, False, False, False
-                for i in np.nonzero(v & ~op)[0]:
-                    s.pid['id'].value = float(i)
-                    with d: s.vid.render(first=int(s.ini[i]), vertices=int(s.num[i]))
-                    if d.samples: vis[i] = True
-                s.fid.depth_mask = True; c.fbo.color_mask = True, True, True, True
-                k = np.unique(np.frombuffer(s.fid.read(components=1, dtype='f4'), '<f4').astype(int)); vis[k[k >= 0]] = True
+                lee = lambda: np.unique(np.frombuffer(s.fid.read(components=1, dtype='f4'), '<f4').astype(int)); k = lee(); vis[k[k >= 0]] = True
+                for i in np.nonzero(v & co)[0]: s.pid['id'].value = float(i); s.vid.render(first=int(s.ini[i]), vertices=int(s.num[i]))      # follaje: tapa solo en esta segunda lectura
+                k = lee(); vis[k[k >= 0]] = True; vis |= v & tr      # los vidrios nunca tapan
             sal.append(vis)
         c.front_face = 'cw'; return sal
     def _pir(s, VP):

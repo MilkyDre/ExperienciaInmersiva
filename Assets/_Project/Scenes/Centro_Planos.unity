@@ -110987,7 +110987,7 @@ Transform:
   m_GameObject: {fileID: 1900001809}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: -0.7071068}
-  m_LocalPosition: {x: 22.76, y: -0.72, z: -6.95}
+  m_LocalPosition: {x: 22.8, y: -1.4, z: -11.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -111052,7 +111052,7 @@ TextMesh:
   m_GameObject: {fileID: 1900001809}
   m_Text: "HUB DE INNOVACI\xD3N"
   m_OffsetZ: 0
-  m_CharacterSize: 0.05
+  m_CharacterSize: 0.042
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 0
