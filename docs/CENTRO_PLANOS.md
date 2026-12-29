@@ -35,4 +35,4 @@ python3 tools/planos/recorrido.py HORNEADO      # paradas y trayectoria guiada
 python3 tools/planos/video/videos.py 1 HORNEADO SALIDA   # 1, 2 o 3
 ```
 
-Los videos (`Deliverables/Centro/Videos`) no son capturas de Unity: los dibuja `tools/planos/video/motor.py` con la geometría, materiales, luces y shaders de esta misma escena. Los colores y brillos pueden variar un poco respecto del editor.
+Los videos no son capturas de Unity: los dibuja `tools/planos/video/motor.py` con la geometría, materiales, luces y shaders de esta misma escena. Los colores y brillos pueden variar un poco respecto del editor.
