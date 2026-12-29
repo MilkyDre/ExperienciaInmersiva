@@ -74,7 +74,7 @@ namespace CentroInnovacion
             tour.Flow.StartFree();
             while (tour.Flow.Fading || tour.Flow.Mode != TourMode.Free) yield return null;
             // Puntos de interés reales, vistos desde las paradas del recorrido.
-            bool currentCentre = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Centro_Tour";
+            bool currentCentre = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name.StartsWith("Centro_");
             int[] rooms = currentCentre ? tour.Path.stops.Select(s => s.roomId).Distinct().ToArray() : new[]{ 1, 2, 4, 7, 8, 11 };
             if (roomFilter != 0) rooms = rooms.Where(id => id == roomFilter).ToArray();
             Vector3[] targets = {

@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/Centro_Planos.unity
+    guid: 7396c57b62c26b8baee143e8078d7d69
+  - enabled: 1
     path: Assets/_Project/Scenes/Centro_Tour.unity
     guid: c460c8dc9d910b04bb9fd86dacddca83
   - enabled: 1

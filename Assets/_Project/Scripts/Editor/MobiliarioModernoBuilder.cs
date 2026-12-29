@@ -434,10 +434,12 @@ namespace CentroInnovacion.Editor
 
         [MenuItem("Tools/Centro Innovación/30 Hornear luz del Piso 2 (borrador)")] public static void BakeDraft() { Bake(8, 64, 1024); }
         [MenuItem("Tools/Centro Innovación/31 Hornear luz del Piso 2 (final)")] public static void BakeFinal() { Bake(18, 256, 2048); }
+        /// <summary>Igual que el menú 31, pero espera a que termine (compilación por línea de comandos).</summary>
+        internal static void BakeNow() { Bake(18, 256, 2048, true); }
 
-        static void Bake(float texels, int samples, int size)
+        static void Bake(float texels, int samples, int size, bool wait = false)
         {
-            if (SceneManager.GetActiveScene().path != CentroTourBuilder.ScenePath) throw new InvalidOperationException("Abrir Centro_Tour.");
+            string abierta = SceneManager.GetActiveScene().path; if (abierta != CentroTourBuilder.ScenePath && abierta != CentroTourBuilder.PlanosScenePath) throw new InvalidOperationException("Abrir Centro_Planos o Centro_Tour.");
             string p = ProjectPaths.Root + "/Data/URP/Luz_Piso2.lighting"; var s = AssetDatabase.LoadAssetAtPath<LightingSettings>(p);
             if (s == null) { s = new LightingSettings(); AssetDatabase.CreateAsset(s, p); }
             s.bakedGI = true; s.realtimeGI = false; s.mixedBakeMode = MixedLightingMode.IndirectOnly; s.lightmapper = LightingSettings.Lightmapper.ProgressiveCPU; s.directionalityMode = LightmapsMode.NonDirectional;
@@ -445,7 +447,9 @@ namespace CentroInnovacion.Editor
             s.filteringMode = LightingSettings.FilterMode.Auto; s.ao = true; s.aoMaxDistance = .5f; s.aoExponentIndirect = .8f; s.aoExponentDirect = 0f; EditorUtility.SetDirty(s); Lightmapping.lightingSettings = s;
             RenderSettings.ambientMode = AmbientMode.Skybox; RenderSettings.ambientIntensity = 1.1f; RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
             foreach (var g in Object.FindObjectsByType<IfcLighting>(FindObjectsInactive.Include)) foreach (var l in g.lights) if (l != null) l.lightmapBakeType = LightmapBakeType.Realtime;
-            Lightmapping.bakeCompleted -= Done; Lightmapping.bakeCompleted += Done; Lightmapping.BakeAsync();
+            Lightmapping.bakeCompleted -= Done;
+            if (wait) { if (!Lightmapping.Bake()) throw new InvalidOperationException("No se pudo hornear la luz."); Done(); return; }
+            Lightmapping.bakeCompleted += Done; Lightmapping.BakeAsync();
         }
 
         static void Done()
