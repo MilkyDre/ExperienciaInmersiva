@@ -25,6 +25,8 @@ El centro a escala 1:40 (1,26 m de largo), sin techo, un piso a la vez y con la 
 - **Unity:** `Scenes/Centro_Maqueta.unity`. En Play: arrastrar gira, la rueda cambia el tamaño, la barra espaciadora cambia de piso. Para el visor, llamar a `MaquetaDeMesa.CambiarPiso()` desde el control y hacer agarrable el objeto `Maqueta de mesa` (cada piso ya tiene su collider).
 - **Navegador:** `Deliverables/Centro/Maqueta/Maqueta_Centro_de_Innovacion.html`, un solo archivo que funciona sin internet. En Meta Quest aparece "Poner sobre la mesa" si la página se abre desde una dirección https. Gatillo sostenido: mover y girar. Gatillo corto: cambiar de piso. Dos gatillos: cambiar tamaño.
 
+- **Celular (código QR):** la misma página, https://maqueta-centro-innovacion.vercel.app, pide la cámara al abrirse y muestra la maqueta sobre la imagen, donde se apunta (`tools/planos/web/camara.js`). "Fijar aquí" la deja en esa dirección con el giroscopio; no mide desplazamientos, así que al caminar la maqueta acompaña a la persona. En iPhone el permiso de movimiento se pide al primer toque.
+
 Regenerar (necesita los `.npz` de `video/prepara.py`):
 
 ```bash
