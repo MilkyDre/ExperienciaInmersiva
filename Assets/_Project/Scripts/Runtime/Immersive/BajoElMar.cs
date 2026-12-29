@@ -75,7 +75,7 @@ namespace CentroInnovacion
         public override bool OnTap(Ray ray)
         {
             RaycastHit hit;
-            if (!Physics.Raycast(ray, out hit, 40f)) return false;
+            if (!Physics.Raycast(ray, out hit, 40f, ColisionRA.Recorrido)) return false;
             if (!InsideRoom(hit.point)) return false;
             Vector2 p = LayoutSpace.ToPlan(hit.point);
             // Tocar el piso o una pantalla asusta a los peces cercanos a ese punto. Si no hay ninguno cerca, el toque sigue su curso (caminar).

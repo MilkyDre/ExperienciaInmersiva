@@ -67,7 +67,7 @@ namespace CentroInnovacion
         public override bool OnTap(Ray ray)
         {
             RaycastHit hit;
-            if (board == null || !Physics.Raycast(ray, out hit, 30f)) return false;
+            if (board == null || !Physics.Raycast(ray, out hit, 30f, ColisionRA.Recorrido)) return false;
             var tag = hit.collider.GetComponentInParent<PropTag>();
             if (tag == null || tag.transform != board) return false;
             Vector3 local = board.InverseTransformPoint(hit.point);

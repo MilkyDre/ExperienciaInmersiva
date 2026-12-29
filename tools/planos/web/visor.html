@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maqueta del Centro de Innovación</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font:16px/1.4 system-ui,"Segoe UI",sans-serif;color:#12343a;background:linear-gradient(#e9eef0,#c5d0d4)}
+#lienzo,#lienzo canvas{position:fixed;inset:0;touch-action:none}#camara{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}#camara[hidden]{display:none}.ra header,.ra #girar,body:not(.ra) #fijar{display:none}header{position:fixed;left:24px;top:20px;pointer-events:none}h1{margin:0;font-size:22px;font-weight:650}header p{margin:2px 0 0;font-size:14px;color:#3d5a60}
+nav{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 32px)}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border:1px solid #12343a40;border-radius:10px;background:#fffffff0;color:#12343a;cursor:pointer}button:hover{background:#fff}button[aria-pressed=true]{background:#12343a;color:#fff;border-color:#12343a}button:focus-visible{outline:3px solid #e8743b;outline-offset:2px}#ra{background:#e8743b;border-color:#e8743b;color:#1b0d05}#ra[hidden]{display:none}
+#aviso{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);font-size:15px;font-weight:600;width:max-content;max-width:min(88vw,420px);text-align:center;background:#12343ae6;color:#fff;padding:10px 16px;border-radius:10px}#aviso:empty{display:none}@media(max-width:560px){#aviso{bottom:140px}button{padding:0 14px}}
+</style></head><body><div id="lienzo"><video id="camara" playsinline muted hidden></video></div><header><h1>Centro de Innovación · Coquimbo</h1><p>Arrastra para girar, rueda o dos dedos para acercar</p></header><div id="aviso" role="status"></div>
+<nav aria-label="Controles de la maqueta"><button data-piso="0">Piso 1</button><button data-piso="1">Piso -1</button><button id="letras" aria-pressed="true">Nombres</button><button id="girar" aria-pressed="false">Girar</button><button id="fijar">Fijar aquí</button><button id="ra" hidden>Poner sobre la mesa</button></nav>
+<script>/*DATOS*/</script><script>/*CODIGO*/</script></body></html>
